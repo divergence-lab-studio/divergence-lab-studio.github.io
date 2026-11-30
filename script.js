@@ -111,17 +111,19 @@
   const grid = $(".projects-grid");
   C.projects.forEach((p, i) => {
     const hasLink = p.link && p.link !== "#";
-    const a = el(hasLink ? "a" : "div", "card reveal");
+    const a = el(hasLink ? "a" : "div", "card reveal" + (hasLink ? "" : " static") + (p.featured ? " featured" : ""));
     if (hasLink) { a.href = p.link; a.target = "_blank"; a.rel = "noopener"; }
     a.style.transitionDelay = `${(i % 3) * 0.1}s`;
     const st = (p.status || "").toLowerCase();
-    const stCls = st.includes("розроб") ? "dev" : st.includes("приват") ? "priv" : "";
+    const stCls = st.includes("розроб") ? "dev" : st.includes("приват") ? "priv" : st.includes("захищ") ? "done" : "";
     a.innerHTML = `
       <div class="card-head"><span>ЕКСП. №${String(i + 1).padStart(3, "0")}</span><span class="status ${stCls}">${esc(p.status || "")}</span></div>
       <h3>${esc(p.title)}</h3>
       <p>${esc(p.description)}</p>
-      <div class="tags">${(p.tags || []).map((t) => `<span>${esc(t)}</span>`).join("")}</div>
-      ${hasLink ? '<span class="card-arrow">ВІДКРИТИ →</span>' : ""}`;
+      <div class="card-foot">
+        <div class="tags">${(p.tags || []).map((t) => `<span>${esc(t)}</span>`).join("")}</div>
+        ${hasLink ? '<span class="card-arrow">ВІДКРИТИ →</span>' : ""}
+      </div>`;
     grid.appendChild(a);
   });
 
@@ -309,50 +311,108 @@
   // ---------- Background: diverging world lines ----------
   const cv = $("#bg"), ctx = cv.getContext("2d");
   const dpr = Math.min(devicePixelRatio || 1, 2);
-  let W, H, lines = [];
+  // One "current" world line runs across the screen; other lines split off it
+  // at divergence points (glowing nodes) and drift to their own futures.
+  // Pulses of light travel along the lines. No pointer interaction.
+  let W, H, branches = [], pulses = [], small_ = false, lastTs = 0;
+  const rndWL = () => `${Math.random() < 0.5 ? 0 : 1}.${String(Math.floor(Math.random() * 1e6)).padStart(6, "0")}`;
   function resize() {
     W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr;
     cv.style.width = innerWidth + "px"; cv.style.height = innerHeight + "px";
-    const n = innerWidth < 700 ? 9 : 16;
-    lines = Array.from({ length: n }, (_, i) => ({
-      base: (i + 0.5) / n,
-      amp: 20 + Math.random() * 50,
-      freq: 0.6 + Math.random() * 1.6,
-      speed: 0.1 + Math.random() * 0.25,
-      phase: Math.random() * 10,
-      hot: Math.random() < 0.25,
+    small_ = innerWidth < 700;
+    const n = small_ ? 7 : 12;
+    branches = Array.from({ length: n }, (_, i) => ({
+      bx: 0.06 + Math.random() * 0.62,
+      target: 0.08 + ((i + Math.random() * 0.6) / n) * 0.86,
+      drift: Math.random() * 6.283,
+      hot: Math.random() < 0.22,
+      label: rndWL(),
     }));
+    pulses = Array.from({ length: small_ ? 4 : 9 }, () => newPulse(true));
+  }
+  const newPulse = (anywhere) => ({
+    b: Math.floor(Math.random() * (branches.length + 2)) - 2, // < 0 → main line
+    p: anywhere ? Math.random() : -0.02,
+    v: 0.035 + Math.random() * 0.06, // screen widths per second
+  });
+  const mainY = (nx, t) => H * (0.55 + 0.07 * Math.sin(nx * 3.1 + t * 0.12) + 0.02 * Math.sin(nx * 9 - t * 0.25));
+  function lineY(b, nx, t) {
+    const m = mainY(nx, t);
+    if (b < 0) return m;
+    const B = branches[b];
+    if (nx <= B.bx) return m;
+    const k = (nx - B.bx) / (1 - B.bx), e = k * k * (3 - 2 * k);
+    const tgt = H * (B.target + 0.025 * Math.sin(t * 0.18 + B.drift + nx * 4));
+    return m + (tgt - m) * e;
   }
   resize();
   addEventListener("resize", resize);
 
-  function draw(t) {
-    t = (t || 0) / 1000;
+  function draw(ts) {
+    ts = ts || 0;
+    const dt = Math.min(0.05, (ts - lastTs) / 1000 || 0);
+    lastTs = ts;
+    const t = ts / 1000 + scrollY * 0.002;
+    const seg = 12 * dpr;
     ctx.clearRect(0, 0, W, H);
-    const px = mx * dpr, py = my * dpr, seg = 18 * dpr;
-    const parallax = scrollY * 0.15 * dpr;
-    for (const L of lines) {
+
+    // Branches
+    branches.forEach((B, i) => {
       ctx.beginPath();
-      for (let x = 0; x <= W + seg; x += seg) {
-        const nx = x / W;
-        let y = L.base * H - parallax % H
-          + Math.sin(nx * L.freq * 6.283 + t * L.speed + L.phase) * L.amp * dpr
-          + Math.sin(nx * 13 + t * 0.7 + L.phase) * 6 * dpr;
-        if (mouseActive) {
-          const dx = x - px, dy = y - py, d = Math.hypot(dx, dy), R = 180 * dpr;
-          if (d < R) y += (dy / (d || 1)) * (R - d) * 0.5;
-        }
-        if (y < -50) y += H + 100;
-        x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      for (let x = B.bx * W; x <= W + seg; x += seg) {
+        const y = lineY(i, x / W, t);
+        x === B.bx * W ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
       }
-      ctx.strokeStyle = L.hot ? "rgba(255,138,31,.32)" : "rgba(255,179,92,.08)";
-      ctx.lineWidth = (L.hot ? 1.4 : 1) * dpr;
-      ctx.shadowColor = L.hot ? "rgba(255,120,20,.8)" : "transparent";
-      ctx.shadowBlur = L.hot ? 12 * dpr : 0;
+      ctx.strokeStyle = B.hot ? "rgba(255,138,31,.28)" : "rgba(255,179,92,.09)";
+      ctx.lineWidth = (B.hot ? 1.3 : 1) * dpr;
       ctx.stroke();
-    }
+      if (B.hot && !small_) {
+        ctx.font = `${10 * dpr}px "JetBrains Mono", monospace`;
+        ctx.fillStyle = "rgba(255,179,92,.28)";
+        ctx.fillText(B.label, W - 80 * dpr, lineY(i, 0.97, t) - 6 * dpr);
+      }
+    });
+
+    // Main line with glow
+    ctx.beginPath();
+    for (let x = 0; x <= W + seg; x += seg) { const y = mainY(x / W, t); x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); }
+    ctx.strokeStyle = "rgba(255,138,31,.45)";
+    ctx.lineWidth = 1.6 * dpr;
+    ctx.shadowColor = "rgba(255,110,20,.9)";
+    ctx.shadowBlur = 14 * dpr;
+    ctx.stroke();
     ctx.shadowBlur = 0;
+
+    // Divergence nodes
+    branches.forEach((B) => {
+      const x = B.bx * W, y = mainY(B.bx, t);
+      ctx.beginPath(); ctx.arc(x, y, 3.2 * dpr, 0, 6.283);
+      ctx.fillStyle = "#0a0705"; ctx.fill();
+      ctx.strokeStyle = B.hot ? "rgba(255,179,92,.9)" : "rgba(255,179,92,.35)"; ctx.lineWidth = 1.2 * dpr; ctx.stroke();
+    });
+
+    // Pulses
+    pulses.forEach((P, i) => {
+      P.p += P.v * dt;
+      if (P.p > 1.03) { pulses[i] = newPulse(false); return; }
+      const b = P.b >= 0 && P.p < branches[P.b].bx ? -1 : P.b;
+      const x = P.p * W, y = lineY(b, P.p, t), r = 18 * dpr;
+      const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, "rgba(255,225,180,.95)"); g.addColorStop(0.25, "rgba(255,138,31,.5)"); g.addColorStop(1, "rgba(255,138,31,0)");
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.fill();
+    });
+
     if (!still()) requestAnimationFrame(draw);
   }
   requestAnimationFrame(draw);
+})();
+
+// ---------- Mobile menu ----------
+(() => {
+  const btn = document.querySelector(".burger");
+  if (!btn) return;
+  const set = (open) => { document.body.classList.toggle("menu-open", open); btn.setAttribute("aria-expanded", String(open)); };
+  btn.addEventListener("click", () => set(!document.body.classList.contains("menu-open")));
+  document.querySelectorAll(".nav nav a").forEach((a) => a.addEventListener("click", () => set(false)));
+  addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
 })();
