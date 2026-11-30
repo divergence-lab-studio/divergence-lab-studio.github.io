@@ -67,10 +67,34 @@
   const randomWorldline = () => `${Math.random() < 0.5 ? 0 : 1}.${String(Math.floor(Math.random() * 1e6)).padStart(6, "0")}`;
 
   // ---------- Render content ----------
-  document.title = `${C.name} — лабораторія`;
-  $(".logo").textContent = C.name;
+  // ---------- Effects toggle (calm mode) ----------
+  const fxBtn = $(".fx-toggle");
+  let calm = document.documentElement.classList.contains("calm-boot");
+  const applyCalm = () => {
+    document.body.classList.toggle("calm", calm);
+    fxBtn.setAttribute("aria-pressed", String(!calm));
+    fxBtn.textContent = calm ? "FX OFF" : "FX";
+  };
+  applyCalm();
+  fxBtn.addEventListener("click", () => {
+    calm = !calm; applyCalm();
+    try { localStorage.setItem("calm", calm ? "1" : "0"); } catch (_) {}
+    if (!calm) requestAnimationFrame(draw);
+  });
+  const still = () => reduced || calm;
+
+  document.title = `${C.name} — ${C.person}, ${C.roles[0]}`;
+  $(".logo-text").textContent = C.name;
+  $(".hero-hi").textContent = `// ЛАБОРАТОРІЯ ВІДКРИТА · ПРИВІТ, Я ${C.person.toUpperCase()}`;
   split($(".hero-name"), C.name, 0.15, 0.05);
   $(".hero-tagline").textContent = C.tagline;
+  if (C.openToWork) { const ob = $(".open-badge"); ob.hidden = false; ob.textContent = C.openToWork; }
+
+  split($("#now .section-title"), "Зараз");
+  const nowList = $(".now-list");
+  (C.now?.items || []).forEach((t) => { const li = el("li"); li.textContent = t; nowList.appendChild(li); });
+  $(".now-updated").textContent = C.now?.updated ? `ОНОВЛЕНО: ${C.now.updated.toUpperCase()}` : "";
+  $$("[data-mascot]").forEach((c) => window.Mascot && Mascot.mount(c));
 
   split($("#about .section-title"), C.about.title);
   const aboutText = $(".about-text");
@@ -130,7 +154,7 @@
   // ---------- Preloader ----------
   const pre = $(".preloader"), small = $(".nixie-small");
   buildNixie(small, C.worldline);
-  rollNixie($(".nixie-big"), C.worldline, 2000).then(() => {
+  rollNixie($(".nixie-big"), C.worldline, calm ? 300 : 2000).then(() => {
     setTimeout(() => {
       pre.classList.add("done");
       document.body.classList.remove("loading");
@@ -163,7 +187,20 @@
     heroName.classList.add("glitching");
   }
   heroName.addEventListener("animationend", () => heroName.classList.remove("glitching"));
-  if (!reduced) setInterval(() => { if (Math.random() < 0.5) glitchName(); }, 4000);
+  if (!reduced) setInterval(() => { if (!calm && Math.random() < 0.5) glitchName(); }, 4000);
+
+  // ---------- Easter egg: type the old lab password ----------
+  let typed = "";
+  addEventListener("keydown", (e) => {
+    if (e.key.length !== 1) return;
+    typed = (typed + e.key.toLowerCase()).slice(-16);
+    if (typed.replace(/[^a-z]/g, "").endsWith("elpsykongroo")) {
+      typed = "";
+      const m = $(".mascot-logo");
+      if (window.Mascot && m) Mascot.say(m, "Ель Псай Конгру. Зв'язок із минулим встановлено.");
+      if (!leaping) small.click();
+    }
+  });
 
   // ---------- Scramble roles ----------
   function startScramble() {
@@ -233,6 +270,7 @@
 
   // ---------- Cursor ----------
   const cur = $(".cursor");
+  // (cursor & magnetic effects are hidden by CSS in calm mode)
   let mx = innerWidth / 2, my = innerHeight / 2, cx = mx, cy = my, mouseActive = false;
   addEventListener("mousemove", (e) => { mx = e.clientX; my = e.clientY; mouseActive = true; });
   if (fine && !reduced) {
@@ -314,7 +352,7 @@
       ctx.stroke();
     }
     ctx.shadowBlur = 0;
-    if (!reduced) requestAnimationFrame(draw);
+    if (!still()) requestAnimationFrame(draw);
   }
   requestAnimationFrame(draw);
 })();

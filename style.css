@@ -111,7 +111,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .nav nav a::after { content: "]"; opacity: 0; margin-left: 4px; color: var(--amber); transition: opacity .3s; }
 .nav nav a:hover { color: var(--fg); }
 .nav nav a:hover::before, .nav nav a:hover::after { opacity: 1; }
-@media (max-width: 760px) { .nav nav { display: none; } }
+@media (max-width: 1020px) { .nav nav { display: none; } }
 
 /* ---------- Sections ---------- */
 section { padding: clamp(80px, 14vh, 160px) clamp(16px, 6vw, 80px); max-width: 1300px; margin: 0 auto; }
@@ -283,3 +283,59 @@ body.leap .leap-flash { animation: flash .9s; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .char, .reveal { opacity: 1; transform: none; filter: none; }
 }
+
+/* ---------- Mascot ---------- */
+.mascot { image-rendering: pixelated; image-rendering: crisp-edges; display: block; }
+.mascot.hop { animation: hop .6s cubic-bezier(.3,1.6,.5,1); }
+@keyframes hop { 30% { transform: translateY(-30%) rotate(-6deg); } 60% { transform: translateY(0) rotate(4deg); } }
+.logo { display: inline-flex; align-items: center; gap: 10px; }
+.mascot-logo { width: 32px; height: 32px; }
+.bubble {
+  position: fixed; z-index: 120; max-width: 260px; padding: 10px 14px;
+  font-family: var(--mono); font-size: .8rem; line-height: 1.4; color: var(--fg);
+  background: #1a120b; border: 1px solid var(--amber); border-radius: 8px;
+  box-shadow: 0 0 20px rgba(255,138,31,.25); pointer-events: none;
+  animation: pop .25s ease-out; transition: opacity .4s, transform .4s;
+}
+.bubble.out { opacity: 0; transform: translateY(-6px); }
+@keyframes pop { from { opacity: 0; transform: translateY(6px) scale(.9); } }
+
+/* ---------- Nav extras ---------- */
+.fx-toggle {
+  font-size: .72rem; padding: 6px 10px; border: 1px solid var(--line); border-radius: 4px; color: var(--amber-hot);
+  transition: border-color .3s, color .3s;
+}
+.fx-toggle:hover { border-color: var(--amber); }
+.fx-toggle[aria-pressed="false"] { color: var(--muted); }
+.fx-toggle:focus-visible, .nixie-small:focus-visible, .btn:focus-visible, .nav a:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+
+/* ---------- Hero extras ---------- */
+.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+.btn-ghost { border-color: var(--line); color: var(--fg); box-shadow: none; }
+.btn-ghost::before { background: var(--fg); }
+.open-badge {
+  display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; margin-top: 28px;
+  font-size: .78rem; color: var(--teal); padding: 8px 14px; border: 1px solid rgba(63,224,197,.35); border-radius: 100px;
+  background: rgba(63,224,197,.06);
+}
+.open-badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 10px var(--teal); animation: pulse 2s infinite; }
+.open-badge[hidden] { display: none; }
+
+/* ---------- Now ---------- */
+.now-box {
+  position: relative; display: grid; grid-template-columns: auto 1fr; gap: 10px 32px; align-items: start;
+  padding: clamp(22px, 4vw, 40px); border: 1px solid var(--line); border-radius: 8px; background: var(--card);
+}
+.mascot-now { width: 96px; height: 96px; grid-row: span 2; }
+.now-list { list-style: none; display: grid; gap: 12px; padding: 0; margin: 0; }
+.now-list li { position: relative; padding-left: 28px; font-size: clamp(1rem, 1.8vw, 1.2rem); }
+.now-list li::before { content: "▸"; position: absolute; left: 0; color: var(--amber); }
+.now-updated { font-size: .72rem; color: var(--muted); }
+@media (max-width: 560px) { .now-box { grid-template-columns: 1fr; } .mascot-now { width: 64px; height: 64px; grid-row: auto; } }
+
+/* ---------- Calm mode (effects off) ---------- */
+.calm .scanlines, .calm .cursor, .calm .progress { display: none; }
+.calm *, .calm *::before, .calm *::after { animation: none !important; }
+.calm .char, .calm .reveal { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
+.calm .card { transform: none !important; }
+.calm .bubble { animation: none; }
