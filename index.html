@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Лабораторія</title>
+  <meta name="description" content="Особистий сайт: про мене, проєкти, контакти.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=JetBrains+Mono:wght@400;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="loading">
+  <div class="preloader">
+    <p class="pre-label">ВИЗНАЧЕННЯ СВІТОВОЇ ЛІНІЇ…</p>
+    <div class="nixie nixie-big"></div>
+  </div>
+
+  <canvas id="bg"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a href="#hero" class="logo" data-magnetic></a>
+    <nav>
+      <a href="#about">Журнал</a>
+      <a href="#projects">Експерименти</a>
+      <a href="#path">Світові лінії</a>
+      <a href="#contact">Зв'язок</a>
+    </nav>
+    <button class="nixie nixie-small" title="Стрибнути на іншу світову лінію" data-magnetic></button>
+  </header>
+
+  <main>
+    <section id="hero">
+      <p class="mono hero-hi reveal">// ЛАБОРАТОРІЯ ВІДКРИТА</p>
+      <h1 class="hero-name glitch"></h1>
+      <p class="hero-role mono"><span class="prompt">&gt;</span> <span class="scramble"></span><span class="caret">█</span></p>
+      <p class="hero-tagline reveal"></p>
+      <a href="#projects" class="btn reveal" data-magnetic><span>Дивитись експерименти</span></a>
+      <div class="scroll-hint mono">SCROLL<span></span></div>
+    </section>
+
+    <section id="about">
+      <p class="mono kicker">01 // ЖУРНАЛ</p>
+      <h2 class="section-title"></h2>
+      <div class="about-grid">
+        <div class="about-text"></div>
+        <div class="stats"></div>
+      </div>
+    </section>
+
+    <div class="marquee"><div class="marquee-track"></div></div>
+
+    <section id="projects">
+      <p class="mono kicker">02 // ЕКСПЕРИМЕНТИ</p>
+      <h2 class="section-title"></h2>
+      <div class="projects-grid"></div>
+    </section>
+
+    <section id="path">
+      <p class="mono kicker">03 // СВІТОВІ ЛІНІЇ</p>
+      <h2 class="section-title"></h2>
+      <div class="timeline"></div>
+    </section>
+
+    <section id="contact">
+      <p class="mono kicker">04 // ЗВ'ЯЗОК</p>
+      <h2 class="contact-title"></h2>
+      <p class="contact-text reveal"></p>
+      <a class="btn btn-big reveal" data-magnetic><span></span></a>
+      <div class="contact-links reveal"></div>
+    </section>
+  </main>
+
+  <footer class="mono"><span class="footer-text"></span></footer>
+
+  <script src="content.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
