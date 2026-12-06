@@ -463,16 +463,34 @@
       { s: 0, act: 1 - L, col: mix([255, 196, 72], [190, 132, 24], L), a0: 0.22 + 0.4 * L, a1: 1 - 0.15 * L,
         w: 2.6 + 2.6 * (1 - L), glowCol: "255,170,40", glow: 1 - L },
       { s: 1, act: L, col: mix([210, 206, 198], [255, 255, 255], L), a0: 0.18 + 0.55 * L, a1: 0.5 + 0.5 * L,
-        w: 2.2 + 2.8 * L, glowCol: "90,84,76", glow: L },
+        w: 2.2 + 2.8 * L, glowCol: "70,64,58", glow: L },
     ];
+    // Soft glow: one blurred stroke per strand and depth half, drawn under
+    // the lines. The lines themselves are split into depth bands so their
+    // brightness and width change gradually where they pass behind each other.
+    ctx.lineCap = "round"; ctx.lineJoin = "round";
     strands.forEach((S) => {
-      S.glowGrad = ctx.createLinearGradient(0, 0, tipX, 0);
-      S.glowGrad.addColorStop(0, `rgba(${S.glowCol},0)`); S.glowGrad.addColorStop(1, `rgba(${S.glowCol},1)`);
+      if (S.glow < 0.02) return;
+      const g = ctx.createLinearGradient(0, 0, tipX, 0);
+      g.addColorStop(0, `rgba(${S.col},${S.a0})`); g.addColorStop(1, `rgba(${S.col},${S.a1})`);
+      [false, true].forEach((front) => {
+        ctx.beginPath();
+        let pen = false;
+        for (const x of xs) {
+          if ((Z(S.s, x) >= 0) !== front) { pen = false; continue; }
+          const y = Y(S.s, x);
+          pen ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+          pen = true;
+        }
+        ctx.globalAlpha = alpha * (front ? 1 : 0.45);
+        ctx.strokeStyle = g;
+        ctx.lineWidth = S.w * dpr;
+        ctx.shadowColor = `rgba(${S.glowCol},${S.s === 0 ? 0.95 : 0.6})`;
+        ctx.shadowBlur = (S.s === 0 ? 26 : 16) * S.glow * dpr;
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+      });
     });
-    // Depth is split into bands so brightness and width change gradually
-    // (no hard jumps where a line passes behind the other). The glow is made
-    // of wide translucent strokes instead of shadowBlur, which is too heavy
-    // for phones and made the animation stutter.
     const BANDS = 8;
     const band = (s, x) => Math.min(BANDS - 1, Math.floor(((Z(s, x) + 1) / 2) * BANDS));
     const path = (s, b) => {
@@ -486,19 +504,11 @@
         pen = true;
       }
     };
-    ctx.lineCap = "round"; ctx.lineJoin = "round";
     for (let b = 0; b < BANDS; b++) {
       const depth = (b + 0.5) / BANDS; // 0 = far, 1 = near
-      const shade = 0.35 + 0.65 * depth, thick = 0.7 + 0.3 * depth;
+      const shade = 0.35 + 0.65 * depth, thick = 0.75 + 0.25 * depth;
       strands.forEach((S) => {
         path(S.s, b);
-        if (S.glow > 0.02) {
-          ctx.strokeStyle = S.glowGrad; ctx.lineCap = "butt";
-          ctx.globalAlpha = alpha * shade * S.glow * 0.07;
-          ctx.lineWidth = S.w * 7 * thick * dpr; ctx.stroke();
-          ctx.globalAlpha = alpha * shade * S.glow * 0.16;
-          ctx.lineWidth = S.w * 3.2 * thick * dpr; ctx.stroke();
-        }
         // Opaque colour pre-mixed with the void: overlapping joints leave no dots
         const cA = S.col.split(",").map(Number), g = ctx.createLinearGradient(0, 0, tipX, 0);
         g.addColorStop(0, `rgb(${mix(bgA, cA, S.a0 * shade)})`); g.addColorStop(1, `rgb(${mix(bgA, cA, S.a1 * shade)})`);
@@ -542,7 +552,7 @@
     ts = ts || performance.now();
     const dt = Math.min(0.05, (ts - lastTs) / 1000 || 0);
     lastTs = ts;
-    const t = ts / 1000;
+    const t = ts / 1000 + scrollY * 0.002;
     const sp = still() ? 99 : dt;
     sgMix = approach(sgMix, sg ? 1 : 0, sp / 1.2);
     light = approach(light, lightTarget, sp / 1.5);
