@@ -11,6 +11,19 @@ const MANGA = {
   },
   "manga": [
     {
+      "id": "19847",
+      "title": "Посібник принца-генія для виводу країни з боргів",
+      "original": "Tensai Ouji no Akaji Kokka Saisei Jutsu - Souda",
+      "kind": "Манга",
+      "folder": "Улюблене",
+      "chapter": 127,
+      "poster": "manga/19847.jpg",
+      "link": "https://mangalib.me/ru/manga/19847--tensai-ouji-no-akaji-kokka-saisei-jutsu-souda",
+      "source": "MangaLib",
+      "en": "The Genius Prince's Guide to Raising a Nation Out of Debt",
+      "uaSource": "hikka"
+    },
+    {
       "id": "z113",
       "title": "Про моє переродження в слиз",
       "en": "That Time I Got Reincarnated as a Slime",
@@ -62,7 +75,7 @@ const MANGA = {
     },
     {
       "id": "z3369",
-      "title": "Брама Штейна ",
+      "title": "Брама Штейна",
       "en": "",
       "original": "Steins;Gate",
       "folder": "Прочитано",
@@ -263,17 +276,6 @@ const MANGA = {
       "uaSource": "hikka"
     },
     {
-      "id": "z498",
-      "title": "Всезнаючий читач",
-      "en": "Omniscient Reader’s Viewpoint",
-      "original": "전지적 독자 시점",
-      "folder": "Читаю",
-      "chapter": null,
-      "link": "https://zenko.online/titles/498",
-      "source": "Zenko",
-      "poster": "manga/z498.webp"
-    },
-    {
       "id": "6183",
       "title": "Герой? Я давно покинув цю справу",
       "original": "Yingxiong? Wo Zao Jiu Budangle",
@@ -348,17 +350,6 @@ const MANGA = {
       "source": "MangaLib",
       "en": "Apocalypse Bringer Mynoghra: World Conquest Starts with the Civilization of Ruin",
       "uaSource": "manual"
-    },
-    {
-      "id": "z438",
-      "title": "Мисливець-самогубець SSS-рівня ",
-      "en": "SSS-Class Suicide Hunter",
-      "original": "Sss급 자살헌터",
-      "folder": "Читаю",
-      "chapter": null,
-      "link": "https://zenko.online/titles/438",
-      "source": "Zenko",
-      "poster": "manga/z438.webp"
     },
     {
       "id": "55134",
@@ -439,19 +430,6 @@ const MANGA = {
       "uaSource": "hikka"
     },
     {
-      "id": "19847",
-      "title": "Посібник принца-генія для виводу країни з боргів",
-      "original": "Tensai Ouji no Akaji Kokka Saisei Jutsu - Souda",
-      "kind": "Манга",
-      "folder": "Читаю",
-      "chapter": 127,
-      "poster": "manga/19847.jpg",
-      "link": "https://mangalib.me/ru/manga/19847--tensai-ouji-no-akaji-kokka-saisei-jutsu-souda",
-      "source": "MangaLib",
-      "en": "The Genius Prince's Guide to Raising a Nation Out of Debt",
-      "uaSource": "hikka"
-    },
-    {
       "id": "48864",
       "title": "Реінкарнація аристократа: найсильніша сила від народження",
       "original": "Kizoku Tensei: Megumareta Umare kara Saikyou no Chikara wo Eru",
@@ -518,7 +496,7 @@ const MANGA = {
     },
     {
       "id": "z556",
-      "title": "У Комі Проблеми Зі Спілкуванням",
+      "title": "У Комі проблеми зі спілкуванням",
       "en": "Komi Can't Communicate",
       "original": "Komi-San Wa Komyushou Desu",
       "folder": "Читаю",
@@ -614,7 +592,8 @@ const MANGA = {
       "203475": "Тільки я візьму новий рівень: Походження мисливця",
       "226780": "Онлайн-гра: я — тінь, убивця божественного рівня",
       "258957": "Грайся, як заманеться",
-      "272331": "Романтична комедія, у якій героїня наприкінці помирає"
+      "272331": "Романтична комедія, у якій героїня наприкінці помирає",
+      "z556": "У Комі проблеми зі спілкуванням"
     }
   }
 };
