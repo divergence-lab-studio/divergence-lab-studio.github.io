@@ -19,7 +19,7 @@ const FAVORITES = {
     "items": [
       {
         "id": "steinsgate-f29797",
-        "title": "Штайнова;Брама",
+        "title": "Брама Штейна",
         "original": "Steins;Gate",
         "score": 10,
         "years": "2011",
@@ -29,7 +29,7 @@ const FAVORITES = {
       },
       {
         "id": "steinsgate-0-4f9814",
-        "title": "Штайнова;Брама 0",
+        "title": "Брама Штейна 0",
         "original": "Steins;Gate 0",
         "score": 10,
         "years": "2018",
