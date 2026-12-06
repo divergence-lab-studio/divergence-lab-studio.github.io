@@ -413,7 +413,7 @@ html { -webkit-tap-highlight-color: transparent; }
 @property --teal { syntax: "<color>"; inherits: true; initial-value: #3fe0c5; }
 @property --card { syntax: "<color>"; inherits: true; initial-value: rgba(255, 138, 31, 0.035); }
 @property --line { syntax: "<color>"; inherits: true; initial-value: rgba(255, 179, 92, 0.14); }
-body { transition: --fg 2.5s ease, --muted 2.5s ease, --amber 2.5s ease, --amber-hot 2.5s ease, --teal 2.5s ease, --card 2.5s ease, --line 2.5s ease; }
+body { transition: --fg 1.5s ease, --muted 1.5s ease, --amber 1.5s ease, --amber-hot 1.5s ease, --teal 1.5s ease, --card 1.5s ease, --line 1.5s ease; }
 /* Line R: pale void, so the page switches to dark text to stay readable */
 body.sg-r {
   --fg: #1b1510; --muted: #554a40; --amber: #b05800; --amber-hot: #9a4a00; --teal: #0b7565;
@@ -421,10 +421,9 @@ body.sg-r {
 }
 .vignette { transition: opacity 1.5s; }
 body.sg .vignette { opacity: 0; }
-.scanlines { transition: opacity 2.5s; }
+.scanlines { transition: opacity 1.5s; }
 body.sg-r .scanlines { opacity: .12; }
-body.sg .nav { transition: background 2.5s, backdrop-filter .4s, padding .4s; }
-body.sg-r .nav.scrolled { background: rgba(236, 232, 225, .78); }
+body.sg-r .nav::before { background: rgba(236, 232, 225, .78); }
 
 .sg-overlay {
   position: fixed; inset: 0; z-index: 110; background: #000;
@@ -450,3 +449,21 @@ body.sg-r .nav.scrolled { background: rgba(236, 232, 225, .78); }
 @keyframes spark { to { transform: translate(var(--dx), var(--dy)) scale(.2); opacity: 0; } }
 .nixie-small.confused { animation: jitter .3s steps(2) infinite; }
 @keyframes jitter { 50% { transform: translate(.6px, -.4px); } }
+
+/* ===== v5 fixes ===== */
+/* Nav glass lives on a pseudo-element: a backdrop-filter on .nav itself would
+   trap the fixed mobile menu inside the nav bar when the page is scrolled. */
+.nav.scrolled { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; border-bottom-color: transparent; }
+.nav::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: rgba(10,7,5,.7); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line); opacity: 0; transition: opacity .4s, background 1.5s;
+}
+.nav.scrolled::before { opacity: 1; }
+.menu-open .nav::before { opacity: 0; }
+/* Mobile menu and mascot bubble keep their own dark look on every world line */
+@media (max-width: 1020px) {
+  .nav nav { background: rgba(10,7,5,.97); }
+  .nav nav a { color: #f4ece2; }
+}
+.bubble { color: #f4ece2; background: #1a120b; border-color: #ff8a1f; }

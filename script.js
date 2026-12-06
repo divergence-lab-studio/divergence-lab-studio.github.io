@@ -445,15 +445,15 @@
     for (let x = 0; x < tipX; x += seg) xs.push(x);
     xs.push(tipX);
     const cy = (x) => H * (0.55 + 0.04 * Math.sin((x / W) * 2.4 + t * 0.15));
-    const ph = (x) => (x / W) * turns * 6.283 - t * 0.6;
+    const ph = (x) => (x / W) * turns * 6.283 + t * 0.6;
     const Y = (s, x) => cy(x) + A * Math.sin(ph(x) + s * Math.PI);
     const Z = (s, x) => Math.cos(ph(x) + s * Math.PI);
 
     const strands = [
       { s: 0, act: 1 - L, col: mix([255, 196, 72], [190, 132, 24], L), a0: 0.22 + 0.4 * L, a1: 1 - 0.15 * L,
-        w: 1.3 + 1.9 * (1 - L), glowCol: "rgba(255,170,40,.95)", glow: 18 * (1 - L) },
+        w: 2.6 + 2.6 * (1 - L), glowCol: "rgba(255,170,40,.95)", glow: 26 * (1 - L) },
       { s: 1, act: L, col: mix([210, 206, 198], [255, 255, 255], L), a0: 0.18 + 0.55 * L, a1: 0.5 + 0.5 * L,
-        w: 1.1 + 2.1 * L, glowCol: "rgba(70,64,58,.6)", glow: 12 * L },
+        w: 2.2 + 2.8 * L, glowCol: "rgba(70,64,58,.6)", glow: 16 * L },
     ];
     const path = (S, front) => {
       ctx.beginPath();
@@ -492,7 +492,7 @@
     const pulse = 1 + 0.06 * Math.sin(t * 2);
     [...strands].sort((a, b) => a.act - b.act).forEach((S) => {
       const x = tipX, y = Y(S.s, x);
-      const r = (5 + 30 * S.act) * dpr * pulse;
+      const r = (7 + 38 * S.act) * dpr * pulse;
       const g = ctx.createRadialGradient(x, y, 0, x, y, r);
       if (S.s === 0) {
         g.addColorStop(0, `rgba(255,246,215,${0.35 + 0.65 * S.act})`);
@@ -524,7 +524,7 @@
     const t = ts / 1000 + scrollY * 0.002;
     const sp = still() ? 99 : dt;
     sgMix = approach(sgMix, sg ? 1 : 0, sp / 1.2);
-    light = approach(light, lightTarget, sp / 2.5);
+    light = approach(light, lightTarget, sp / 1.5);
     ctx.clearRect(0, 0, W, H);
     if (sgMix < 1) drawNormal(t, dt);
     if (sgMix > 0) drawSG(t, sgMix);
@@ -624,7 +624,7 @@
   // Now and then the reading slips to line R (and back). Slow fades only.
   function scheduleR() {
     clearTimeout(rTimer);
-    if (sg) rTimer = setTimeout(() => setR(true), 18000 + Math.random() * 8000);
+    if (sg) rTimer = setTimeout(() => setR(true), 11000 + Math.random() * 6000);
   }
   function setR(on) {
     clearTimeout(rTimer);
@@ -632,7 +632,7 @@
     if (on && still()) return scheduleR();
     lightTarget = on ? 1 : 0;
     document.body.classList.toggle("sg-r", on);
-    if (on) { startFlicker(); rTimer = setTimeout(() => setR(false), 7000 + Math.random() * 3000); }
+    if (on) { startFlicker(); rTimer = setTimeout(() => setR(false), 13000 + Math.random() * 5000); }
     else { stopFlicker(); scheduleR(); }
     kick();
   }
