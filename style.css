@@ -393,7 +393,7 @@ html { -webkit-tap-highlight-color: transparent; }
 @media (max-width: 680px) { .card.featured { grid-column: auto; } }
 .card { min-height: 0; }
 .card h3 { margin-top: 0; padding-top: 36px; }
-.card-foot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px; margin-top: 20px; }
+.card-foot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px; margin-top: auto; padding-top: 20px; }
 .card-foot .tags { margin-top: 0; }
 .card-arrow { position: static; opacity: .55; transform: none; white-space: nowrap; font-size: .8rem; margin-left: auto; }
 .card:hover .card-arrow { opacity: 1; transform: translateX(4px); }
