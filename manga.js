@@ -37,92 +37,43 @@ const MANGA = {
       "uaSource": "hikka"
     },
     {
-      "id": "7010",
-      "title": "Hail The King!",
-      "original": "Guowang Wansui",
-      "kind": "Маньхуа",
-      "folder": "Прочитано",
-      "chapter": 126,
-      "poster": "manga/7010.jpg",
-      "link": "https://mangalib.me/ru/manga/7010--quoc-vuong-van-tue",
-      "source": "MangaLib"
-    },
-    {
       "id": "33948",
-      "title": "Helltaker Pancake recipe",
+      "title": "Helltaker: рецепт млинців",
       "original": "",
       "kind": "Комикс",
       "folder": "Прочитано",
       "chapter": null,
       "poster": "manga/33948.jpg",
       "link": "https://mangalib.me/ru/manga/33948--helltaker-pancake-recipe",
-      "source": "MangaLib"
-    },
-    {
-      "id": "203475",
-      "title": "Solo Leveling: Hunter Origin",
-      "original": "Na Honjaman Lebel-eob: Eolaijeuui Heonteo Olijin",
-      "kind": "Манхва",
-      "folder": "Прочитано",
-      "chapter": 6,
-      "poster": "manga/203475.jpg",
-      "link": "https://mangalib.me/ru/manga/203475--hunter-origin-alicia-blanches-story",
-      "source": "MangaLib"
-    },
-    {
-      "id": "175133",
-      "title": "Sousou no Frieren Anthology",
-      "original": "",
-      "kind": "Манга",
-      "folder": "Прочитано",
-      "chapter": 5,
-      "poster": "manga/175133.jpg",
-      "link": "https://mangalib.me/ru/manga/175133--sousou-no-frieren-anthology",
-      "source": "MangaLib"
+      "source": "MangaLib",
+      "en": "Helltaker Pancake recipe",
+      "uaSource": "manual"
     },
     {
       "id": "382",
-      "title": "The Gamer",
+      "title": "Геймер",
       "original": "",
       "kind": "Манхва",
       "folder": "Прочитано",
       "chapter": 511,
       "poster": "manga/382.jpg",
       "link": "https://mangalib.me/ru/manga/382--the-gamer_",
-      "source": "MangaLib"
+      "source": "MangaLib",
+      "en": "The Gamer",
+      "uaSource": "manual"
     },
     {
       "id": "3250",
-      "title": "The Girl Who Verbally Abuses",
+      "title": "Дівчина, що лається",
       "original": "Batou Shoujo",
       "kind": "Манга",
       "folder": "Прочитано",
       "chapter": null,
       "poster": "manga/3250.jpg",
       "link": "https://mangalib.me/ru/manga/3250--batou-shoujo",
-      "source": "MangaLib"
-    },
-    {
-      "id": "50573",
-      "title": "The Max Level Returner",
-      "original": "na honja manleb gwihwanja",
-      "kind": "Манхва",
-      "folder": "Прочитано",
-      "chapter": 129,
-      "poster": "manga/50573.jpg",
-      "link": "https://mangalib.me/ru/manga/50573--i-am-a-full-returner-alone",
-      "source": "MangaLib"
-    },
-    {
-      "id": "41190",
-      "title": "The Villain Discovered My Identity",
-      "original": "yeog-ege jeongcheleul deulkyeo beolyeossda",
-      "kind": "Манхва",
-      "folder": "Прочитано",
-      "chapter": 152,
-      "poster": "manga/41190.jpg",
-      "link": "https://mangalib.me/ru/manga/41190--yeog-ege-jeongcheleul-deulkyeo-beolyeossda-",
-      "source": "MangaLib"
+      "source": "MangaLib",
+      "en": "The Girl Who Verbally Abuses",
+      "uaSource": "manual"
     },
     {
       "id": "1304",
@@ -138,6 +89,19 @@ const MANGA = {
       "uaSource": "hikka"
     },
     {
+      "id": "41190",
+      "title": "Лиходій дізнався, хто я",
+      "original": "yeog-ege jeongcheleul deulkyeo beolyeossda",
+      "kind": "Манхва",
+      "folder": "Прочитано",
+      "chapter": 152,
+      "poster": "manga/41190.jpg",
+      "link": "https://mangalib.me/ru/manga/41190--yeog-ege-jeongcheleul-deulkyeo-beolyeossda-",
+      "source": "MangaLib",
+      "en": "The Villain Discovered My Identity",
+      "uaSource": "manual"
+    },
+    {
       "id": "1582",
       "title": "Остання гра",
       "original": "",
@@ -149,6 +113,32 @@ const MANGA = {
       "source": "MangaLib",
       "en": "Last game",
       "uaSource": "hikka"
+    },
+    {
+      "id": "50573",
+      "title": "Повернувся з максимальним рівнем",
+      "original": "na honja manleb gwihwanja",
+      "kind": "Манхва",
+      "folder": "Прочитано",
+      "chapter": 129,
+      "poster": "manga/50573.jpg",
+      "link": "https://mangalib.me/ru/manga/50573--i-am-a-full-returner-alone",
+      "source": "MangaLib",
+      "en": "The Max Level Returner",
+      "uaSource": "manual"
+    },
+    {
+      "id": "175133",
+      "title": "Проводжальниця Фрірен. Антологія",
+      "original": "",
+      "kind": "Манга",
+      "folder": "Прочитано",
+      "chapter": 5,
+      "poster": "manga/175133.jpg",
+      "link": "https://mangalib.me/ru/manga/175133--sousou-no-frieren-anthology",
+      "source": "MangaLib",
+      "en": "Sousou no Frieren Anthology",
+      "uaSource": "manual"
     },
     {
       "id": "131974",
@@ -177,6 +167,19 @@ const MANGA = {
       "uaSource": "hikka"
     },
     {
+      "id": "203475",
+      "title": "Тільки я візьму новий рівень: Походження мисливця",
+      "original": "Na Honjaman Lebel-eob: Eolaijeuui Heonteo Olijin",
+      "kind": "Манхва",
+      "folder": "Прочитано",
+      "chapter": 6,
+      "poster": "manga/203475.jpg",
+      "link": "https://mangalib.me/ru/manga/203475--hunter-origin-alicia-blanches-story",
+      "source": "MangaLib",
+      "en": "Solo Leveling: Hunter Origin",
+      "uaSource": "manual"
+    },
+    {
       "id": "2029",
       "title": "Усе, що тобі потрібно, — це вбивати",
       "original": "",
@@ -188,6 +191,19 @@ const MANGA = {
       "source": "MangaLib",
       "en": "All You Need Is Kill",
       "uaSource": "hikka"
+    },
+    {
+      "id": "7010",
+      "title": "Хай живе король!",
+      "original": "Guowang Wansui",
+      "kind": "Маньхуа",
+      "folder": "Прочитано",
+      "chapter": 126,
+      "poster": "manga/7010.jpg",
+      "link": "https://mangalib.me/ru/manga/7010--quoc-vuong-van-tue",
+      "source": "MangaLib",
+      "en": "Hail The King!",
+      "uaSource": "manual"
     },
     {
       "id": "10953",
@@ -203,125 +219,30 @@ const MANGA = {
       "uaSource": "hikka"
     },
     {
-      "id": "272331",
-      "title": "A Romantic Comedy Where the Heroine Dies in the End",
-      "original": "Hiroin ga saigo ni shinu rabu kome",
-      "kind": "Манга",
-      "folder": "Читаю",
-      "chapter": 3,
-      "poster": "manga/272331.jpg",
-      "link": "https://mangalib.me/ru/manga/272331--hiroin-ga-saigo-ni-shinu-rabu-kome",
-      "source": "MangaLib"
-    },
-    {
-      "id": "35012",
-      "title": "Apocalypse Bringer Mynoghra: World Conquest Starts with the Civilization of Ruin",
-      "original": "Isekai Mokushiroku Mainogūra: Hametsu no Bunmei de Hajimeru Sekai Seifuku",
-      "kind": "Манга",
-      "folder": "Читаю",
-      "chapter": 59,
-      "poster": "manga/35012.jpg",
-      "link": "https://mangalib.me/ru/manga/35012--isekai-mokushiroku-mynoghra-hametsu-no-bunmei-de-hajimeru-sekai-seifuku",
-      "source": "MangaLib"
-    },
-    {
       "id": "6183",
-      "title": "Hero? I Quit A Long Time Ago",
+      "title": "Герой? Я давно покинув цю справу",
       "original": "Yingxiong? Wo Zao Jiu Budangle",
       "kind": "Маньхуа",
       "folder": "Читаю",
       "chapter": 439,
       "poster": "manga/6183.jpg",
       "link": "https://mangalib.me/ru/manga/6183--yingxiong-wo-zao-jiu-budangle",
-      "source": "MangaLib"
-    },
-    {
-      "id": "5430",
-      "title": "I Became the Demon Lord so I Created a Dungeon and Spend Heartwarming Time There with Non-Human Girls",
-      "original": "Maou ni Natta node, Dungeon Tsukutte Jingai Musume to Honobono suru",
-      "kind": "Манга",
-      "folder": "Читаю",
-      "chapter": 97,
-      "poster": "manga/5430.jpg",
-      "link": "https://mangalib.me/ru/manga/5430--maou-ni-natta-node-dungeon-tsukutte-jingai-musume-to-honobono-suru",
-      "source": "MangaLib"
-    },
-    {
-      "id": "47172",
-      "title": "I, The Strongest Demon, Have Regained My Youth?!",
-      "original": "Zui Qiang Mo Jun De Wo Turan Bian Xiao Le",
-      "kind": "Маньхуа",
-      "folder": "Читаю",
-      "chapter": 125,
-      "poster": "manga/47172.jpg",
-      "link": "https://mangalib.me/ru/manga/47172--zui-qiang-mo-jun-de-wo-turan-bian-xiaole",
-      "source": "MangaLib"
-    },
-    {
-      "id": "48864",
-      "title": "Noble Reincarnation ~ Blessed With the Strongest Power From Birth",
-      "original": "Kizoku Tensei: Megumareta Umare kara Saikyou no Chikara wo Eru",
-      "kind": "Манга",
-      "folder": "Читаю",
-      "chapter": 57,
-      "poster": "manga/48864.jpg",
-      "link": "https://mangalib.me/ru/manga/48864--kizoku-tensei-megumareta-umare-kara-saikyou-no-chikara-wo-eru",
-      "source": "MangaLib"
-    },
-    {
-      "id": "226780",
-      "title": "Online game: God-level assassin, I am the shadow",
-      "original": "",
-      "kind": "Маньхуа",
-      "folder": "Читаю",
-      "chapter": 140,
-      "poster": "manga/226780.jpg",
-      "link": "https://mangalib.me/ru/manga/226780--online-game-god-level-assassin-i-am-the-shadow",
-      "source": "MangaLib"
+      "source": "MangaLib",
+      "en": "Hero? I Quit A Long Time Ago",
+      "uaSource": "manual"
     },
     {
       "id": "258957",
-      "title": "Play Play As You Please",
+      "title": "Грайся, як заманеться",
       "original": "Yuuyuu Jiteki",
       "kind": "Манга",
       "folder": "Читаю",
       "chapter": null,
       "poster": "manga/258957.jpg",
       "link": "https://mangalib.me/ru/manga/258957--yuyujite-ki",
-      "source": "MangaLib"
-    },
-    {
-      "id": "133758",
-      "title": "Romeria Senki-The Countess, even after defeating the Demon King, will organize an army because it seems to be a human race-",
-      "original": "Romeria senki~ hakushaku reijō, maō o taoshita nochi mo jinrui yaba-sōdakara guntai soshiki suru~",
-      "kind": "Манга",
-      "folder": "Читаю",
-      "chapter": null,
-      "poster": "manga/133758.jpg",
-      "link": "https://mangalib.me/ru/manga/133758--romeria-senki-hakushaku-reijo-mao-o-taoshita-nochi-mo-jinrui-yaba-sodakara-guntai-soshiki-suru",
-      "source": "MangaLib"
-    },
-    {
-      "id": "55134",
-      "title": "Sss level suicide hunter",
-      "original": "Sssgeub jasalheonteo",
-      "kind": "Манхва",
-      "folder": "Читаю",
-      "chapter": 153,
-      "poster": "manga/55134.jpg",
-      "link": "https://mangalib.me/ru/manga/55134--sssgeubjasalheonteo",
-      "source": "MangaLib"
-    },
-    {
-      "id": "23270",
-      "title": "Villainess Level 99 ~I may be the Hidden Boss but I'm not the Demon Lord~",
-      "original": "Akuyaku Reijou Reberu 99 ~Watashi wa UraBOSU desuga Maou de wa arimasen~",
-      "kind": "Манга",
-      "folder": "Читаю",
-      "chapter": null,
-      "poster": "manga/23270.jpg",
-      "link": "https://mangalib.me/ru/manga/23270--akuyaku-reijou-reberu-99-watashi-wa-urabosu-desuga-maou-de-wa-arimasen",
-      "source": "MangaLib"
+      "source": "MangaLib",
+      "en": "Play Play As You Please",
+      "uaSource": "manual"
     },
     {
       "id": "297",
@@ -335,6 +256,45 @@ const MANGA = {
       "source": "MangaLib",
       "en": "Welcome to the NHK!",
       "uaSource": "hikka"
+    },
+    {
+      "id": "23270",
+      "title": "Лиходійка 99 рівня: я, може, й прихований бос, але не Король демонів",
+      "original": "Akuyaku Reijou Reberu 99 ~Watashi wa UraBOSU desuga Maou de wa arimasen~",
+      "kind": "Манга",
+      "folder": "Читаю",
+      "chapter": null,
+      "poster": "manga/23270.jpg",
+      "link": "https://mangalib.me/ru/manga/23270--akuyaku-reijou-reberu-99-watashi-wa-urabosu-desuga-maou-de-wa-arimasen",
+      "source": "MangaLib",
+      "en": "Villainess Level 99 ~I may be the Hidden Boss but I'm not the Demon Lord~",
+      "uaSource": "manual"
+    },
+    {
+      "id": "35012",
+      "title": "Майногра, провісниця апокаліпсису: завоювання світу починається з цивілізації руїни",
+      "original": "Isekai Mokushiroku Mainogūra: Hametsu no Bunmei de Hajimeru Sekai Seifuku",
+      "kind": "Манга",
+      "folder": "Читаю",
+      "chapter": 59,
+      "poster": "manga/35012.jpg",
+      "link": "https://mangalib.me/ru/manga/35012--isekai-mokushiroku-mynoghra-hametsu-no-bunmei-de-hajimeru-sekai-seifuku",
+      "source": "MangaLib",
+      "en": "Apocalypse Bringer Mynoghra: World Conquest Starts with the Civilization of Ruin",
+      "uaSource": "manual"
+    },
+    {
+      "id": "55134",
+      "title": "Мисливець-самогубець рівня SSS",
+      "original": "Sssgeub jasalheonteo",
+      "kind": "Манхва",
+      "folder": "Читаю",
+      "chapter": 153,
+      "poster": "manga/55134.jpg",
+      "link": "https://mangalib.me/ru/manga/55134--sssgeubjasalheonteo",
+      "source": "MangaLib",
+      "en": "Sss level suicide hunter",
+      "uaSource": "manual"
     },
     {
       "id": "7175",
@@ -376,6 +336,19 @@ const MANGA = {
       "uaSource": "hikka"
     },
     {
+      "id": "226780",
+      "title": "Онлайн-гра: я — тінь, убивця божественного рівня",
+      "original": "",
+      "kind": "Маньхуа",
+      "folder": "Читаю",
+      "chapter": 140,
+      "poster": "manga/226780.jpg",
+      "link": "https://mangalib.me/ru/manga/226780--online-game-god-level-assassin-i-am-the-shadow",
+      "source": "MangaLib",
+      "en": "Online game: God-level assassin, I am the shadow",
+      "uaSource": "manual"
+    },
+    {
       "id": "34466",
       "title": "Погляд усеобізнаного читача",
       "original": "Jeonjijeog dogja sijeom",
@@ -400,6 +373,32 @@ const MANGA = {
       "source": "MangaLib",
       "en": "The Genius Prince's Guide to Raising a Nation Out of Debt",
       "uaSource": "hikka"
+    },
+    {
+      "id": "48864",
+      "title": "Реінкарнація аристократа: найсильніша сила від народження",
+      "original": "Kizoku Tensei: Megumareta Umare kara Saikyou no Chikara wo Eru",
+      "kind": "Манга",
+      "folder": "Читаю",
+      "chapter": 57,
+      "poster": "manga/48864.jpg",
+      "link": "https://mangalib.me/ru/manga/48864--kizoku-tensei-megumareta-umare-kara-saikyou-no-chikara-wo-eru",
+      "source": "MangaLib",
+      "en": "Noble Reincarnation ~ Blessed With the Strongest Power From Birth",
+      "uaSource": "manual"
+    },
+    {
+      "id": "272331",
+      "title": "Романтична комедія, у якій героїня наприкінці помирає",
+      "original": "Hiroin ga saigo ni shinu rabu kome",
+      "kind": "Манга",
+      "folder": "Читаю",
+      "chapter": 3,
+      "poster": "manga/272331.jpg",
+      "link": "https://mangalib.me/ru/manga/272331--hiroin-ga-saigo-ni-shinu-rabu-kome",
+      "source": "MangaLib",
+      "en": "A Romantic Comedy Where the Heroine Dies in the End",
+      "uaSource": "manual"
     },
     {
       "id": "254",
@@ -452,11 +451,71 @@ const MANGA = {
       "source": "MangaLib",
       "en": "Hero killer",
       "uaSource": "hikka"
+    },
+    {
+      "id": "133758",
+      "title": "Хроніки Ромерії: графиня й після перемоги над Королем демонів збирає армію, бо людство, схоже, в небезпеці",
+      "original": "Romeria senki~ hakushaku reijō, maō o taoshita nochi mo jinrui yaba-sōdakara guntai soshiki suru~",
+      "kind": "Манга",
+      "folder": "Читаю",
+      "chapter": null,
+      "poster": "manga/133758.jpg",
+      "link": "https://mangalib.me/ru/manga/133758--romeria-senki-hakushaku-reijo-mao-o-taoshita-nochi-mo-jinrui-yaba-sodakara-guntai-soshiki-suru",
+      "source": "MangaLib",
+      "en": "Romeria Senki-The Countess, even after defeating the Demon King, will organize an army because it seems to be a human race-",
+      "uaSource": "manual"
+    },
+    {
+      "id": "5430",
+      "title": "Я став Королем демонів, тож збудував підземелля й затишно живу там із дівчатами-нелюдьми",
+      "original": "Maou ni Natta node, Dungeon Tsukutte Jingai Musume to Honobono suru",
+      "kind": "Манга",
+      "folder": "Читаю",
+      "chapter": 97,
+      "poster": "manga/5430.jpg",
+      "link": "https://mangalib.me/ru/manga/5430--maou-ni-natta-node-dungeon-tsukutte-jingai-musume-to-honobono-suru",
+      "source": "MangaLib",
+      "en": "I Became the Demon Lord so I Created a Dungeon and Spend Heartwarming Time There with Non-Human Girls",
+      "uaSource": "manual"
+    },
+    {
+      "id": "47172",
+      "title": "Я, найсильніший Король демонів, раптом помолодшав?!",
+      "original": "Zui Qiang Mo Jun De Wo Turan Bian Xiao Le",
+      "kind": "Маньхуа",
+      "folder": "Читаю",
+      "chapter": 125,
+      "poster": "manga/47172.jpg",
+      "link": "https://mangalib.me/ru/manga/47172--zui-qiang-mo-jun-de-wo-turan-bian-xiaole",
+      "source": "MangaLib",
+      "en": "I, The Strongest Demon, Have Regained My Youth?!",
+      "uaSource": "manual"
     }
   ],
   "config": {
     "order": [],
     "hidden": [],
-    "extra": []
+    "extra": [],
+    "titles": {
+      "382": "Геймер",
+      "3250": "Дівчина, що лається",
+      "5430": "Я став Королем демонів, тож збудував підземелля й затишно живу там із дівчатами-нелюдьми",
+      "6183": "Герой? Я давно покинув цю справу",
+      "7010": "Хай живе король!",
+      "23270": "Лиходійка 99 рівня: я, може, й прихований бос, але не Король демонів",
+      "33948": "Helltaker: рецепт млинців",
+      "35012": "Майногра, провісниця апокаліпсису: завоювання світу починається з цивілізації руїни",
+      "41190": "Лиходій дізнався, хто я",
+      "47172": "Я, найсильніший Король демонів, раптом помолодшав?!",
+      "48864": "Реінкарнація аристократа: найсильніша сила від народження",
+      "50573": "Повернувся з максимальним рівнем",
+      "55134": "Мисливець-самогубець рівня SSS",
+      "133758": "Хроніки Ромерії: графиня й після перемоги над Королем демонів збирає армію, бо людство, схоже, в небезпеці",
+      "175133": "Проводжальниця Фрірен. Антологія",
+      "203475": "Тільки я візьму новий рівень: Походження мисливця",
+      "226780": "Онлайн-гра: я — тінь, убивця божественного рівня",
+      "258957": "Грайся, як заманеться",
+      "272331": "Романтична комедія, у якій героїня наприкінці помирає"
+    }
   }
 };
