@@ -89,17 +89,6 @@ async function hikkaUa(names) {
   }
   return null;
 }
-// ---------- Zenko (tools/update-zenko.mjs) — skip titles already read on MangaLib ----------
-const zPath = path.join(ROOT, "zenko.json");
-const zenko = fs.existsSync(zPath) ? JSON.parse(fs.readFileSync(zPath, "utf8")) : [];
-const libItems = [...seen.values()];
-let zAdded = 0;
-for (const z of zenko) {
-  const dup = libItems.some((m) => [z.en, z.original].filter(Boolean).some((a) => [m.title, m.original].filter(Boolean).some((b) => similar(a, b) >= 0.8)));
-  if (!dup && !seen.has(z.id)) { seen.set(z.id, z); zAdded++; }
-}
-if (zenko.length) console.log(`zenko: ${zenko.length} titles, ${zAdded} not on MangaLib`);
-
 for (const m of seen.values()) {
   const manual = (cfg.titles || {})[m.id];
   const ua = manual || (m.source === "MangaLib" ? await hikkaUa([m.original || m.title, m.title]) : null);
@@ -111,6 +100,29 @@ for (const m of seen.values()) {
 }
 
 const rank = { "Улюблене": 0, "Прочитано": 1, "Читаю": 2 };
+// ---------- Zenko (tools/update-zenko.mjs) — skip titles already on MangaLib ----------
+// Compared after Ukrainian titles are known: by English, original and Ukrainian names.
+const zPath = path.join(ROOT, "zenko.json");
+const zenko = fs.existsSync(zPath) ? JSON.parse(fs.readFileSync(zPath, "utf8")) : [];
+const libItems = [...seen.values()];
+const same = (x, y) => {
+  const p = norm(x).replace(/ /g, ""), q = norm(y).replace(/ /g, "");
+  if (!p || !q) return false;
+  if (Math.min(p.length, q.length) >= 10 && (p.includes(q) || q.includes(p))) return true;
+  return similar(x, y) >= 0.8;
+};
+let zAdded = 0;
+for (const z0 of zenko) {
+  const z = { ...z0, title: z0.title.trim(), en: (z0.en || "").trim() };
+  const manual = (cfg.titles || {})[z.id];
+  if (manual) { z.en = z.en || z.title; z.title = manual; }
+  const mine = [z.title, z.en, z.original].filter(Boolean);
+  const twin = libItems.find((m) => mine.some((x) => [m.title, m.en, m.original].filter(Boolean).some((y) => same(x, y))));
+  if (twin) { if ((rank[z.folder] ?? 3) < (rank[twin.folder] ?? 3)) twin.folder = z.folder; continue; } // keep the better folder
+  if (!seen.has(z.id)) { seen.set(z.id, z); zAdded++; }
+}
+if (zenko.length) console.log(`zenko: ${zenko.length} titles, ${zAdded} not on MangaLib`);
+
 const hidden = new Set(cfg.hidden || []);
 const pos = new Map((cfg.order || []).map((id, i) => [id, i]));
 const list = [...seen.values()].map((m) => (hidden.has(m.id) ? { ...m, hidden: true } : m))
