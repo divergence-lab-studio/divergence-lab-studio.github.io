@@ -9,6 +9,115 @@ const MANGA = {
     "favorite": 2,
     "planned": 11
   },
+  "pedestal": {
+    "title": "Брама Штейна",
+    "items": [
+      {
+        "id": "38149",
+        "title": "Штайнова;Брама: Арклайт точки на нескінченності",
+        "original": "Steins;Gate: Mugen Enten no Arc Light",
+        "kind": "Манга",
+        "folder": "Брама Штейна",
+        "chapter": null,
+        "poster": "manga/38149.jpg",
+        "link": "https://mangalib.me/ru/manga/38149--steinsgate-mugen-enten-no-arc-light",
+        "source": "MangaLib",
+        "en": "Steins;Gate - Arc Light of the Point at Infinity",
+        "uaSource": "hikka"
+      },
+      {
+        "id": "6138",
+        "title": "Штайнова;Брама 0",
+        "original": "Steins;Gate 0",
+        "kind": "Манга",
+        "folder": "Брама Штейна",
+        "chapter": null,
+        "poster": "manga/6138.jpg",
+        "link": "https://mangalib.me/ru/manga/6138--steinsgate-0",
+        "source": "MangaLib",
+        "en": "Steins;Gate 0",
+        "uaSource": "hikka"
+      },
+      {
+        "id": "3967",
+        "title": "Штайнова;Брама: Найсильніша в історії легка лихоманка",
+        "original": "Steins;Gate - Shijou Saikyou no Slight Fever",
+        "kind": "Манга",
+        "folder": "Брама Штейна",
+        "chapter": null,
+        "poster": "manga/3967.jpg",
+        "link": "https://mangalib.me/ru/manga/3967--steinsgate-shijou-saikyou-no-slight-fever",
+        "source": "MangaLib",
+        "en": "Steins;Gate - History's Strongest Slight Fever",
+        "uaSource": "hikka"
+      },
+      {
+        "id": "3966",
+        "title": "Штайнова;Брама: Браунівський рух любові та ненависті",
+        "original": "Steins;Gate - Onshuu no Brownian Motion",
+        "kind": "Манга",
+        "folder": "Брама Штейна",
+        "chapter": null,
+        "poster": "manga/3966.jpg",
+        "link": "https://mangalib.me/ru/manga/3966--steinsgate-onshuu-no-brownian-motion",
+        "source": "MangaLib",
+        "en": "Steins;Gate - Braunian Motion of Love and Hate",
+        "uaSource": "hikka"
+      },
+      {
+        "id": "3969",
+        "title": "Штайнова;Брама: Обійми майбутньої коханої",
+        "original": "Steins;Gate - Hiyoku Renri no Future Honey",
+        "kind": "Манга",
+        "folder": "Брама Штейна",
+        "chapter": null,
+        "poster": "manga/3969.jpg",
+        "link": "https://mangalib.me/ru/manga/3969--steinsgate-hiyoku-renri-no-future-honey",
+        "source": "MangaLib",
+        "en": "Steins;Gate - Loving Vows of the Future Honey",
+        "uaSource": "hikka"
+      },
+      {
+        "id": "3968",
+        "title": "Штайнова;Брама: Епіграф замкнутої кривої",
+        "original": "Steins;Gate - Heiji Kyokusen no Epigraph",
+        "kind": "Манга",
+        "folder": "Брама Штейна",
+        "chapter": null,
+        "poster": "manga/3968.jpg",
+        "link": "https://mangalib.me/ru/manga/3968--steinsgate-heiji-kyokusen-no-epigraph",
+        "source": "MangaLib",
+        "en": "Steins;Gate - Epigraph of the Closed Curve",
+        "uaSource": "hikka"
+      },
+      {
+        "id": "3970",
+        "title": "Штайнова;Брама: Вавилон загублених сердець",
+        "original": "Steins;Gate - Aishin Meizu no Babel",
+        "kind": "Манга",
+        "folder": "Брама Штейна",
+        "chapter": null,
+        "poster": "manga/3970.jpg",
+        "link": "https://mangalib.me/ru/manga/3970--steinsgate-aishin-meizu-no-babel",
+        "source": "MangaLib",
+        "en": "Steins;Gate - Tower of Babe",
+        "uaSource": "hikka"
+      },
+      {
+        "id": "3958",
+        "title": "Штайнова;Брама",
+        "original": "Steins;Gate",
+        "kind": "Манга",
+        "folder": "Брама Штейна",
+        "chapter": null,
+        "poster": "manga/3958.jpg",
+        "link": "https://mangalib.me/ru/manga/3958--steinsgate",
+        "source": "MangaLib",
+        "en": "Steins Gate",
+        "uaSource": "hikka"
+      }
+    ]
+  },
   "manga": [
     {
       "id": "19847",
@@ -72,17 +181,6 @@ const MANGA = {
       "source": "MangaLib",
       "en": "Helltaker Pancake recipe",
       "uaSource": "manual"
-    },
-    {
-      "id": "z3369",
-      "title": "Брама Штейна",
-      "en": "",
-      "original": "Steins;Gate",
-      "folder": "Прочитано",
-      "chapter": null,
-      "link": "https://zenko.online/titles/3369",
-      "source": "Zenko",
-      "poster": "manga/z3369.webp"
     },
     {
       "id": "382",
