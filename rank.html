@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Турнір — Divergence Lab</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=JetBrains+Mono:wght@400;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=202612061721">
+  <style>
+    body { padding: 24px clamp(16px, 5vw, 60px) 60px; }
+    .wrap { max-width: 1000px; margin: 0 auto; }
+    .bar { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 40px; }
+    .bar a, .tool { font-family: var(--mono); font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--amber-hot); border: 1px solid var(--line); border-radius: 4px; padding: 8px 12px; transition: border-color .3s; }
+    .bar a:hover, .tool:hover { border-color: var(--amber); }
+    h1 { font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: clamp(2.4rem, 8vw, 5rem); line-height: .95; margin-bottom: 12px; }
+    .lead { color: var(--muted); max-width: 640px; margin-bottom: 26px; }
+    .progress-line { height: 4px; background: var(--line); border-radius: 4px; overflow: hidden; margin: 8px 0 6px; }
+    .progress-line i { display: block; height: 100%; width: 0; background: var(--amber); box-shadow: var(--glow); transition: width .3s; }
+    .meta { font-family: var(--mono); font-size: .75rem; color: var(--muted); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .duel { display: grid; grid-template-columns: minmax(0, 290px) auto minmax(0, 290px); justify-content: center; gap: clamp(12px, 3vw, 30px); align-items: center; margin: 30px 0 20px; }
+    .vs { font-family: var(--display); font-size: clamp(1.4rem, 4vw, 2.4rem); color: var(--amber); text-shadow: var(--glow); }
+    .pick { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--card); text-align: left; transition: border-color .2s, transform .2s, box-shadow .2s; }
+    .pick:hover, .pick:focus-visible { border-color: var(--amber); transform: translateY(-4px); box-shadow: 0 0 30px rgba(255,138,31,.25); outline: none; }
+    .pick img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; display: block; }
+    .pick b { display: block; padding: 12px 14px 4px; font-size: clamp(.9rem, 2vw, 1.05rem); line-height: 1.25; }
+    .pick span { display: block; padding: 0 14px 14px; font-family: var(--mono); font-size: .7rem; color: var(--muted); }
+    .tools { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+    .tool { background: none; cursor: pointer; }
+    .hint { text-align: center; font-family: var(--mono); font-size: .72rem; color: var(--muted); margin-top: 14px; }
+    .result { display: none; }
+    .done .duel, .done .duel-tools, .done .hint { display: none; }
+    .done .result { display: block; }
+    .res-list { list-style: none; display: grid; gap: 8px; margin: 20px 0 26px; padding: 0; counter-reset: r; }
+    .res-list li { display: grid; grid-template-columns: 44px 40px 1fr auto; gap: 12px; align-items: center; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); }
+    .res-list .n { font-family: var(--mono); color: var(--amber-hot); font-size: .85rem; }
+    .res-list img { width: 40px; height: 56px; object-fit: cover; border-radius: 3px; }
+    .res-list .t { font-size: .92rem; line-height: 1.25; }
+    .res-list .mv { display: flex; gap: 4px; }
+    .res-list .mv button { width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 4px; color: var(--amber-hot); }
+    .res-list .mv button:hover { border-color: var(--amber); }
+    .res-list .mv button:disabled { opacity: .25; cursor: default; }
+    .steps { color: var(--muted); margin: 18px 0; padding-left: 20px; display: grid; gap: 6px; }
+    .steps b { color: var(--fg); }
+    .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #1a120b; color: #f4ece2; border: 1px solid #ff8a1f; border-radius: 8px; padding: 10px 16px; font-family: var(--mono); font-size: .8rem; opacity: 0; transition: opacity .3s; pointer-events: none; z-index: 50; }
+    .toast.on { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="wrap" id="app">
+    <div class="bar">
+      <a href="favorites.html">← До улюбленого</a>
+      <a href="index.html">Лабораторія</a>
+    </div>
+    <p class="mono kicker">// ТУРНІР СВІТОВИХ ЛІНІЙ</p>
+    <h1>Що краще?</h1>
+    <p class="lead">Обирай одне з двох — сайт сам вибудує повний рейтинг, ставлячи якомога менше питань. Прогрес зберігається в цьому браузері, тож можна зупинитися й продовжити пізніше.</p>
+
+    <div class="progress-line"><i id="bar"></i></div>
+    <div class="meta"><span id="count"></span><span id="left"></span></div>
+
+    <div class="duel" id="duel">
+      <button class="pick" id="A" type="button"></button>
+      <span class="vs">VS</span>
+      <button class="pick" id="B" type="button"></button>
+    </div>
+    <div class="tools duel-tools">
+      <button class="tool" id="undo" type="button">↶ Назад</button>
+      <button class="tool" id="manual" type="button">Пропустити й розставити вручну</button>
+      <button class="tool" id="reset" type="button">Почати спочатку</button>
+    </div>
+    <p class="hint">Клавіші: ← ліве · → праве · Backspace — назад</p>
+
+    <div class="result">
+      <h2 class="section-title" style="font-size:clamp(2rem,6vw,3.4rem);margin:40px 0 10px">Рейтинг готовий</h2>
+      <p class="lead">Можна ще підправити порядок стрілками. Коли все гаразд — збережи його на сайт:</p>
+      <ol class="steps">
+        <li>Натисни <b>«Скопіювати»</b>.</li>
+        <li>Натисни <b>«Відкрити на GitHub»</b>, виділи весь текст файлу й встав скопійоване замість нього.</li>
+        <li>Внизу натисни <b>«Commit changes»</b>. За хвилину-дві новий порядок з'явиться на сайті сам.</li>
+      </ol>
+      <div class="tools">
+        <button class="tool" id="copy" type="button">Скопіювати</button>
+        <a class="tool" id="gh" target="_blank" rel="noopener" href="https://github.com/divergence-lab-studio/divergence-lab-studio.github.io/edit/main/favorites-order.json">Відкрити на GitHub ↗</a>
+        <button class="tool" id="dl" type="button">Завантажити файл</button>
+        <button class="tool" id="again" type="button">Пройти турнір заново</button>
+      </div>
+      <ol class="res-list" id="res"></ol>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script src="favorites.js?v=202612061721"></script>
+  <script>
+    (() => {
+      const F = FAVORITES, $ = (s) => document.querySelector(s);
+      const mk = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
+      const idOf = (a) => a.id || a.link.split("/").pop();
+      const list = (F.pedestal ? F.anime : F.anime.filter((a) => !a.pinned));
+      const byId = new Map(list.map((a) => [idOf(a), a]));
+      const ids = list.map(idOf);
+      const KEY = "rank-v1";
+
+      // Saved state: answers to pairs, their order (for undo), optional manual order
+      let st = { memo: {}, history: [], manual: null };
+      try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.memo) st = s; } catch (_) {}
+      const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (_) {} };
+      // Titles added or removed since the last visit
+      if (st.manual) st.manual = st.manual.filter((id) => byId.has(id)).concat(ids.filter((id) => !st.manual.includes(id)));
+
+      // Merge sort that asks for the answers it doesn't know yet.
+      // It's re-run from scratch after every answer; known answers come from memo.
+      const pairKey = (a, b) => (a < b ? a + "|" + b : b + "|" + a);
+      function trySort() {
+        const cmp = (a, b) => {
+          const w = st.memo[pairKey(a, b)];
+          if (w === undefined) throw { need: [a, b] };
+          return w === a ? -1 : 1;
+        };
+        const sort = (arr) => {
+          if (arr.length < 2) return arr;
+          const m = arr.length >> 1, L = sort(arr.slice(0, m)), R = sort(arr.slice(m)), out = [];
+          let i = 0, j = 0;
+          while (i < L.length && j < R.length) out.push(cmp(L[i], R[j]) <= 0 ? L[i++] : R[j++]);
+          return out.concat(L.slice(i), R.slice(j));
+        };
+        try { return { order: sort(ids) }; } catch (e) { if (e.need) return { need: e.need }; throw e; }
+      }
+      const estimate = Math.max(1, Math.round(ids.length * Math.log2(ids.length) - ids.length + 1));
+
+      const fill = (btn, id) => {
+        const a = byId.get(id);
+        btn.innerHTML = "";
+        const img = mk("img"); img.src = a.poster; img.alt = "";
+        btn.append(img, mk("b", null, a.title), mk("span", null, `${a.years} · ${a.score}/10`));
+        btn.dataset.id = id;
+      };
+      let current = null;
+      function render() {
+        const done = st.history.length;
+        $("#count").textContent = `Порівнянь: ${done}`;
+        $("#left").textContent = `приблизно ще ${Math.max(0, estimate - done)}`;
+        $("#bar").style.width = Math.min(100, (done / estimate) * 100) + "%";
+        const r = st.manual ? { order: st.manual } : trySort();
+        if (r.need) {
+          document.body.classList.remove("done");
+          current = Math.random() < 0.5 ? r.need : [r.need[1], r.need[0]];
+          fill($("#A"), current[0]); fill($("#B"), current[1]);
+        } else {
+          document.body.classList.add("done");
+          $("#bar").style.width = "100%";
+          $("#left").textContent = "готово";
+          if (!st.manual) { st.manual = r.order; save(); }
+          renderResult();
+        }
+      }
+      function choose(winner) {
+        if (!current) return;
+        const [a, b] = current;
+        st.memo[pairKey(a, b)] = winner;
+        st.history.push(pairKey(a, b));
+        save(); render();
+      }
+      $("#A").onclick = () => choose($("#A").dataset.id);
+      $("#B").onclick = () => choose($("#B").dataset.id);
+      $("#undo").onclick = () => { const k = st.history.pop(); if (k) { delete st.memo[k]; save(); render(); } };
+      $("#reset").onclick = () => { if (confirm("Стерти всі відповіді й почати спочатку?")) { st = { memo: {}, history: [], manual: null }; save(); render(); } };
+      $("#manual").onclick = () => { st.manual = trySort().order || ids.slice(); save(); render(); };
+      $("#again").onclick = () => { if (confirm("Пройти турнір заново? Поточний рейтинг зітреться.")) { st = { memo: {}, history: [], manual: null }; save(); render(); } };
+      addEventListener("keydown", (e) => {
+        if (document.body.classList.contains("done")) return;
+        if (e.key === "ArrowLeft") choose($("#A").dataset.id);
+        else if (e.key === "ArrowRight") choose($("#B").dataset.id);
+        else if (e.key === "Backspace") $("#undo").click();
+      });
+
+      function renderResult() {
+        const ul = $("#res"); ul.innerHTML = "";
+        st.manual.forEach((id, i) => {
+          const a = byId.get(id); if (!a) return;
+          const li = mk("li"), img = mk("img"); img.src = a.poster; img.alt = "";
+          const mv = mk("div", "mv"), up = mk("button", null, "↑"), dn = mk("button", null, "↓");
+          up.type = dn.type = "button"; up.disabled = i === 0; dn.disabled = i === st.manual.length - 1;
+          up.setAttribute("aria-label", "Вище"); dn.setAttribute("aria-label", "Нижче");
+          const move = (d) => { const o = st.manual; [o[i], o[i + d]] = [o[i + d], o[i]]; save(); renderResult(); };
+          up.onclick = () => move(-1); dn.onclick = () => move(1);
+          mv.append(up, dn);
+          li.append(mk("span", "n", "№" + String(i + 1).padStart(2, "0")), img, mk("span", "t", a.title), mv);
+          ul.append(li);
+        });
+      }
+
+      const config = () => JSON.stringify({
+        pedestalTitle: (F.pedestal && F.pedestal.title) || "Брама Штейна",
+        pedestalNote: (F.pedestal && F.pedestal.note) || "",
+        pedestal: (F.pedestal ? F.pedestal.items : F.anime.filter((a) => a.pinned)).map(idOf),
+        order: st.manual,
+        hidden: F.hidden || [],
+      }, null, 2) + "\n";
+      const toast = (t) => { const e = $("#toast"); e.textContent = t; e.classList.add("on"); setTimeout(() => e.classList.remove("on"), 2200); };
+      $("#copy").onclick = async () => {
+        try { await navigator.clipboard.writeText(config()); toast("Скопійовано"); }
+        catch (_) { prompt("Скопіюй цей текст:", config()); }
+      };
+      $("#dl").onclick = () => {
+        const a = mk("a"); a.href = URL.createObjectURL(new Blob([config()], { type: "application/json" }));
+        a.download = "favorites-order.json"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      };
+      render();
+    })();
+  </script>
+</body>
+</html>
