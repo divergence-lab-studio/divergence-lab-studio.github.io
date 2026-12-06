@@ -315,13 +315,20 @@
   const cur = $(".cursor");
   // (cursor & magnetic effects are hidden by CSS in calm mode)
   let mx = innerWidth / 2, my = innerHeight / 2, cx = mx, cy = my, mouseActive = false;
-  addEventListener("mousemove", (e) => { mx = e.clientX; my = e.clientY; mouseActive = true; });
+  // The cursor eases towards the mouse and stops redrawing once it has caught up.
+  let curRaf = 0;
+  const curLoop = () => {
+    cx += (mx - cx) * 0.2; cy += (my - cy) * 0.2;
+    if (Math.abs(mx - cx) < 0.1 && Math.abs(my - cy) < 0.1) { cx = mx; cy = my; curRaf = 0; }
+    else curRaf = requestAnimationFrame(curLoop);
+    cur.style.transform = `translate(${cx}px, ${cy}px)`;
+  };
+  addEventListener("mousemove", (e) => {
+    mx = e.clientX; my = e.clientY; mouseActive = true;
+    if (fine && !reduced && !curRaf) curRaf = requestAnimationFrame(curLoop);
+  });
   if (fine && !reduced) {
-    (function loop() {
-      cx += (mx - cx) * 0.2; cy += (my - cy) * 0.2;
-      cur.style.transform = `translate(${cx}px, ${cy}px)`;
-      requestAnimationFrame(loop);
-    })();
+    curLoop();
     $$("a, button, .card, .char").forEach((n) => {
       n.addEventListener("mouseenter", () => cur.classList.add("hover"));
       n.addEventListener("mouseleave", () => cur.classList.remove("hover"));
@@ -403,6 +410,35 @@
     const tgt = H * (B.target + 0.025 * Math.sin(t * 0.18 + B.drift + nx * 4));
     return m + (tgt - m) * e;
   }
+  // Canvas text. Drawing text with a web font straight onto the page canvas makes Chrome
+  // re-layout the whole document on every frame, so each label is drawn once into a small
+  // cached image (glow included) and that image is copied instead. Looks the same.
+  let sprites = new Map();
+  if (document.fonts) document.fonts.addEventListener("loadingdone", () => { sprites = new Map(); });
+  function textSprite(str, px, fill, glow) {
+    const key = str + "|" + px + "|" + fill + "|" + glow;
+    let sp = sprites.get(key);
+    if (sp) return sp;
+    if (sprites.size > 300) sprites = new Map();
+    const c = document.createElement("canvas"), x = c.getContext("2d");
+    const font = `${px}px "JetBrains Mono", monospace`;
+    x.font = font;
+    const pad = Math.ceil(glow * 2) + 2, w = Math.ceil(x.measureText(str).width) + pad * 2;
+    c.width = w; c.height = Math.ceil(px * 1.6) + pad * 2;
+    x.font = font; x.fillStyle = fill;
+    if (glow) { x.shadowColor = "rgba(255,110,20,.8)"; x.shadowBlur = glow; }
+    const base = pad + Math.ceil(px * 1.2);
+    x.fillText(str, pad, base);
+    sp = { c, w, pad, base };
+    sprites.set(key, sp);
+    return sp;
+  }
+  // align: "left" | "right" | "center"; (x, y) is the text baseline point, as with fillText
+  function drawText(str, x, y, { size = 10, fill, glow = 0, align = "left" }) {
+    const sp = textSprite(str, Math.round(size * dpr * 10) / 10, fill, glow);
+    const left = align === "right" ? x - (sp.w - sp.pad) : align === "center" ? x - sp.w / 2 : x - sp.pad;
+    ctx.drawImage(sp.c, Math.round(left), Math.round(y - sp.base));
+  }
   const meterText = () => $$(".tube span", small).map((s) => s.textContent).join("");
   const approach = (v, to, step) => (v < to ? Math.min(to, v + step) : Math.max(to, v - step));
   const mix = (a, b, k) => a.map((x, i) => Math.round(x + (b[i] - x) * k)).join(",");
@@ -414,7 +450,6 @@
     branches.forEach((B, i) => (B.glow += ((acc === i ? 1 : 0) - B.glow) * k));
 
     // All branches, faint
-    ctx.font = `${10 * dpr}px "JetBrains Mono", monospace`;
     branches.forEach((B, i) => {
       ctx.beginPath();
       for (let x = B.bx * W; x <= W + seg; x += seg) {
@@ -425,8 +460,7 @@
       ctx.lineWidth = (B.hot ? 1.3 : 1) * dpr;
       ctx.stroke();
       if (B.hot && !small_ && acc !== i) {
-        ctx.fillStyle = "rgba(255,179,92,.24)";
-        ctx.fillText(B.label, W - 80 * dpr, lineY(i, 0.97, t) - 6 * dpr);
+        drawText(B.label, W - 80 * dpr, lineY(i, 0.97, t) - 6 * dpr, { fill: "rgba(255,179,92,.24)" });
       }
     });
     // Trunk, faint
@@ -470,12 +504,7 @@
 
     // Background meter: rides the accented line and mirrors the nav meter
     const ly = Math.min(H - 12 * dpr, Math.max(24 * dpr, lineY(acc, 0.96, t) - 9 * dpr));
-    ctx.font = `${11 * dpr}px "JetBrains Mono", monospace`;
-    ctx.textAlign = "right";
-    ctx.fillStyle = "rgba(255,190,110,.8)";
-    ctx.shadowColor = "rgba(255,110,20,.8)"; ctx.shadowBlur = 8 * dpr;
-    ctx.fillText(meterText(), W - 16 * dpr, ly);
-    ctx.shadowBlur = 0; ctx.textAlign = "left";
+    drawText(meterText(), W - 16 * dpr, ly, { size: 11, fill: "rgba(255,190,110,.8)", glow: 8 * dpr, align: "right" });
   }
 
   // Steins Gate: two world lines twisted into a helix (no rungs).
@@ -582,10 +611,7 @@
 
     // Background meter above the active tip
     const ay = Y(L > 0.5 ? 1 : 0, tipX);
-    ctx.font = `${11 * dpr}px "JetBrains Mono", monospace`;
-    ctx.textAlign = "center";
-    ctx.fillStyle = `rgba(${mix([255, 200, 110], [70, 64, 58], L)},.85)`;
-    ctx.fillText(meterText(), tipX, Math.max(24 * dpr, ay - 44 * dpr));
+    drawText(meterText(), tipX, Math.max(24 * dpr, ay - 44 * dpr), { size: 11, fill: `rgba(${mix([255, 200, 110], [70, 64, 58], L)},.85)`, align: "center" });
     ctx.restore();
   }
 

@@ -24,10 +24,12 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=JetBrains+Mono:wght@400;700&family=Manrope:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=JetBrains+Mono:wght@400;700&family=Manrope:wght@400;500;700&display=swap"></noscript>
   <style>
+    @font-face { font-family: "Oswald Fallback"; src: local("Arial"), local("ArialMT"); size-adjust: 85.6%; ascent-override: 139%; descent-override: 33.9%; line-gap-override: 0%; }
+    @font-face { font-family: "JetBrains Mono Fallback"; src: local("Consolas"); size-adjust: 109.1%; ascent-override: 93.5%; descent-override: 27.5%; line-gap-override: 0%; }
     :root {
       --bg: #0a0705; --paper: #120d09; --fg: #f4ece2; --muted: #a3968a; --line: #3a2c20;
       --amber: #ff8a1f; --amber-hot: #ffb35c; --teal: #3fe0c5;
-      --display: "Oswald", "Arial Narrow", sans-serif; --mono: "JetBrains Mono", Consolas, monospace; --body: "Manrope", system-ui, sans-serif;
+      --display: "Oswald", "Oswald Fallback", "Arial Narrow", sans-serif; --mono: "JetBrains Mono", "JetBrains Mono Fallback", Consolas, monospace; --body: "Manrope", system-ui, sans-serif;
       color-scheme: dark;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -115,11 +117,11 @@
     <section><h2 id="h-docs"></h2><p id="docs"></p></section>
   </article>
 
-  <script src="content-en.js?v=202612062204"></script>
-  <script src="content-es.js?v=202612062204"></script>
-  <script src="content.js?v=202612062204"></script>
-  <script src="i18n.js?v=202612062204"></script>
-  <script src="mascot.js?v=202612062204"></script>
+  <script src="content-en.js?v=202612062242"></script>
+  <script src="content-es.js?v=202612062242"></script>
+  <script src="content.js?v=202612062242"></script>
+  <script src="i18n.js?v=202612062242"></script>
+  <script src="mascot.js?v=202612062242"></script>
   <script>
     (() => {
       const TX = {
@@ -274,7 +276,19 @@
       $("#docs").textContent = L.docs + " ";
       const li = (CONTENT.contact.links.find((l) => l.label === "LinkedIn") || {}).url;
       if (li) { const a = mk("a", null, L.docsLink + " →"); a.href = li + "/details/projects/"; a.target = "_blank"; a.rel = "noopener"; $("#docs").append(a); }
-      $(".sheet").classList.add("ready");
+      // show the sheet once the web fonts are in (max 1 s), so nothing jumps when they swap in
+      const show = () => $(".sheet").classList.add("ready");
+      const fontsIn = () => new Promise((res) => {
+        const t0 = performance.now();
+        (function check() {
+          // the Google Fonts stylesheet is attached asynchronously: wait for it, then load the faces
+          if ([...document.styleSheets].some((s) => (s.href || "").includes("fonts.googleapis"))) {
+            Promise.all(["400 16px Manrope", "700 16px Manrope", "700 16px Oswald", "400 16px \"JetBrains Mono\""].map((f) => document.fonts.load(f))).then(res, res);
+          } else if (performance.now() - t0 < 1000) setTimeout(check, 30);
+          else res();
+        })();
+      });
+      if (document.fonts) Promise.race([fontsIn(), new Promise((r) => setTimeout(r, 1000))]).then(show); else show();
       const m = document.querySelector("[data-mascot-small]"); if (window.Mascot && m) Mascot.mount(m, { talk: false });
     })();
   </script>

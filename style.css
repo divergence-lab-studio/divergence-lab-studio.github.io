@@ -1,4 +1,8 @@
-﻿:root {
+/* Fallback fonts sized like the web fonts: no jump when they load */
+@font-face { font-family: "Oswald Fallback"; src: local("Arial"), local("ArialMT"); size-adjust: 85.6%; ascent-override: 139%; descent-override: 33.9%; line-gap-override: 0%; }
+@font-face { font-family: "JetBrains Mono Fallback"; src: local("Consolas"); size-adjust: 109.1%; ascent-override: 93.5%; descent-override: 27.5%; line-gap-override: 0%; }
+
+:root {
   --bg: #0a0705;
   --fg: #f4ece2;
   --muted: #a3968a;
@@ -9,8 +13,8 @@
   --card: rgba(255, 138, 31, 0.035);
   --line: rgba(255, 179, 92, 0.14);
   --glow: 0 0 6px rgba(255,138,31,.9), 0 0 18px rgba(255,100,0,.6), 0 0 40px rgba(255,80,0,.35);
-  --display: "Oswald", system-ui, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --display: "Oswald", "Oswald Fallback", system-ui, sans-serif;
+  --mono: "JetBrains Mono", "JetBrains Mono Fallback", ui-monospace, monospace;
   --body: "Manrope", system-ui, sans-serif;
 }
 
