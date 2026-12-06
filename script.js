@@ -309,7 +309,7 @@
 
   // ---------- Background: diverging world lines ----------
   const cv = $("#bg"), ctx = cv.getContext("2d");
-  const dpr = Math.min(devicePixelRatio || 1, 2);
+  let dpr = 1;
   // One trunk line runs across the screen; other lines split off it at
   // divergence points and drift to their own futures. One line is "accented"
   // (the current world line); the time leap spins the accent like a roulette.
@@ -319,11 +319,20 @@
   const lineOf = (i) => (i < 0 ? trunk : branches[i]);
   // Steins Gate easter egg state
   let sg = false, sgMix = 0, light = 0, lightTarget = 0;
-
+  let lastW = 0, maxH = 0;
   function resize() {
-    W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr;
-    cv.style.width = innerWidth + "px"; cv.style.height = innerHeight + "px";
+    // Phones change the viewport height while scrolling (address bar). Keep the
+    // canvas at the tallest height seen so the lines don't jump; only a real
+    // width change (rotation, window resize) rebuilds the scene.
+    const sameW = innerWidth === lastW;
+    if (sameW && innerHeight <= maxH) return;
+    maxH = sameW ? Math.max(maxH, innerHeight) : innerHeight;
+    lastW = innerWidth;
+    dpr = Math.min(devicePixelRatio || 1, innerWidth < 700 ? 1.5 : 2);
+    W = cv.width = innerWidth * dpr; H = cv.height = maxH * dpr;
+    cv.style.width = innerWidth + "px"; cv.style.height = maxH + "px";
     small_ = innerWidth < 700;
+    if (sameW && branches.length) return kick();
     const n = small_ ? 7 : 12;
     branches = Array.from({ length: n }, (_, i) => ({
       bx: 0.06 + Math.random() * 0.62,
@@ -434,7 +443,8 @@
     const L = light * light * (3 - 2 * light);
     ctx.save();
     ctx.globalAlpha = alpha;
-    ctx.fillStyle = `rgb(${mix([0, 0, 0], [230, 226, 218], L)})`;
+    const bgA = mix([0, 0, 0], [230, 226, 218], L).split(",").map(Number);
+    ctx.fillStyle = `rgb(${bgA})`;
     ctx.fillRect(0, 0, W, H);
 
     const tipX = W * (small_ ? 0.9 : 0.84);
@@ -451,41 +461,52 @@
 
     const strands = [
       { s: 0, act: 1 - L, col: mix([255, 196, 72], [190, 132, 24], L), a0: 0.22 + 0.4 * L, a1: 1 - 0.15 * L,
-        w: 2.6 + 2.6 * (1 - L), glowCol: "rgba(255,170,40,.95)", glow: 26 * (1 - L) },
+        w: 2.6 + 2.6 * (1 - L), glowCol: "255,170,40", glow: 1 - L },
       { s: 1, act: L, col: mix([210, 206, 198], [255, 255, 255], L), a0: 0.18 + 0.55 * L, a1: 0.5 + 0.5 * L,
-        w: 2.2 + 2.8 * L, glowCol: "rgba(70,64,58,.6)", glow: 16 * L },
+        w: 2.2 + 2.8 * L, glowCol: "90,84,76", glow: L },
     ];
-    const path = (S, front) => {
+    strands.forEach((S) => {
+      S.glowGrad = ctx.createLinearGradient(0, 0, tipX, 0);
+      S.glowGrad.addColorStop(0, `rgba(${S.glowCol},0)`); S.glowGrad.addColorStop(1, `rgba(${S.glowCol},1)`);
+    });
+    // Depth is split into bands so brightness and width change gradually
+    // (no hard jumps where a line passes behind the other). The glow is made
+    // of wide translucent strokes instead of shadowBlur, which is too heavy
+    // for phones and made the animation stutter.
+    const BANDS = 8;
+    const band = (s, x) => Math.min(BANDS - 1, Math.floor(((Z(s, x) + 1) / 2) * BANDS));
+    const path = (s, b) => {
       ctx.beginPath();
       let pen = false;
-      xs.forEach((x) => {
-        const on = (Z(S.s, x) >= 0) === front;
-        if (!on) { pen = false; return; }
-        const y = Y(S.s, x);
-        pen ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+      for (let i = 0; i < xs.length - 1; i++) {
+        const x0 = xs[i], x1 = xs[i + 1];
+        if (band(s, (x0 + x1) / 2) !== b) { pen = false; continue; }
+        if (!pen) ctx.moveTo(x0, Y(s, x0));
+        ctx.lineTo(x1, Y(s, x1));
         pen = true;
-      });
-    };
-    const stroke = (S, front) => {
-      const g = ctx.createLinearGradient(0, 0, tipX, 0);
-      g.addColorStop(0, `rgba(${S.col},${S.a0})`); g.addColorStop(1, `rgba(${S.col},${S.a1})`);
-      ctx.globalAlpha = alpha * (front ? 1 : 0.4);
-      // A soft grey under-stroke keeps the white R line visible on the pale void
-      if (S.s === 1 && S.act > 0.05) {
-        path(S, front);
-        ctx.strokeStyle = `rgba(110,104,96,${0.35 * S.act})`;
-        ctx.lineWidth = (S.w + 3) * dpr * (front ? 1 : 0.75);
-        ctx.stroke();
       }
-      path(S, front);
-      ctx.strokeStyle = g;
-      ctx.lineWidth = S.w * dpr * (front ? 1 : 0.75);
-      ctx.shadowColor = S.glowCol; ctx.shadowBlur = S.glow * dpr;
-      ctx.stroke();
-      ctx.shadowBlur = 0;
     };
-    strands.forEach((S) => stroke(S, false));
-    strands.forEach((S) => stroke(S, true));
+    ctx.lineCap = "round"; ctx.lineJoin = "round";
+    for (let b = 0; b < BANDS; b++) {
+      const depth = (b + 0.5) / BANDS; // 0 = far, 1 = near
+      const shade = 0.35 + 0.65 * depth, thick = 0.7 + 0.3 * depth;
+      strands.forEach((S) => {
+        path(S.s, b);
+        if (S.glow > 0.02) {
+          ctx.strokeStyle = S.glowGrad; ctx.lineCap = "butt";
+          ctx.globalAlpha = alpha * shade * S.glow * 0.07;
+          ctx.lineWidth = S.w * 7 * thick * dpr; ctx.stroke();
+          ctx.globalAlpha = alpha * shade * S.glow * 0.16;
+          ctx.lineWidth = S.w * 3.2 * thick * dpr; ctx.stroke();
+        }
+        // Opaque colour pre-mixed with the void: overlapping joints leave no dots
+        const cA = S.col.split(",").map(Number), g = ctx.createLinearGradient(0, 0, tipX, 0);
+        g.addColorStop(0, `rgb(${mix(bgA, cA, S.a0 * shade)})`); g.addColorStop(1, `rgb(${mix(bgA, cA, S.a1 * shade)})`);
+        ctx.strokeStyle = g; ctx.lineCap = "round";
+        ctx.globalAlpha = alpha;
+        ctx.lineWidth = S.w * thick * dpr; ctx.stroke();
+      });
+    }
 
     // Tips: the active line ends in a bright glowing orb
     ctx.globalAlpha = alpha;
@@ -521,7 +542,7 @@
     ts = ts || performance.now();
     const dt = Math.min(0.05, (ts - lastTs) / 1000 || 0);
     lastTs = ts;
-    const t = ts / 1000 + scrollY * 0.002;
+    const t = ts / 1000;
     const sp = still() ? 99 : dt;
     sgMix = approach(sgMix, sg ? 1 : 0, sp / 1.2);
     light = approach(light, lightTarget, sp / 1.5);
