@@ -114,7 +114,11 @@
   const ltName = lt && (((lt.text || {})[I18N.lang] || (lt.text || {}).en || {}).title || lt.name);
   if (lt && daysAgo(lt.pushed) <= 30 && !nowItems.some((t) => t.includes(ltName))) nowItems.push(T("now.auto", { name: ltName }));
   nowItems.forEach((t) => { const li = el("li"); li.textContent = t; nowList.appendChild(li); });
-  $(".now-updated").textContent = C.now?.updated ? T("now.updated", { date: C.now.updated.toUpperCase() }) : "";
+  // "Updated" date: the date of the automatic line if it is shown (always fresher), otherwise the hand-written one
+  const autoShown = lt && daysAgo(lt.pushed) <= 30;
+  const monthYear = (d) => new Date(d + "T12:00:00").toLocaleDateString({ uk: "uk-UA", en: "en-GB", es: "es-ES" }[I18N.lang] || "en-GB", { month: "long", year: "numeric" }).replace(/s*р.$/, "");
+  const upd = autoShown ? monthYear(lt.pushed) : C.now?.updated;
+  $(".now-updated").textContent = upd ? T("now.updated", { date: upd.toUpperCase() }) : "";
   $$("[data-mascot]").forEach((c) => window.Mascot && Mascot.mount(c));
 
   split($("#about .section-title"), C.about.title);
