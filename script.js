@@ -64,7 +64,18 @@
     });
   }
   // Random worldline number like 0.571024 / 1.130205
-  const randomWorldline = () => `${Math.random() < 0.5 ? 0 : 1}.${String(Math.floor(Math.random() * 1e6)).padStart(6, "0")}`;
+  const SG_VALUE = "1.048596"; // лінія Брами Штейна — тільки в пасхалці
+  const randomWorldline = () => {
+    let v;
+    do v = `${Math.random() < 0.5 ? 0 : 1}.${String(Math.floor(Math.random() * 1e6)).padStart(6, "0")}`; while (v === SG_VALUE);
+    return v;
+  };
+  const startWL = C.worldline && C.worldline !== SG_VALUE ? C.worldline : randomWorldline();
+  // Shows a value immediately, without rolling.
+  function setNixie(node, value) {
+    buildNixie(node, value);
+    $$(".tube", node).forEach((t) => (t.firstChild.textContent = t.dataset.target));
+  }
 
   // ---------- Render content ----------
   // ---------- Effects toggle (calm mode) ----------
@@ -79,7 +90,8 @@
   fxBtn.addEventListener("click", () => {
     calm = !calm; applyCalm();
     try { localStorage.setItem("calm", calm ? "1" : "0"); } catch (_) {}
-    if (!calm) requestAnimationFrame(draw);
+    if (calm && sg) setR(false);
+    kick();
   });
   const still = () => reduced || calm;
 
@@ -151,34 +163,21 @@
     a.textContent = l.label;
     links.appendChild(a);
   });
-  $(".footer-text").textContent = `© ${new Date().getFullYear()} ${C.name} // СВІТОВА ЛІНІЯ ${C.worldline}`;
+  const setFooter = (v) => { $(".footer-text").textContent = `© ${new Date().getFullYear()} ${C.name} // СВІТОВА ЛІНІЯ ${v}`; };
+  setFooter(startWL);
 
   // ---------- Preloader ----------
   const pre = $(".preloader"), small = $(".nixie-small");
-  buildNixie(small, C.worldline);
-  rollNixie($(".nixie-big"), C.worldline, calm ? 300 : 2000).then(() => {
+  buildNixie(small, startWL);
+  rollNixie($(".nixie-big"), startWL, calm ? 300 : 2000).then(() => {
     setTimeout(() => {
       pre.classList.add("done");
       document.body.classList.remove("loading");
       $(".hero-name").classList.add("in");
       $$("#hero .reveal").forEach((r, i) => setTimeout(() => r.classList.add("in"), 500 + i * 150));
       startScramble();
-      rollNixie(small, C.worldline, 1200);
+      rollNixie(small, startWL, 1200).then(kick);
     }, 500);
-  });
-
-  // ---------- Time leap (click the small meter) ----------
-  document.body.appendChild(el("div", "leap-flash"));
-  let leaping = false;
-  small.addEventListener("click", () => {
-    if (leaping) return;
-    leaping = true;
-    const val = randomWorldline();
-    document.body.classList.add("leap");
-    glitchName();
-    rollNixie(small, val, 900);
-    $(".footer-text").textContent = `© ${new Date().getFullYear()} ${C.name} // СВІТОВА ЛІНІЯ ${val}`;
-    setTimeout(() => { document.body.classList.remove("leap"); leaping = false; }, 950);
   });
 
   // ---------- Random glitch on hero name ----------
@@ -199,8 +198,8 @@
     if (typed.replace(/[^a-z]/g, "").endsWith("elpsykongroo")) {
       typed = "";
       const m = $(".mascot-logo");
-      if (window.Mascot && m) Mascot.say(m, "Ель Псай Конгру. Зв'язок із минулим встановлено.");
-      if (!leaping) small.click();
+      if (window.Mascot && m) Mascot.say(m, sg ? "Ми вже на лінії Брами Штейна." : "Ель Псай Конгру. Зв'язок із минулим встановлено.");
+      if (!sg) leap(true);
     }
   });
 
@@ -311,11 +310,16 @@
   // ---------- Background: diverging world lines ----------
   const cv = $("#bg"), ctx = cv.getContext("2d");
   const dpr = Math.min(devicePixelRatio || 1, 2);
-  // One "current" world line runs across the screen; other lines split off it
-  // at divergence points (glowing nodes) and drift to their own futures.
-  // Pulses of light travel along the lines. No pointer interaction.
-  let W, H, branches = [], pulses = [], small_ = false, lastTs = 0;
-  const rndWL = () => `${Math.random() < 0.5 ? 0 : 1}.${String(Math.floor(Math.random() * 1e6)).padStart(6, "0")}`;
+  // One trunk line runs across the screen; other lines split off it at
+  // divergence points and drift to their own futures. One line is "accented"
+  // (the current world line); the time leap spins the accent like a roulette.
+  let W, H, branches = [], pulses = [], small_ = false, lastTs = 0, raf = 0;
+  let acc = -1; // accented line: -1 = trunk, otherwise a branch index
+  const trunk = { glow: 1, label: "" };
+  const lineOf = (i) => (i < 0 ? trunk : branches[i]);
+  // Steins Gate easter egg state
+  let sg = false, sgMix = 0, light = 0, lightTarget = 0;
+
   function resize() {
     W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr;
     cv.style.width = innerWidth + "px"; cv.style.height = innerHeight + "px";
@@ -326,12 +330,15 @@
       target: 0.08 + ((i + Math.random() * 0.6) / n) * 0.86,
       drift: Math.random() * 6.283,
       hot: Math.random() < 0.22,
-      label: rndWL(),
+      label: randomWorldline(),
+      glow: 0,
     }));
+    acc = -1; trunk.glow = 1;
     pulses = Array.from({ length: small_ ? 4 : 9 }, () => newPulse(true));
+    kick();
   }
   const newPulse = (anywhere) => ({
-    b: Math.floor(Math.random() * (branches.length + 2)) - 2, // < 0 → main line
+    b: Math.floor(Math.random() * (branches.length + 2)) - 2, // < 0 → trunk
     p: anywhere ? Math.random() : -0.02,
     v: 0.035 + Math.random() * 0.06, // screen widths per second
   });
@@ -345,50 +352,58 @@
     const tgt = H * (B.target + 0.025 * Math.sin(t * 0.18 + B.drift + nx * 4));
     return m + (tgt - m) * e;
   }
-  resize();
-  addEventListener("resize", resize);
+  const meterText = () => $$(".tube span", small).map((s) => s.textContent).join("");
+  const approach = (v, to, step) => (v < to ? Math.min(to, v + step) : Math.max(to, v - step));
+  const mix = (a, b, k) => a.map((x, i) => Math.round(x + (b[i] - x) * k)).join(",");
 
-  function draw(ts) {
-    ts = ts || 0;
-    const dt = Math.min(0.05, (ts - lastTs) / 1000 || 0);
-    lastTs = ts;
-    const t = ts / 1000 + scrollY * 0.002;
+  function drawNormal(t, dt) {
     const seg = 12 * dpr;
-    ctx.clearRect(0, 0, W, H);
+    const k = still() ? 1 : Math.min(1, dt * 14);
+    trunk.glow += ((acc === -1 ? 1 : 0) - trunk.glow) * k;
+    branches.forEach((B, i) => (B.glow += ((acc === i ? 1 : 0) - B.glow) * k));
 
-    // Branches
+    // All branches, faint
+    ctx.font = `${10 * dpr}px "JetBrains Mono", monospace`;
     branches.forEach((B, i) => {
       ctx.beginPath();
       for (let x = B.bx * W; x <= W + seg; x += seg) {
         const y = lineY(i, x / W, t);
         x === B.bx * W ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
       }
-      ctx.strokeStyle = B.hot ? "rgba(255,138,31,.28)" : "rgba(255,179,92,.09)";
+      ctx.strokeStyle = B.hot ? "rgba(255,138,31,.24)" : "rgba(255,179,92,.09)";
       ctx.lineWidth = (B.hot ? 1.3 : 1) * dpr;
       ctx.stroke();
-      if (B.hot && !small_) {
-        ctx.font = `${10 * dpr}px "JetBrains Mono", monospace`;
-        ctx.fillStyle = "rgba(255,179,92,.28)";
+      if (B.hot && !small_ && acc !== i) {
+        ctx.fillStyle = "rgba(255,179,92,.24)";
         ctx.fillText(B.label, W - 80 * dpr, lineY(i, 0.97, t) - 6 * dpr);
       }
     });
-
-    // Main line with glow
+    // Trunk, faint
     ctx.beginPath();
     for (let x = 0; x <= W + seg; x += seg) { const y = mainY(x / W, t); x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); }
-    ctx.strokeStyle = "rgba(255,138,31,.45)";
-    ctx.lineWidth = 1.6 * dpr;
-    ctx.shadowColor = "rgba(255,110,20,.9)";
-    ctx.shadowBlur = 14 * dpr;
-    ctx.stroke();
-    ctx.shadowBlur = 0;
+    ctx.strokeStyle = "rgba(255,138,31,.2)"; ctx.lineWidth = 1.2 * dpr; ctx.stroke();
+
+    // Accented line(s): whole path from the left edge, with glow
+    for (let i = -1; i < branches.length; i++) {
+      const g = lineOf(i).glow;
+      if (g < 0.02) continue;
+      ctx.beginPath();
+      for (let x = 0; x <= W + seg; x += seg) { const y = lineY(i, x / W, t); x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); }
+      ctx.strokeStyle = `rgba(255,138,31,${0.55 * g})`;
+      ctx.lineWidth = (1 + 0.8 * g) * dpr;
+      ctx.shadowColor = "rgba(255,110,20,.9)";
+      ctx.shadowBlur = 14 * g * dpr;
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+    }
 
     // Divergence nodes
-    branches.forEach((B) => {
+    branches.forEach((B, i) => {
       const x = B.bx * W, y = mainY(B.bx, t);
       ctx.beginPath(); ctx.arc(x, y, 3.2 * dpr, 0, 6.283);
       ctx.fillStyle = "#0a0705"; ctx.fill();
-      ctx.strokeStyle = B.hot ? "rgba(255,179,92,.9)" : "rgba(255,179,92,.35)"; ctx.lineWidth = 1.2 * dpr; ctx.stroke();
+      ctx.strokeStyle = acc === i ? "rgba(255,210,150,1)" : B.hot ? "rgba(255,179,92,.8)" : "rgba(255,179,92,.35)";
+      ctx.lineWidth = 1.2 * dpr; ctx.stroke();
     });
 
     // Pulses
@@ -402,9 +417,255 @@
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.fill();
     });
 
-    if (!still()) requestAnimationFrame(draw);
+    // Background meter: rides the accented line and mirrors the nav meter
+    const ly = Math.min(H - 12 * dpr, Math.max(24 * dpr, lineY(acc, 0.96, t) - 9 * dpr));
+    ctx.font = `${11 * dpr}px "JetBrains Mono", monospace`;
+    ctx.textAlign = "right";
+    ctx.fillStyle = "rgba(255,190,110,.8)";
+    ctx.shadowColor = "rgba(255,110,20,.8)"; ctx.shadowBlur = 8 * dpr;
+    ctx.fillText(meterText(), W - 16 * dpr, ly);
+    ctx.shadowBlur = 0; ctx.textAlign = "left";
   }
-  requestAnimationFrame(draw);
+
+  // Steins Gate: two world lines twisted into a helix (no rungs).
+  // light = 0 → Steins Gate line is active (black void, golden line);
+  // light = 1 → line R is active (pale void, chalk-white line).
+  function drawSG(t, alpha) {
+    const L = light * light * (3 - 2 * light);
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = `rgb(${mix([0, 0, 0], [230, 226, 218], L)})`;
+    ctx.fillRect(0, 0, W, H);
+
+    const tipX = W * (small_ ? 0.9 : 0.84);
+    const A = H * (small_ ? 0.07 : 0.1);
+    const turns = small_ ? 2.2 : 3.4;
+    const seg = 5 * dpr;
+    const xs = [];
+    for (let x = 0; x < tipX; x += seg) xs.push(x);
+    xs.push(tipX);
+    const cy = (x) => H * (0.55 + 0.04 * Math.sin((x / W) * 2.4 + t * 0.15));
+    const ph = (x) => (x / W) * turns * 6.283 - t * 0.6;
+    const Y = (s, x) => cy(x) + A * Math.sin(ph(x) + s * Math.PI);
+    const Z = (s, x) => Math.cos(ph(x) + s * Math.PI);
+
+    const strands = [
+      { s: 0, act: 1 - L, col: mix([255, 196, 72], [190, 132, 24], L), a0: 0.22 + 0.4 * L, a1: 1 - 0.15 * L,
+        w: 1.3 + 1.9 * (1 - L), glowCol: "rgba(255,170,40,.95)", glow: 18 * (1 - L) },
+      { s: 1, act: L, col: mix([210, 206, 198], [255, 255, 255], L), a0: 0.18 + 0.55 * L, a1: 0.5 + 0.5 * L,
+        w: 1.1 + 2.1 * L, glowCol: "rgba(70,64,58,.6)", glow: 12 * L },
+    ];
+    const path = (S, front) => {
+      ctx.beginPath();
+      let pen = false;
+      xs.forEach((x) => {
+        const on = (Z(S.s, x) >= 0) === front;
+        if (!on) { pen = false; return; }
+        const y = Y(S.s, x);
+        pen ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+        pen = true;
+      });
+    };
+    const stroke = (S, front) => {
+      const g = ctx.createLinearGradient(0, 0, tipX, 0);
+      g.addColorStop(0, `rgba(${S.col},${S.a0})`); g.addColorStop(1, `rgba(${S.col},${S.a1})`);
+      ctx.globalAlpha = alpha * (front ? 1 : 0.4);
+      // A soft grey under-stroke keeps the white R line visible on the pale void
+      if (S.s === 1 && S.act > 0.05) {
+        path(S, front);
+        ctx.strokeStyle = `rgba(110,104,96,${0.35 * S.act})`;
+        ctx.lineWidth = (S.w + 3) * dpr * (front ? 1 : 0.75);
+        ctx.stroke();
+      }
+      path(S, front);
+      ctx.strokeStyle = g;
+      ctx.lineWidth = S.w * dpr * (front ? 1 : 0.75);
+      ctx.shadowColor = S.glowCol; ctx.shadowBlur = S.glow * dpr;
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+    };
+    strands.forEach((S) => stroke(S, false));
+    strands.forEach((S) => stroke(S, true));
+
+    // Tips: the active line ends in a bright glowing orb
+    ctx.globalAlpha = alpha;
+    const pulse = 1 + 0.06 * Math.sin(t * 2);
+    [...strands].sort((a, b) => a.act - b.act).forEach((S) => {
+      const x = tipX, y = Y(S.s, x);
+      const r = (5 + 30 * S.act) * dpr * pulse;
+      const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+      if (S.s === 0) {
+        g.addColorStop(0, `rgba(255,246,215,${0.35 + 0.65 * S.act})`);
+        g.addColorStop(0.35, `rgba(255,196,72,${0.25 + 0.6 * S.act})`);
+        g.addColorStop(1, "rgba(255,170,40,0)");
+      } else {
+        g.addColorStop(0, `rgba(255,255,255,${0.3 + 0.7 * S.act})`);
+        g.addColorStop(0.4, `rgba(255,255,255,${0.85 * S.act})`);
+        g.addColorStop(0.65, `rgba(140,134,126,${0.35 * S.act})`);
+        g.addColorStop(1, "rgba(140,134,126,0)");
+      }
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.fill();
+    });
+
+    // Background meter above the active tip
+    const ay = Y(L > 0.5 ? 1 : 0, tipX);
+    ctx.font = `${11 * dpr}px "JetBrains Mono", monospace`;
+    ctx.textAlign = "center";
+    ctx.fillStyle = `rgba(${mix([255, 200, 110], [70, 64, 58], L)},.85)`;
+    ctx.fillText(meterText(), tipX, Math.max(24 * dpr, ay - 44 * dpr));
+    ctx.restore();
+  }
+
+  function draw(ts) {
+    raf = 0;
+    ts = ts || performance.now();
+    const dt = Math.min(0.05, (ts - lastTs) / 1000 || 0);
+    lastTs = ts;
+    const t = ts / 1000 + scrollY * 0.002;
+    const sp = still() ? 99 : dt;
+    sgMix = approach(sgMix, sg ? 1 : 0, sp / 1.2);
+    light = approach(light, lightTarget, sp / 2.5);
+    ctx.clearRect(0, 0, W, H);
+    if (sgMix < 1) drawNormal(t, dt);
+    if (sgMix > 0) drawSG(t, sgMix);
+    if (!still()) kick();
+  }
+  function kick() { if (!raf && W) raf = requestAnimationFrame(draw); }
+  resize();
+  addEventListener("resize", resize);
+
+  // ---------- Time leap: click the small meter ----------
+  document.body.appendChild(el("div", "leap-flash"));
+  const ROLL = 1700;
+  let leaping = false, misses = 0, sgShowing = false, rTimer = 0, flickTimer = 0;
+
+  // Spins the accent over random lines, slowing down like a roulette wheel.
+  function roulette(finalIdx, dur) {
+    if (still()) { acc = finalIdx; kick(); return; }
+    const total = branches.length + 1;
+    let elapsed = 0, gap = 55;
+    const hop = () => {
+      if (elapsed + gap >= dur) { setTimeout(() => { acc = finalIdx; }, Math.max(0, dur - elapsed)); return; }
+      let n;
+      do n = Math.floor(Math.random() * total) - 1; while (n === acc);
+      acc = n;
+      elapsed += gap; gap *= 1.17;
+      setTimeout(hop, gap);
+    };
+    hop();
+  }
+
+  small.addEventListener("click", () => leap(false));
+  function leap(forceSG) {
+    if (leaping || sgShowing) return;
+    leaping = true;
+    const wasSG = sg;
+    if (wasSG) exitSG();
+    // Rare, but never more than ~18 clicks away: the chance grows with every miss.
+    const chance = misses < 2 ? 0 : Math.min(1, (misses - 1) * 0.06);
+    const toSG = !wasSG && (forceSG || Math.random() < chance);
+    misses = toSG ? 0 : misses + 1;
+    const val = toSG ? SG_VALUE : randomWorldline();
+    let final;
+    do final = Math.floor(Math.random() * (branches.length + 1)) - 1; while (final === acc);
+    document.body.classList.add("leap");
+    glitchName();
+    rollNixie(small, val, ROLL);
+    roulette(final, ROLL);
+    setFooter(val);
+    setTimeout(() => document.body.classList.remove("leap"), 950);
+    setTimeout(() => {
+      lineOf(final).label = val;
+      leaping = false;
+      kick();
+      if (toSG) enterSG();
+    }, ROLL + 80);
+  }
+
+  // ---------- Easter egg: Steins Gate world line ----------
+  const overlay = el("div", "sg-overlay", '<div class="nixie nixie-sg"></div><p class="sg-motto">El Psy Kongroo</p>');
+  overlay.setAttribute("aria-hidden", "true");
+  document.body.appendChild(overlay);
+  let overlayCanClose = false;
+
+  function enterSG() {
+    sgShowing = true; overlayCanClose = false;
+    const tubes = $(".nixie-sg", overlay);
+    buildNixie(tubes, SG_VALUE);
+    overlay.classList.add("on");
+    setTimeout(() => {
+      sg = true; document.body.classList.add("sg"); kick();
+      overlay.classList.add("show-text");
+      rollNixie(tubes, SG_VALUE, 1400);
+      overlayCanClose = true;
+    }, 1300);
+    setTimeout(closeOverlay, 6500);
+  }
+  function closeOverlay() {
+    if (!sgShowing || !overlayCanClose) return;
+    overlayCanClose = false;
+    overlay.classList.remove("on", "show-text");
+    setTimeout(() => {
+      sgShowing = false;
+      const m = $(".mascot-logo");
+      if (window.Mascot && m) Mascot.say(m, "Це вибір Брами Штейна.");
+      scheduleR();
+    }, 1300);
+  }
+  overlay.addEventListener("click", closeOverlay);
+
+  function exitSG() {
+    sg = false;
+    clearTimeout(rTimer);
+    stopFlicker();
+    lightTarget = 0;
+    document.body.classList.remove("sg", "sg-r");
+  }
+  // Now and then the reading slips to line R (and back). Slow fades only.
+  function scheduleR() {
+    clearTimeout(rTimer);
+    if (sg) rTimer = setTimeout(() => setR(true), 18000 + Math.random() * 8000);
+  }
+  function setR(on) {
+    clearTimeout(rTimer);
+    if (!sg) return;
+    if (on && still()) return scheduleR();
+    lightTarget = on ? 1 : 0;
+    document.body.classList.toggle("sg-r", on);
+    if (on) { startFlicker(); rTimer = setTimeout(() => setR(false), 7000 + Math.random() * 3000); }
+    else { stopFlicker(); scheduleR(); }
+    kick();
+  }
+  // On line R the meter can't get a reading: digits flicker and it sparks.
+  function startFlicker() {
+    stopFlicker();
+    small.classList.add("confused");
+    const tubes = $$(".tube", small).filter((t) => t.dataset.target !== ".");
+    flickTimer = setInterval(() => {
+      tubes.forEach((t) => { const s = t.firstChild; s.textContent = Math.floor(Math.random() * 10); s.classList.toggle("dim", Math.random() < 0.3); });
+      if (Math.random() < 0.35) sparks();
+    }, 120);
+  }
+  function stopFlicker() {
+    if (!flickTimer) return;
+    clearInterval(flickTimer); flickTimer = 0;
+    small.classList.remove("confused");
+    if (sg) setNixie(small, SG_VALUE);
+  }
+  function sparks() {
+    if (still()) return;
+    const r = small.getBoundingClientRect();
+    const n = 2 + Math.floor(Math.random() * 3);
+    for (let i = 0; i < n; i++) {
+      const s = el("span", "spark");
+      s.style.left = r.left + Math.random() * r.width + "px";
+      s.style.top = r.top + r.height * (0.3 + Math.random() * 0.5) + "px";
+      s.style.setProperty("--dx", (Math.random() * 2 - 1) * 40 + "px");
+      s.style.setProperty("--dy", (10 + Math.random() * 30) * (Math.random() < 0.5 ? -1 : 1) + "px");
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 700);
+    }
+  }
 })();
 
 // ---------- Mobile menu ----------
