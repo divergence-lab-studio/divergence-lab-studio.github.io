@@ -152,7 +152,7 @@
   [...C.projects, ...autoProjects].forEach((p, i) => {
     const hasLink = p.link && p.link !== "#";
     const a = el(hasLink ? "a" : "div", "card reveal" + (hasLink ? "" : " static") + (p.featured ? " featured" : ""));
-    if (hasLink) { a.href = p.link; a.target = "_blank"; a.rel = "noopener"; }
+    if (hasLink) { a.href = p.link; if (/^https?:/.test(p.link)) { a.target = "_blank"; a.rel = "noopener"; } }
     a.style.transitionDelay = `${(i % 3) * 0.1}s`;
     const st = (p.status || "").toLowerCase();
     const stCls = /розроб|develop|desarrollo/.test(st) ? "dev" : /приват|private|privad|архів|archiv/.test(st) ? "priv" : /захищ|defended|defendid/.test(st) ? "done" : "";

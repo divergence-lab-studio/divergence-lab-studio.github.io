@@ -1,0 +1,283 @@
+﻿<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Телеметрія агротехніки — Divergence Lab</title>
+  <meta name="description" content="Bachelor thesis: real-time GPS telemetry and route optimisation for farm machinery (ASP.NET Core, PostGIS, Grafana).">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Divergence Lab">
+  <meta property="og:title" content="Farm machinery telemetry — Yehor Teitelman">
+  <meta property="og:description" content="Bachelor thesis: real-time GPS telemetry, field coverage planning and A* obstacle avoidance. ASP.NET Core 8, PostgreSQL/PostGIS, Grafana, Docker.">
+  <meta property="og:url" content="https://divergence-lab-studio.github.io/thesis.html">
+  <meta property="og:image" content="https://divergence-lab-studio.github.io/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Yehor Teitelman — Backend Developer">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="en" href="https://divergence-lab-studio.github.io/thesis.html?lang=en">
+  <link rel="alternate" hreflang="uk" href="https://divergence-lab-studio.github.io/thesis.html?lang=uk">
+  <link rel="alternate" hreflang="es" href="https://divergence-lab-studio.github.io/thesis.html?lang=es">
+  <link rel="alternate" hreflang="x-default" href="https://divergence-lab-studio.github.io/thesis.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=JetBrains+Mono:wght@400;700&family=Manrope:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=JetBrains+Mono:wght@400;700&family=Manrope:wght@400;500;700&display=swap"></noscript>
+  <style>
+    :root {
+      --bg: #0a0705; --paper: #120d09; --fg: #f4ece2; --muted: #a3968a; --line: #3a2c20;
+      --amber: #ff8a1f; --amber-hot: #ffb35c; --teal: #3fe0c5;
+      --display: "Oswald", "Arial Narrow", sans-serif; --mono: "JetBrains Mono", Consolas, monospace; --body: "Manrope", system-ui, sans-serif;
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--fg); font-family: var(--body); line-height: 1.55; padding: 24px 16px 60px; }
+    a { color: var(--amber-hot); }
+    .bar { max-width: 860px; margin: 0 auto 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .bar a, .bar button { font-family: var(--mono); font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--amber-hot); text-decoration: none; background: none; border: 1px solid var(--line); border-radius: 4px; padding: 8px 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+    .bar a:hover, .bar button:hover { border-color: var(--amber); }
+    .sheet:not(.ready) { visibility: hidden; }
+    .bar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .lang-switch { display: inline-flex; border: 1px solid var(--line); border-radius: 100px; overflow: hidden; }
+    .bar .lang-switch button { border: 0; border-radius: 0; padding: 6px 10px; font-size: .72rem; color: var(--muted); }
+    .bar .lang-switch button:hover { color: var(--fg); }
+    .bar .lang-switch button[aria-pressed="true"] { background: var(--amber); color: #140a02; }
+    .mini-mascot { width: 22px; height: 23px; display: inline-block; line-height: 0; } .mini-mascot svg { width: 100%; height: 100%; }
+    .sheet { max-width: 860px; margin: 0 auto; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: clamp(22px, 5vw, 52px); }
+    header { border-bottom: 2px solid var(--amber); padding-bottom: 18px; margin-bottom: 26px; }
+    h1 { font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: clamp(2rem, 7vw, 3.2rem); line-height: 1; letter-spacing: .01em; }
+    .role { font-family: var(--mono); color: var(--amber-hot); margin-top: 8px; letter-spacing: .06em; }
+    .meta { color: var(--muted); margin-top: 10px; font-size: .95rem; }
+    .links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; font-size: .92rem; }
+    section { margin-bottom: 28px; }
+    h2 { font-family: var(--mono); font-size: .78rem; letter-spacing: .16em; color: var(--amber); text-transform: uppercase; margin-bottom: 12px; }
+    .item { display: grid; grid-template-columns: 170px 1fr; gap: 6px 20px; margin-bottom: 18px; }
+    .when { font-family: var(--mono); font-size: .8rem; color: var(--muted); padding-top: 3px; }
+    .what { min-width: 0; }
+    .what h3 { font-size: 1.02rem; }
+    .org { color: var(--muted); font-size: .93rem; }
+    .what ul { margin: 6px 0 0 18px; display: grid; gap: 4px; font-size: .95rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chips span { font-size: .85rem; padding: 4px 10px; border: 1px solid var(--line); border-radius: 3px; }
+    @media (max-width: 600px) { .item { grid-template-columns: 1fr; } }
+    @page { size: A4; margin: 0; }
+    @media print {
+      html, body { background: #fff !important; font-size: 12.5px; }
+      h1 { font-size: 2.4rem; }
+      header { padding-bottom: 12px; margin-bottom: 16px; }
+      section { margin-bottom: 16px; }
+      .item { grid-template-columns: 130px 1fr; margin-bottom: 10px; }
+      .chips span { padding: 2px 8px; font-size: .8rem; }
+      :root { --bg: #fff; --paper: #fff; --fg: #111; --muted: #555; --line: #ccc; --amber: #b85400; --amber-hot: #b85400; }
+      body { padding: 12mm 14mm; }
+      .bar { display: none; }
+      .sheet { border: 0; padding: 0; }
+      a { color: #111; }
+    }
+  <style>
+    .lead { font-size: 1.08rem; margin-top: 14px; }
+    .kicker { font-family: var(--mono); font-size: .78rem; letter-spacing: .1em; color: var(--muted); text-transform: uppercase; }
+    p + p { margin-top: 10px; }
+    .arch { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 4px; }
+    .arch .box { border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; background: rgba(255,138,31,.03); }
+    .arch .box b { display: block; font-family: var(--mono); color: var(--amber-hot); font-size: .9rem; margin-bottom: 4px; }
+    .arch .box span { font-size: .9rem; color: var(--muted); }
+    .arch .wide { grid-column: 1 / -1; border-color: var(--teal); }
+    .arch .wide b { color: var(--teal); }
+    .flow { font-family: var(--mono); font-size: .82rem; color: var(--muted); text-align: center; margin: 6px 0; letter-spacing: .05em; }
+    .algo { border-left: 2px solid var(--amber); padding: 2px 0 2px 16px; margin-bottom: 18px; }
+    .algo h3 { font-size: 1.02rem; margin-bottom: 6px; }
+    .algo ol, .algo ul { margin: 6px 0 0 18px; display: grid; gap: 4px; font-size: .95rem; }
+    .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .facts div { border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; }
+    .facts b { display: block; font-family: var(--display); font-size: 1.6rem; color: var(--amber-hot); line-height: 1.1; }
+    .facts span { font-size: .85rem; color: var(--muted); }
+    @media (max-width: 640px) { .arch, .facts { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <a href="index.html#projects"><span class="mini-mascot" data-mascot-small></span><span data-i18n="back">← До лабораторії</span></a>
+    <div class="bar-right"><div data-lang-switch></div></div>
+  </div>
+  <article class="sheet">
+    <header>
+      <p class="kicker" id="kicker"></p>
+      <h1 id="title"></h1>
+      <p class="lead" id="lead"></p>
+      <div class="chips" id="stack" style="margin-top:14px"></div>
+    </header>
+    <section><h2 id="h-problem"></h2><div id="problem"></div></section>
+    <section><h2 id="h-arch"></h2><div class="arch" id="arch"></div><p class="flow" id="flow"></p><p id="arch-note" style="font-size:.95rem"></p></section>
+    <section><h2 id="h-algo"></h2><div id="algos"></div></section>
+    <section><h2 id="h-facts"></h2><div class="facts" id="facts"></div></section>
+    <section><h2 id="h-result"></h2><div id="result"></div></section>
+    <section><h2 id="h-docs"></h2><p id="docs"></p></section>
+  </article>
+
+  <script src="content-en.js?v=202612062204"></script>
+  <script src="content-es.js?v=202612062204"></script>
+  <script src="content.js?v=202612062204"></script>
+  <script src="i18n.js?v=202612062204"></script>
+  <script src="mascot.js?v=202612062204"></script>
+  <script>
+    (() => {
+      const TX = {
+        uk: {
+          kicker: "Бакалаврський диплом · НТУ «Дніпровська політехніка» · захищено у 2026",
+          title: "Телеметрія агротехніки",
+          lead: "Серверна система, яка в реальному часі збирає GPS-координати тракторів і комбайнів, зберігає їх у просторовій базі даних і будує оптимальні маршрути обробки поля: менше холостих проїздів, перекриттів і витоптаного ґрунту.",
+          hProblem: "Задача",
+          problem: [
+            "Готові системи точного землеробства (John Deere, Trimble та інші) працюють як закриті екосистеми: прив'язка до обладнання одного виробника, дорогі підписки й обмежена частота оновлення телеметрії.",
+            "Мета роботи — відкритий серверний сервіс, що не залежить від заліза: приймає координати від будь-якої техніки, зберігає їх і сам розраховує, як найкраще проїхати поле.",
+          ],
+          hArch: "Як влаштовано",
+          arch: [
+            ["AgroAPI", "ASP.NET Core 8 Web API: прийом телеметрії, поля, перешкоди, генерація маршрутів"],
+            ["AgroSimulator", "Консольний багатопотоковий симулятор: кілька машин їдуть по маршрутах і шлють GPS-точки"],
+            ["GeoJsonToSQL", "Утиліта: контури полів, намальовані в geojson.io, перетворює на SQL"],
+            ["PostgreSQL 15 + PostGIS 3.3 · Grafana · Docker Compose", "Просторова база з GiST-індексами, дашборди й карти в реальному часі, усе піднімається однією командою"],
+          ],
+          flow: "симулятор → REST API → PostGIS → Grafana",
+          archNote: "Grafana замінила власний інтерфейс: замість тижнів на фронтенд — готові інтерактивні карти, а весь час пішов на бекенд і алгоритми. Код розкладено на шари (моделі, контролери, сервіси) з DTO, Service Layer і вбудованим DI.",
+          hAlgo: "Алгоритми",
+          algos: [
+            { t: "Покриття поля: Boustrophedon v2", items: [
+              "Мінімальний обмежувальний прямокутник (MABB) визначає найвигідніший напрямок гонів — уздовж найдовшої сторони поля.",
+              "Поле й перешкоди повертаються на цей кут, і гони будуються паралельними смугами на ширину агрегату.",
+              "Перешкоди вирізаються геометричною різницею з невеликим буфером, а розвороти перевіряються, щоб не виходили за межі поля.",
+              "Система рахує теоретичний відсоток покриття й класифікує типи розворотів.",
+            ] },
+            { t: "Обхід перешкод: A*", items: [
+              "Пошук найкоротшого шляху на 8-зв'язній сітці між двома точками, перешкоди позначаються як заблоковані клітинки.",
+              "Евклідова евристика гарантує оптимальний шлях; результат перетворюється назад у GPS-координати.",
+            ] },
+            { t: "Прийом телеметрії", items: [
+              "Валідація → перевірка, що машина існує (запит EXISTS без завантаження об'єкта) → точка WGS 84 → один транзакційний INSERT → відповідь 201 Created.",
+            ] },
+          ],
+          hFacts: "У цифрах",
+          facts: [["86 400", "GPS-точок на добу від однієї машини (щосекунди)"], ["3", "незалежні програми в одному розподіленому сервісі"], ["130", "сторінок пояснювальної записки"]],
+          hResult: "Результат",
+          result: [
+            "Повний робочий цикл: симулятор шле координати, API їх зберігає, алгоритми будують маршрути, Grafana показує техніку й маршрути на карті в реальному часі.",
+            "Окремим розділом диплома розраховано трудомісткість і економічну ефективність впровадження. Роботу захищено у 2026 році.",
+          ],
+          hDocs: "Документи",
+          docs: "Повна пояснювальна записка (українською та англійською) прикріплена до проєкту в моєму профілі LinkedIn.",
+          docsLink: "Відкрити LinkedIn",
+        },
+        en: {
+          kicker: "Bachelor's thesis · Dnipro University of Technology · defended in 2026",
+          title: "Farm machinery telemetry",
+          lead: "A server system that collects GPS coordinates of tractors and combines in real time, stores them in a spatial database and plans optimal field routes: fewer empty runs, fewer overlaps and less trampled soil.",
+          hProblem: "The problem",
+          problem: [
+            "Existing precision-farming systems (John Deere, Trimble and others) are closed ecosystems: locked to one vendor's hardware, with expensive subscriptions and a limited telemetry update rate.",
+            "The goal was an open, hardware-independent backend service that accepts coordinates from any machine, stores them and works out the best way to cover a field by itself.",
+          ],
+          hArch: "How it works",
+          arch: [
+            ["AgroAPI", "ASP.NET Core 8 Web API: telemetry intake, fields, obstacles, route generation"],
+            ["AgroSimulator", "Multi-threaded console simulator: several machines drive their routes and send GPS points"],
+            ["GeoJsonToSQL", "A tool that turns field outlines drawn in geojson.io into SQL"],
+            ["PostgreSQL 15 + PostGIS 3.3 · Grafana · Docker Compose", "A spatial database with GiST indexes, real-time dashboards and maps, all started with one command"],
+          ],
+          flow: "simulator → REST API → PostGIS → Grafana",
+          archNote: "Grafana replaced a custom UI: ready-made interactive maps instead of weeks of front-end work, so all the time went into the backend and the algorithms. The code is layered (models, controllers, services) with DTOs, a service layer and built-in DI.",
+          hAlgo: "Algorithms",
+          algos: [
+            { t: "Field coverage: Boustrophedon v2", items: [
+              "A minimum-area bounding box (MABB) picks the best driving direction — along the longest side of the field.",
+              "The field and obstacles are rotated to that angle, and passes are laid out as parallel strips one implement-width apart.",
+              "Obstacles are cut out with a geometric difference plus a small buffer, and turns are checked to stay inside the field.",
+              "The system estimates the theoretical coverage percentage and classifies turn types.",
+            ] },
+            { t: "Obstacle avoidance: A*", items: [
+              "Shortest-path search on an 8-connected grid between two points, with obstacles marked as blocked cells.",
+              "A Euclidean heuristic guarantees an optimal path; the result is converted back to GPS coordinates.",
+            ] },
+            { t: "Telemetry intake", items: [
+              "Validation → check that the machine exists (an EXISTS query, no object loading) → WGS 84 point → a single transactional INSERT → 201 Created.",
+            ] },
+          ],
+          hFacts: "In numbers",
+          facts: [["86,400", "GPS points per day from one machine (one per second)"], ["3", "independent programs forming one distributed service"], ["130", "pages of the explanatory note"]],
+          hResult: "Result",
+          result: [
+            "A complete working loop: the simulator sends coordinates, the API stores them, the algorithms plan routes, and Grafana shows machines and routes on a live map.",
+            "A separate chapter of the thesis estimates the development effort and the economic efficiency of adopting the system. Defended in 2026.",
+          ],
+          hDocs: "Documents",
+          docs: "The full explanatory note (in Ukrainian and English) is attached to the project on my LinkedIn profile.",
+          docsLink: "Open LinkedIn",
+        },
+        es: {
+          kicker: "Trabajo de fin de grado · Universidad Tecnológica de Dnipró · defendido en 2026",
+          title: "Telemetría de maquinaria agrícola",
+          lead: "Un sistema de servidor que recoge en tiempo real las coordenadas GPS de tractores y cosechadoras, las guarda en una base de datos espacial y planifica rutas óptimas por el campo: menos trayectos en vacío, menos solapamientos y menos suelo pisado.",
+          hProblem: "El problema",
+          problem: [
+            "Los sistemas de agricultura de precisión existentes (John Deere, Trimble y otros) son ecosistemas cerrados: atados al hardware de un fabricante, con suscripciones caras y una frecuencia de telemetría limitada.",
+            "El objetivo era un servicio backend abierto e independiente del hardware, que acepte coordenadas de cualquier máquina, las guarde y calcule por sí mismo la mejor forma de recorrer un campo.",
+          ],
+          hArch: "Cómo funciona",
+          arch: [
+            ["AgroAPI", "Web API en ASP.NET Core 8: recepción de telemetría, campos, obstáculos y generación de rutas"],
+            ["AgroSimulator", "Simulador de consola multihilo: varias máquinas recorren sus rutas y envían puntos GPS"],
+            ["GeoJsonToSQL", "Herramienta que convierte en SQL los contornos de campos dibujados en geojson.io"],
+            ["PostgreSQL 15 + PostGIS 3.3 · Grafana · Docker Compose", "Base de datos espacial con índices GiST, paneles y mapas en tiempo real, todo arranca con un solo comando"],
+          ],
+          flow: "simulador → API REST → PostGIS → Grafana",
+          archNote: "Grafana sustituyó a una interfaz propia: mapas interactivos listos en lugar de semanas de front-end, así que todo el tiempo fue al backend y a los algoritmos. El código está organizado en capas (modelos, controladores, servicios) con DTO, capa de servicios e inyección de dependencias integrada.",
+          hAlgo: "Algoritmos",
+          algos: [
+            { t: "Cobertura del campo: Boustrophedon v2", items: [
+              "Un rectángulo envolvente de área mínima (MABB) elige la mejor dirección de pasada: a lo largo del lado más largo del campo.",
+              "El campo y los obstáculos se giran a ese ángulo y las pasadas se trazan como franjas paralelas separadas por el ancho del apero.",
+              "Los obstáculos se recortan con una diferencia geométrica y un pequeño margen, y se comprueba que los giros queden dentro del campo.",
+              "El sistema estima el porcentaje teórico de cobertura y clasifica los tipos de giro.",
+            ] },
+            { t: "Esquivar obstáculos: A*", items: [
+              "Búsqueda del camino más corto en una cuadrícula de 8 vecinos entre dos puntos, con los obstáculos marcados como celdas bloqueadas.",
+              "Una heurística euclídea garantiza un camino óptimo; el resultado se convierte de nuevo en coordenadas GPS.",
+            ] },
+            { t: "Recepción de telemetría", items: [
+              "Validación → comprobar que la máquina existe (consulta EXISTS sin cargar el objeto) → punto WGS 84 → un único INSERT transaccional → 201 Created.",
+            ] },
+          ],
+          hFacts: "En cifras",
+          facts: [["86 400", "puntos GPS al día por máquina (uno por segundo)"], ["3", "programas independientes que forman un servicio distribuido"], ["130", "páginas de memoria"]],
+          hResult: "Resultado",
+          result: [
+            "Un ciclo completo que funciona: el simulador envía coordenadas, la API las guarda, los algoritmos planifican rutas y Grafana muestra las máquinas y las rutas en un mapa en vivo.",
+            "Un capítulo aparte del trabajo calcula el esfuerzo de desarrollo y la eficiencia económica de implantar el sistema. Defendido en 2026.",
+          ],
+          hDocs: "Documentos",
+          docs: "La memoria completa (en ucraniano y en inglés) está adjunta al proyecto en mi perfil de LinkedIn.",
+          docsLink: "Abrir LinkedIn",
+        },
+      };
+      const L = TX[I18N.lang] || TX.en, $ = (s) => document.querySelector(s);
+      const mk = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
+      document.title = `${L.title} — Divergence Lab`;
+      $("#kicker").textContent = L.kicker; $("#title").textContent = L.title; $("#lead").textContent = L.lead;
+      ["C#", ".NET 8", "ASP.NET Core", "EF Core", "PostgreSQL", "PostGIS", "NetTopologySuite", "Grafana", "Docker", "Swagger"].forEach((s) => $("#stack").append(mk("span", null, s)));
+      for (const k of ["problem", "arch", "algo", "facts", "result", "docs"]) $("#h-" + k).textContent = L["h" + k[0].toUpperCase() + k.slice(1)];
+      L.problem.forEach((p) => $("#problem").append(mk("p", null, p)));
+      L.arch.forEach(([b, s], i) => { const d = mk("div", "box" + (i === L.arch.length - 1 ? " wide" : "")); d.append(mk("b", null, b), mk("span", null, s)); $("#arch").append(d); });
+      $("#flow").textContent = L.flow; $("#arch-note").textContent = L.archNote;
+      L.algos.forEach((a) => { const d = mk("div", "algo"); d.append(mk("h3", null, a.t)); const ul = mk("ul"); a.items.forEach((x) => ul.append(mk("li", null, x))); d.append(ul); $("#algos").append(d); });
+      L.facts.forEach(([b, s]) => { const d = mk("div"); d.append(mk("b", null, b), mk("span", null, s)); $("#facts").append(d); });
+      L.result.forEach((p) => $("#result").append(mk("p", null, p)));
+      $("#docs").textContent = L.docs + " ";
+      const li = (CONTENT.contact.links.find((l) => l.label === "LinkedIn") || {}).url;
+      if (li) { const a = mk("a", null, L.docsLink + " →"); a.href = li + "/details/projects/"; a.target = "_blank"; a.rel = "noopener"; $("#docs").append(a); }
+      $(".sheet").classList.add("ready");
+      const m = document.querySelector("[data-mascot-small]"); if (window.Mascot && m) Mascot.mount(m, { talk: false });
+    })();
+  </script>
+  <script data-goatcounter="https://divergence-lab.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -53,7 +53,7 @@ const CONTENT = {
       tags: ["C#", ".NET", "PostgreSQL", "PostGIS", "Grafana", "Docker"],
       status: "Захищено · 2026",
       featured: true,
-      link: "#",
+      link: "thesis.html",
     },
     {
       title: "SyncWave",
