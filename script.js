@@ -106,7 +106,13 @@
 
   split($("#now .section-title"), T("now.title"));
   const nowList = $(".now-list");
-  (C.now?.items || []).forEach((t) => { const li = el("li"); li.textContent = t; nowList.appendChild(li); });
+  // Automatic data from GitHub (projects-auto.js, updated daily)
+  const AUTO_DATA = typeof AUTO !== "undefined" ? AUTO : { projects: [], latest: null };
+  const daysAgo = (d) => (d ? (Date.now() - new Date(d + "T12:00:00").getTime()) / 864e5 : 1e9);
+  const nowItems = [...(C.now?.items || [])];
+  const lt = AUTO_DATA.latest;
+  if (lt && daysAgo(lt.pushed) <= 30 && !nowItems.some((t) => t.includes(lt.name))) nowItems.push(T("now.auto", { name: lt.name }));
+  nowItems.forEach((t) => { const li = el("li"); li.textContent = t; nowList.appendChild(li); });
   $(".now-updated").textContent = C.now?.updated ? T("now.updated", { date: C.now.updated.toUpperCase() }) : "";
   $$("[data-mascot]").forEach((c) => window.Mascot && Mascot.mount(c));
 
@@ -123,13 +129,28 @@
 
   split($("#projects .section-title"), T("projects.title"));
   const grid = $(".projects-grid");
-  C.projects.forEach((p, i) => {
+  // Hand-written projects first, then repos tagged "divergence-lab" on GitHub that aren't listed by hand
+  const norm = (u) => (u || "").toLowerCase().replace(/\/+$/, "");
+  const manualLinks = new Set(C.projects.map((p) => norm(p.link)));
+  const autoProjects = AUTO_DATA.projects.filter((a) => !manualLinks.has(norm(a.link))).map((a) => {
+    const tx = a.text[I18N.lang] || a.text.en || {};
+    const age = daysAgo(a.pushed);
+    return {
+      title: tx.title || a.name,
+      description: tx.description || a.description,
+      tags: a.tags,
+      status: a.archived ? T("status.archived") : age <= 90 ? T("status.dev") : T("status.works"),
+      featured: a.featured,
+      link: a.link,
+    };
+  });
+  [...C.projects, ...autoProjects].forEach((p, i) => {
     const hasLink = p.link && p.link !== "#";
     const a = el(hasLink ? "a" : "div", "card reveal" + (hasLink ? "" : " static") + (p.featured ? " featured" : ""));
     if (hasLink) { a.href = p.link; a.target = "_blank"; a.rel = "noopener"; }
     a.style.transitionDelay = `${(i % 3) * 0.1}s`;
     const st = (p.status || "").toLowerCase();
-    const stCls = /розроб|develop|desarrollo/.test(st) ? "dev" : /приват|private|privad/.test(st) ? "priv" : /захищ|defended|defendid/.test(st) ? "done" : "";
+    const stCls = /розроб|develop|desarrollo/.test(st) ? "dev" : /приват|private|privad|архів|archiv/.test(st) ? "priv" : /захищ|defended|defendid/.test(st) ? "done" : "";
     a.innerHTML = `
       <div class="card-head"><span>${T("card.exp")} №${String(i + 1).padStart(3, "0")}</span><span class="status ${stCls}">${esc(p.status || "")}</span></div>
       <h3>${esc(p.title)}</h3>
@@ -160,6 +181,20 @@
   } else mail.remove();
   const links = $(".contact-links");
   C.contact.links.forEach((l) => {
+    if (l.copy) { // e.g. Discord: a click copies the username
+      const b = el("button", "copy-link");
+      b.type = "button";
+      b.textContent = `${l.label} · ${l.copy}`;
+      b.title = T("contact.copyTitle", { v: l.label });
+      b.addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText(l.copy); } catch (_) { prompt(l.label, l.copy); return; }
+        b.textContent = T("contact.copied");
+        b.classList.add("copied");
+        setTimeout(() => { b.textContent = `${l.label} · ${l.copy}`; b.classList.remove("copied"); }, 1800);
+      });
+      links.appendChild(b);
+      return;
+    }
     const a = el("a");
     a.href = l.url; a.target = "_blank"; a.rel = "noopener";
     a.textContent = l.label;

@@ -257,11 +257,13 @@ section { padding: clamp(80px, 14vh, 160px) clamp(16px, 6vw, 80px); max-width: 1
 .contact-title { font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: clamp(2.6rem, 10vw, 8rem); line-height: .95; margin-bottom: 24px; }
 .contact-text { color: var(--muted); font-size: 1.15rem; margin-bottom: 48px; max-width: 560px; }
 .contact-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 44px; }
-.contact-links a {
+.contact-links a, .contact-links .copy-link {
   font-family: var(--mono); font-size: .85rem; padding: 10px 20px; border: 1px solid var(--line); border-radius: 3px; color: var(--muted);
   transition: color .3s, border-color .3s, transform .3s;
 }
-.contact-links a:hover { color: var(--amber-hot); border-color: var(--amber); transform: translateY(-4px); }
+.contact-links .copy-link { cursor: pointer; background: none; }
+.contact-links .copy-link.copied { color: var(--teal); border-color: var(--teal); }
+.contact-links a:hover, .contact-links .copy-link:hover { color: var(--amber-hot); border-color: var(--amber); transform: translateY(-4px); }
 
 footer { text-align: center; padding: 30px 16px; color: var(--muted); font-size: .75rem; border-top: 1px solid var(--line); }
 

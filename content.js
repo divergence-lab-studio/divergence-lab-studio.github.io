@@ -102,7 +102,7 @@ const CONTENT = {
       { label: "Telegram", url: "https://t.me/TeitelmanY" },
       { label: "LinkedIn", url: "https://www.linkedin.com/in/yehor-teitelman" },
       { label: "GitHub", url: "https://github.com/divergence-lab-studio" },
-      { label: "Discord", url: "https://discord.gg/m8QvXDHQ" },
+      { label: "Discord", copy: "_kurisu_makise" }, // copy: клік копіює нікнейм замість переходу за посиланням
       { label: "Steam", url: "https://steamcommunity.com/id/KypucTuHKa/" },
       { label: "Instagram", url: "https://www.instagram.com/samurai.wants.sooty/" },
     ],
