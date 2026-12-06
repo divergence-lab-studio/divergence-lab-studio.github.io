@@ -176,19 +176,6 @@ const GAMES = {
       "link": "https://store.steampowered.com/app/271590/"
     },
     {
-      "id": "431960",
-      "title": "Wallpaper Engine",
-      "hours": 41.3,
-      "lastPlayed": "2026-10-22",
-      "ach": {
-        "done": 10,
-        "total": 17
-      },
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/431960/library_600x900.jpg",
-      "fallback": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/431960/header.jpg",
-      "link": "https://store.steampowered.com/app/431960/"
-    },
-    {
       "id": "3241660",
       "title": "R.E.P.O.",
       "hours": 38.3,
@@ -339,19 +326,6 @@ const GAMES = {
       "link": "https://store.steampowered.com/app/552500/"
     },
     {
-      "id": "1812620",
-      "title": "DSX",
-      "hours": 16.7,
-      "lastPlayed": "2026-03-23",
-      "ach": {
-        "done": 9,
-        "total": 35
-      },
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1812620/library_600x900.jpg",
-      "fallback": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1812620/header.jpg",
-      "link": "https://store.steampowered.com/app/1812620/"
-    },
-    {
       "id": "2947440",
       "title": "SILENT HILL f",
       "hours": 16.3,
@@ -363,16 +337,6 @@ const GAMES = {
       "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2947440/library_600x900.jpg",
       "fallback": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2947440/header.jpg",
       "link": "https://store.steampowered.com/app/2947440/"
-    },
-    {
-      "id": "920490",
-      "title": "Driver Booster for Steam",
-      "hours": 15.4,
-      "lastPlayed": "2026-10-08",
-      "ach": null,
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/920490/library_600x900.jpg",
-      "fallback": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/920490/header.jpg",
-      "link": "https://store.steampowered.com/app/920490/"
     },
     {
       "id": "1172620",
@@ -412,16 +376,6 @@ const GAMES = {
       "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/620/library_600x900.jpg",
       "fallback": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/620/header.jpg",
       "link": "https://store.steampowered.com/app/620/"
-    },
-    {
-      "id": "629520",
-      "title": "Soundpad",
-      "hours": 13,
-      "lastPlayed": "2025-03-19",
-      "ach": null,
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/629520/library_600x900.jpg",
-      "fallback": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/629520/header.jpg",
-      "link": "https://store.steampowered.com/app/629520/"
     },
     {
       "id": "2001120",
@@ -513,16 +467,6 @@ const GAMES = {
       "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2592160/library_600x900.jpg",
       "fallback": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2592160/header.jpg",
       "link": "https://store.steampowered.com/app/2592160/"
-    },
-    {
-      "id": "1619990",
-      "title": "SUPER PEOPLE Testing Grounds",
-      "hours": 10,
-      "lastPlayed": "2022-08-29",
-      "ach": null,
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1619990/library_600x900.jpg",
-      "fallback": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1619990/header.jpg",
-      "link": "https://store.steampowered.com/app/1619990/"
     },
     {
       "id": "1478500",
@@ -841,16 +785,6 @@ const GAMES = {
       "link": "https://store.steampowered.com/app/1643320/"
     },
     {
-      "id": "3081410",
-      "title": "Battlefield™ 6 Open Beta",
-      "hours": 4,
-      "lastPlayed": "2025-08-19",
-      "ach": null,
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3081410/library_600x900.jpg",
-      "fallback": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3081410/header.jpg",
-      "link": "https://store.steampowered.com/app/3081410/"
-    },
-    {
       "id": "424840",
       "title": "Little Nightmares",
       "hours": 3.8,
@@ -965,5 +899,23 @@ const GAMES = {
       "link": "https://store.steampowered.com/app/2950790/"
     }
   ],
-  "hidden": []
+  "config": {
+    "order": [],
+    "hidden": [
+      "431960",
+      "1812620",
+      "920490",
+      "629520",
+      "1619990",
+      "3081410"
+    ],
+    "software": [
+      "431960",
+      "1812620",
+      "920490",
+      "629520",
+      "1619990",
+      "3081410"
+    ]
+  }
 };

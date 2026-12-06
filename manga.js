@@ -418,5 +418,9 @@ const MANGA = {
       "source": "MangaLib"
     }
   ],
-  "hidden": []
+  "config": {
+    "order": [],
+    "hidden": [],
+    "extra": []
+  }
 };
