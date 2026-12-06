@@ -48,7 +48,7 @@ for (const s of statuses) {
 
 // --- group seasons / parts / movies of one story ---
 const keyOf = (a) => (a.title_en || a.title_ja || a.slug).toLowerCase().split(/:| -|-| season| part| ii$| the movie| movie/)[0].trim();
-const cleanUa = (s) => (s || "").replace(/\s+-\s+\d+\s+сезон.*$/i, "").replace(/\s+Фільм$/, "").trim();
+const cleanUa = (s) => (s || "").split("Штайнова;Брама").join("Брама Штейна").replace(/\s+-\s+\d+\s+сезон.*$/i, "").replace(/\s+Фільм$/, "").trim();
 const groups = new Map();
 for (const a of rated) {
   const k = keyOf(a);

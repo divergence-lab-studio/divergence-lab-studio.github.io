@@ -21,7 +21,8 @@
   <link rel="alternate" hreflang="x-default" href="https://divergence-lab-studio.github.io/resume.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=JetBrains+Mono:wght@400;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=JetBrains+Mono:wght@400;700&family=Manrope:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=JetBrains+Mono:wght@400;700&family=Manrope:wght@400;500;700&display=swap"></noscript>
   <style>
     :root {
       --bg: #0a0705; --paper: #120d09; --fg: #f4ece2; --muted: #a3968a; --line: #3a2c20;
@@ -35,6 +36,7 @@
     .bar { max-width: 860px; margin: 0 auto 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
     .bar a, .bar button { font-family: var(--mono); font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--amber-hot); text-decoration: none; background: none; border: 1px solid var(--line); border-radius: 4px; padding: 8px 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
     .bar a:hover, .bar button:hover { border-color: var(--amber); }
+    .sheet:not(.ready) { visibility: hidden; }
     .bar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .lang-switch { display: inline-flex; border: 1px solid var(--line); border-radius: 100px; overflow: hidden; }
     .bar .lang-switch button { border: 0; border-radius: 0; padding: 6px 10px; font-size: .72rem; color: var(--muted); }
@@ -96,11 +98,11 @@
     <section><h2 data-i18n="cv.langs">Мови</h2><div class="chips" id="langs"></div></section>
   </article>
 
-  <script src="content-en.js?v=202612061946"></script>
-  <script src="content-es.js?v=202612061946"></script>
-  <script src="content.js?v=202612061946"></script>
-  <script src="i18n.js?v=202612061946"></script>
-  <script src="mascot.js?v=202612061946"></script>
+  <script src="content-en.js?v=202612062026"></script>
+  <script src="content-es.js?v=202612062026"></script>
+  <script src="content.js?v=202612062026"></script>
+  <script src="i18n.js?v=202612062026"></script>
+  <script src="mascot.js?v=202612062026"></script>
   <script>
     (() => {
       const R = CONTENT.resume, $ = (s) => document.querySelector(s);
@@ -126,6 +128,7 @@
       items(R.experience, $("#exp")); items(R.education, $("#edu"));
       R.skills.forEach((s) => $("#skills").append(mk("span", null, s)));
       R.languages.forEach((s) => $("#langs").append(mk("span", null, s)));
+      $(".sheet").classList.add("ready");
 
       const m = document.querySelector("[data-mascot-small]"); if (window.Mascot && m) Mascot.mount(m, { talk: false });
     })();

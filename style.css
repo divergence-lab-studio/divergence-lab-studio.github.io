@@ -60,14 +60,14 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* ---------- Background layers ---------- */
 #bg { position: fixed; inset: 0; z-index: -2; }
 .vignette {
-  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; transform: translateZ(0);
   background:
     radial-gradient(ellipse at 20% 10%, rgba(255,110,20,.12), transparent 50%),
     radial-gradient(ellipse at 85% 90%, rgba(63,224,197,.07), transparent 50%),
     radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,.7));
 }
 .scanlines {
-  position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .5;
+  position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .5; transform: translateZ(0); will-change: transform;
   background: repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 1px, transparent 1px 3px);
 }
 .scanlines::after {
