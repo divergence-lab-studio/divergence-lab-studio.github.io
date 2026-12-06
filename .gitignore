@@ -1,0 +1,4 @@
+# local files that never go to the site
+*.mp4
+hikka-*.xml
+Знімок*
