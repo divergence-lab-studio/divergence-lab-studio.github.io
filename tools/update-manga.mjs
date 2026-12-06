@@ -8,7 +8,9 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const USER_ID = 247436;
 // MangaLib folders that count as "liked enough to rank"
-const FOLDERS = { 5: "Улюблене", 4: "Прочитано", 1: "Читаю" };
+// (checked in this order; the first folder a title is found in wins)
+const BASE_FOLDERS = [[5, "Улюблене"], [4, "Прочитано"], [1, "Читаю"]];
+const SG = "Брама Штейна"; // the user's own "Врата Штейна!!!" folder → a separate block on the site
 const TYPES = { "Манга": "Манга", "Манхва": "Манхва", "Маньхуа": "Маньхуа", "Комикс западный": "Комікс", "OEL-манга": "OEL-манга", "Руманга": "Руманга" };
 
 const cfgPath = path.join(ROOT, "manga-order.json");
@@ -25,6 +27,8 @@ async function lib(p) {
 
 const folders = (await lib(`bookmarks/folder/${USER_ID}`)).data;
 const count = (id) => (folders.find((f) => f.id === id) || {}).count || 0;
+const sgFolder = folders.find((f) => /штейн|stein/i.test(f.name || ""));
+const FOLDERS = [...(sgFolder ? [[sgFolder.id, SG]] : []), ...BASE_FOLDERS];
 
 const imgDir = path.join(ROOT, "manga");
 fs.mkdirSync(imgDir, { recursive: true });
@@ -40,7 +44,7 @@ async function cover(m) {
 }
 
 const seen = new Map();
-for (const [fid, label] of Object.entries(FOLDERS)) {
+for (const [fid, label] of FOLDERS) {
   for (let page = 1; ; page++) {
     const r = await lib(`bookmarks?user_id=${USER_ID}&status=${fid}&page=${page}`);
     for (const b of r.data) {
@@ -99,7 +103,7 @@ for (const m of seen.values()) {
   }
 }
 
-const rank = { "Улюблене": 0, "Прочитано": 1, "Читаю": 2 };
+const rank = { [SG]: -1, "Улюблене": 0, "Прочитано": 1, "Читаю": 2 };
 // ---------- Zenko (tools/update-zenko.mjs) — skip titles already on MangaLib ----------
 // Compared after Ukrainian titles are known: by English, original and Ukrainian names.
 const zPath = path.join(ROOT, "zenko.json");
@@ -125,15 +129,18 @@ if (zenko.length) console.log(`zenko: ${zenko.length} titles, ${zAdded} not on M
 
 const hidden = new Set(cfg.hidden || []);
 const pos = new Map((cfg.order || []).map((id, i) => [id, i]));
-const list = [...seen.values()].map((m) => (hidden.has(m.id) ? { ...m, hidden: true } : m))
+const all = [...seen.values()].map((m) => (hidden.has(m.id) ? { ...m, hidden: true } : m))
   .sort((a, b) => (pos.has(a.id) ? pos.get(a.id) : 1e6) - (pos.has(b.id) ? pos.get(b.id) : 1e6)
-    || (rank[a.folder] ?? 3) - (rank[b.folder] ?? 3) || a.title.localeCompare(b.title));
+    || (rank[a.folder] ?? 3) - (rank[b.folder] ?? 3) || (a.folder === SG ? 0 : a.title.localeCompare(b.title)));
+const pedestal = all.filter((m) => m.folder === SG && !m.hidden);
+const list = all.filter((m) => m.folder !== SG);
 
 const date = new Intl.DateTimeFormat("uk-UA", { day: "numeric", month: "long", year: "numeric" }).format(new Date()).replace(" р.", "");
 const data = {
   profile: `https://mangalib.me/ru/user/${USER_ID}`,
   updated: date,
   stats: { reading: count(1), read: count(4), favorite: count(5), planned: count(2) },
+  pedestal: { title: SG, items: pedestal },
   manga: list,
   config: cfg,
 };
@@ -147,4 +154,4 @@ fs.writeFileSync(out, `// Згенеровано автоматично з Manga
 // Порядок, приховані тайтли і ручні тайтли з Zenko — у manga-order.json.
 const MANGA = ${JSON.stringify(data, null, 2)};
 `);
-console.log(`manga: ${list.length} titles`);
+console.log(`manga: ${list.length} titles + ${pedestal.length} in "${SG}"`);

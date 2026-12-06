@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=JetBrains+Mono:wght@400;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=202612061825">
+  <link rel="stylesheet" href="style.css?v=202612061909">
   <style>
     body { padding: 24px clamp(16px, 5vw, 60px) 60px; }
     .fav-wrap { max-width: 1300px; margin: 0 auto; }
@@ -57,6 +57,11 @@
     .ped-names { font-family: var(--mono); font-size: .8rem; color: var(--muted); margin-bottom: 16px; }
     .ped-note { color: #e9dcc6; max-width: 520px; font-size: clamp(1rem, 1.6vw, 1.15rem); }
     .ped-meter { margin-top: 20px; font-size: 1.3rem; }
+    .pedestal.sg-block { display: block; }
+    .sg-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: 26px; }
+    .sg-head .ped-title { margin-bottom: 6px; }
+    .sg-block .fav-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+    .sg-block .fav-card { border-color: rgba(255,196,72,.4); }
     @media (max-width: 720px) { .pedestal { grid-template-columns: 1fr; } .ped-posters { justify-content: center; } }
     .fav-sub { font-family: var(--display); font-weight: 600; text-transform: uppercase; font-size: clamp(1.6rem, 4vw, 2.6rem); margin: 0 0 18px; }
     .fav-sub small { font-family: var(--mono); font-size: .75rem; color: var(--muted); letter-spacing: .06em; text-transform: none; margin-left: 10px; font-weight: 400; }
@@ -111,15 +116,27 @@
       <div class="fav-filter" id="filter" role="group" aria-label="Фільтр за оцінкою"></div>
       <div class="fav-grid" id="grid-anime"></div>
     </div>
-    <div class="fav-panel" id="panel-manga" hidden><div class="fav-filter" id="filter-manga"></div><div class="fav-grid" id="grid-manga"></div></div>
+    <div class="fav-panel" id="panel-manga" hidden>
+      <section class="pedestal sg-block" id="sgManga" hidden aria-label="Брама Штейна">
+        <div class="sg-head">
+          <div>
+            <p class="ped-kicker">// ОКРЕМА СВІТОВА ЛІНІЯ</p>
+            <h2 class="ped-title" id="sgTitle"></h2>
+            <p class="ped-names" id="sgCount"></p>
+          </div>
+          <div class="nixie ped-meter" id="sgMeter"></div>
+        </div>
+        <div class="fav-grid" id="grid-sg"></div>
+      </section>
+      <div class="fav-filter" id="filter-manga"></div><div class="fav-grid" id="grid-manga"></div></div>
     <div class="fav-panel" id="panel-games" hidden><div class="fav-filter" id="filter-games"></div><div class="fav-grid" id="grid-games"></div></div>
     <p class="fav-foot" id="foot"></p>
   </div>
 
-  <script src="favorites.js?v=202612061825"></script>
-  <script src="games.js?v=202612061825"></script>
-  <script src="manga.js?v=202612061825"></script>
-  <script src="mascot.js?v=202612061825"></script>
+  <script src="favorites.js?v=202612061909"></script>
+  <script src="games.js?v=202612061909"></script>
+  <script src="manga.js?v=202612061909"></script>
+  <script src="mascot.js?v=202612061909"></script>
   <script>
     (() => {
       const $ = (s) => document.querySelector(s);
@@ -189,6 +206,19 @@
         apply("all");
       }
 
+      // ---------- Manga: the Steins;Gate block ----------
+      const sgList = M && M.pedestal ? M.pedestal.items : [];
+      if (sgList.length) {
+        $("#sgManga").hidden = false;
+        $("#sgTitle").textContent = M.pedestal.title;
+        $("#sgCount").textContent = `${sgList.length} ${plural(sgList.length, "тайтл", "тайтли", "тайтлів")} цієї світової лінії`;
+        [..."1.048596"].forEach((ch) => { const t = mk("span", "tube" + (ch === "." ? " dot" : "")); t.append(mk("span", null, ch)); $("#sgMeter").append(t); });
+        sgList.forEach((a, i) => {
+          const c = card(a, i, { badge: mk("span", "fav-badge", a.kind || "Манга"), lines: [a.en || a.original, a.chapter && `розділ ${a.chapter}`] });
+          c.querySelector(".fav-pin").remove();
+          $("#grid-sg").append(c);
+        });
+      }
       // ---------- Manga ----------
       const mangaList = M ? M.manga.filter((a) => !a.hidden) : [];
       mangaList.forEach((a, i) => $("#grid-manga").append(card(a, i, {
@@ -212,7 +242,7 @@
         anime: A && { label: "Аніме", n: animeList.length + (A.pedestal ? A.pedestal.items.length : 0), profile: A.profile, profileLabel: "Профіль на Hikka ↗",
           intro: "Аніме, яке я подивився й оцінив на 9 або 10, у моєму особистому порядку. Сезони однієї історії зібрані в одну картку. Список сам оновлюється з Hikka.",
           stats: [[A.stats.total, "тайтлів у списку"], [A.stats.completed, "переглянуто"], [A.stats.watching, "дивлюсь зараз"], [A.stats.planned, "у планах"]], updated: A.updated },
-        manga: M && mangaList.length && { label: "Манга", n: mangaList.length, profile: M.profile, profileLabel: "Профіль на MangaLib ↗",
+        manga: M && mangaList.length && { label: "Манга", n: mangaList.length + sgList.length, profile: M.profile, profileLabel: "Профіль на MangaLib ↗",
           intro: "Манга, манхва й маньхуа, які я прочитав або читаю зараз. Список сам оновлюється з MangaLib і Zenko.",
           stats: [[M.stats.read, "прочитано"], [M.stats.reading, "читаю зараз"], [M.stats.favorite, "в улюбленому"], [M.stats.planned, "у планах"]], updated: M.updated },
         games: G && gameList.length && { label: "Ігри", n: gameList.length, profile: G.profile, profileLabel: "Профіль у Steam ↗",
