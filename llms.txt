@@ -1,0 +1,35 @@
+# Yehor Teitelman — Backend Developer
+
+> Backend developer. I love REST APIs, databases and data processing — everything that runs under the hood. In my own projects I write C# and .NET. Open to offers · remote from Spain.
+
+Backend developer with over a year of commercial experience in warehouse logistics. In projects I work with C# and .NET (ASP.NET Core, EF Core), PostgreSQL / PostGIS and Docker: REST APIs, data processing, query optimisation, Clean Architecture.
+
+## Key facts
+- Role: Backend Developer
+- Location: Spain · remote, open to offers from any country
+- Skills: C# / .NET (ASP.NET Core), Entity Framework Core, REST API, Clean Architecture / CQRS, PostgreSQL / PostGIS, SQL / MySQL, Database optimisation and indexes, Docker / Docker Compose, Git / GitHub, Grafana, Postman / Swagger, OOP, Data structures and algorithms, Multithreading and async, C / C++
+- Languages: Ukrainian — native, English — B2, Spanish — A1
+- Email: teitelman.yehor@gmail.com
+- Telegram: https://t.me/TeitelmanY
+- LinkedIn: https://www.linkedin.com/in/yehor-teitelman
+- GitHub: https://github.com/divergence-lab-studio
+
+## Experience
+- Backend Developer, AFINA Group (Jul 2025 — present): Maintaining and developing a legacy backend for warehouse handheld terminals, fixing production defects. New workflows and print forms that are now used in ~30–40% of warehouse operations. Co-developed the backend for the large-scale rollout of the eExcise system in Ukraine.
+
+## Education
+- Bachelor's, Software Engineering (121), Dnipro University of Technology (Sep 2023 — Jul 2026): Thesis: a server-side service for collecting telemetry and optimising the movement paths of agricultural machinery. REST API for real-time GPS telemetry, movement simulation within a field polygon, spatial queries. Stack: C# / .NET, PostgreSQL / MySQL, PostGIS, Grafana (Geomap), Docker Compose, Git.
+- Junior Specialist, Software Engineering, Rocket and Space College of Oles Honchar Dnipro National University (Sep 2019 — Jun 2023): Diploma: a commercial warehouse accounting program (C++).
+
+## Projects
+- Farm machinery telemetry (https://divergence-lab-studio.github.io/thesis.html): Bachelor's thesis: a server that collects GPS coordinates of tractors and combines in real time and optimises their routes, so they drive empty less and trample less soil. REST API, spatial queries, movement simulation within a field, maps in Grafana. Tech: C#, .NET, PostgreSQL, PostGIS, Grafana, Docker.
+- SyncWave (https://github.com/divergence-lab-studio/SyncWave): A watch-together service: send friends a room link, and everyone sees and hears the same thing at the same second. Nothing to install, built on free tools. For now the core logic with tests is ready. Tech: C#, .NET, xUnit, CI.
+- Clawd Pet (https://github.com/divergence-lab-studio/clawd-pet): A pixel tsundere pet that lives next to the Claude Code chat: it walks, sleeps, blushes when clicked and comments on tasks. Made together with AI: the idea, character and testing are mine. Tech: TypeScript, Pixel art, Made with AI.
+- This site (https://github.com/divergence-lab-studio/divergence-lab-studio.github.io): A personal lab with a nixie-tube meter, world lines, a mascot and lots of animations. No frameworks, pure HTML/CSS/JS, built together with Claude. Tech: HTML, CSS, JS, Made with AI.
+- Warehouse accounting: Junior specialist diploma: a commercial program for keeping track of goods in a warehouse. Tech: C++.
+
+## Pages
+- [Resume (web)](https://divergence-lab-studio.github.io/resume.html?lang=en): full CV
+- [Resume PDF, English](https://divergence-lab-studio.github.io/resume-en.pdf)
+- [Bachelor's thesis](https://divergence-lab-studio.github.io/thesis.html?lang=en): A server system that collects GPS coordinates of tractors and combines in real time, stores them in a spatial database and plans optimal field routes: fewer empty runs, fewer overlaps and less trampled soil.
+- [Portfolio](https://divergence-lab-studio.github.io/?lang=en)

@@ -96,8 +96,32 @@
     .facts span { font-size: .85rem; color: var(--muted); }
     @media (max-width: 640px) { .arch, .facts { grid-template-columns: 1fr; } }
   </style>
+  <!-- ld:begin --><script>document.documentElement.classList.add("js")</script><style>.js .static-copy{display:none}</style><link rel="alternate" type="text/plain" href="llms.txt" title="Summary for AI assistants"><script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Farm machinery telemetry","description":"A server system that collects GPS coordinates of tractors and combines in real time, stores them in a spatial database and plans optimal field routes: fewer empty runs, fewer overlaps and less trampled soil.","genre":"Bachelor's thesis","inLanguage":"en","dateCreated":"2026","author":{"@type":"Person","name":"Yehor Teitelman","url":"https://divergence-lab-studio.github.io/"},"keywords":"GPS telemetry, coverage path planning, Boustrophedon, A*, PostGIS, ASP.NET Core, Grafana, precision agriculture","url":"https://divergence-lab-studio.github.io/thesis.html"}</script><!-- ld:end -->
 </head>
 <body>
+  <!-- static:begin --><div class="static-copy" lang="en">
+<h1>Farm machinery telemetry — bachelor's thesis of Yehor Teitelman</h1>
+<p>Bachelor's thesis · Dnipro University of Technology · defended in 2026</p>
+<p>A server system that collects GPS coordinates of tractors and combines in real time, stores them in a spatial database and plans optimal field routes: fewer empty runs, fewer overlaps and less trampled soil.</p>
+<p>Tech: C#, .NET 8, ASP.NET Core, EF Core, PostgreSQL, PostGIS, NetTopologySuite, Grafana, Docker, Swagger</p>
+<h2>The problem</h2>
+<p>Existing precision-farming systems (John Deere, Trimble and others) are closed ecosystems: locked to one vendor's hardware, with expensive subscriptions and a limited telemetry update rate.</p>
+<p>The goal was an open, hardware-independent backend service that accepts coordinates from any machine, stores them and works out the best way to cover a field by itself.</p>
+<h2>How it works</h2>
+<ul><li>AgroAPI: ASP.NET Core 8 Web API: telemetry intake, fields, obstacles, route generation</li><li>AgroSimulator: Multi-threaded console simulator: several machines drive their routes and send GPS points</li><li>GeoJsonToSQL: A tool that turns field outlines drawn in geojson.io into SQL</li><li>PostgreSQL 15 + PostGIS 3.3 · Grafana · Docker Compose: A spatial database with GiST indexes, real-time dashboards and maps, all started with one command</li></ul>
+<p>simulator → REST API → PostGIS → Grafana</p>
+<p>Grafana replaced a custom UI: ready-made interactive maps instead of weeks of front-end work, so all the time went into the backend and the algorithms. The code is layered (models, controllers, services) with DTOs, a service layer and built-in DI.</p>
+<h2>Algorithms</h2>
+<h3>Field coverage: Boustrophedon v2</h3><ul><li>A minimum-area bounding box (MABB) picks the best driving direction — along the longest side of the field.</li><li>The field and obstacles are rotated to that angle, and passes are laid out as parallel strips one implement-width apart.</li><li>Obstacles are cut out with a geometric difference plus a small buffer, and turns are checked to stay inside the field.</li><li>The system estimates the theoretical coverage percentage and classifies turn types.</li></ul>
+<h3>Obstacle avoidance: A*</h3><ul><li>Shortest-path search on an 8-connected grid between two points, with obstacles marked as blocked cells.</li><li>A Euclidean heuristic guarantees an optimal path; the result is converted back to GPS coordinates.</li></ul>
+<h3>Telemetry intake</h3><ul><li>Validation → check that the machine exists (an EXISTS query, no object loading) → WGS 84 point → a single transactional INSERT → 201 Created.</li></ul>
+<h2>In numbers</h2>
+<ul><li>86,400 — GPS points per day from one machine (one per second)</li><li>3 — independent programs forming one distributed service</li><li>130 — pages of the explanatory note</li></ul>
+<h2>Result</h2>
+<p>A complete working loop: the simulator sends coordinates, the API stores them, the algorithms plan routes, and Grafana shows machines and routes on a live map.</p>
+<p>A separate chapter of the thesis estimates the development effort and the economic efficiency of adopting the system. Defended in 2026.</p>
+<p>Author: <a href="https://divergence-lab-studio.github.io/">Yehor Teitelman</a>, Backend Developer · <a href="https://divergence-lab-studio.github.io/resume.html?lang=en">Resume</a></p>
+</div><!-- static:end -->
   <div class="bar">
     <a href="index.html#projects"><span class="mini-mascot" data-mascot-small></span><span data-i18n="back">← До лабораторії</span></a>
     <div class="bar-right"><div data-lang-switch></div></div>
@@ -117,11 +141,11 @@
     <section><h2 id="h-docs"></h2><p id="docs"></p></section>
   </article>
 
-  <script src="content-en.js?v=202612062242"></script>
-  <script src="content-es.js?v=202612062242"></script>
-  <script src="content.js?v=202612062242"></script>
-  <script src="i18n.js?v=202612062242"></script>
-  <script src="mascot.js?v=202612062242"></script>
+  <script src="content-en.js?v=202612062257"></script>
+  <script src="content-es.js?v=202612062257"></script>
+  <script src="content.js?v=202612062257"></script>
+  <script src="i18n.js?v=202612062257"></script>
+  <script src="mascot.js?v=202612062257"></script>
   <script>
     (() => {
       const TX = {

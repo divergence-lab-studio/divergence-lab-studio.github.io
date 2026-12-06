@@ -1,0 +1,14 @@
+# Work pages are open to everyone, including AI crawlers.
+# The hobby pages (anime / manga / games lists) and their data are kept out of search and AI indexes.
+User-agent: *
+Allow: /
+Disallow: /favorites.html
+Disallow: /rank.html
+Disallow: /favorites.js
+Disallow: /games.js
+Disallow: /manga.js
+Disallow: /zenko.json
+Disallow: /fav/
+Disallow: /manga/
+
+Sitemap: https://divergence-lab-studio.github.io/sitemap.xml

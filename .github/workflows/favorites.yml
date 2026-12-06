@@ -10,6 +10,8 @@ on:
       - games-order.json
       - manga-order.json
       - tools/**
+      - content.js
+      - content-en.js
 
 permissions:
   contents: write
@@ -48,9 +50,11 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         continue-on-error: true
+      - name: Text for bots and AI recruiters (static copy, JSON-LD, llms.txt, sitemap)
+        run: node tools/prerender.mjs
       - name: Commit if something changed
         run: |
           git config user.name "Divergence Lab bot"
           git config user.email "divergence-lab-studio@users.noreply.github.com"
-          git add favorites.js games.js manga.js projects-auto.js fav manga $(ls zenko.json 2>/dev/null)
+          git add favorites.js games.js manga.js projects-auto.js index.html resume.html thesis.html llms.txt robots.txt sitemap.xml fav manga $(ls zenko.json 2>/dev/null)
           git diff --cached --quiet || (git commit -m "Update favorites" && git pull --rebase && git push)
