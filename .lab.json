@@ -1,0 +1,15 @@
+{
+  "featured": false,
+  "uk": {
+    "title": "Цей сайт",
+    "description": "Особиста лабораторія з ламповим лічильником, світовими лініями, маскотом і купою анімацій. Без фреймворків, чистий HTML/CSS/JS, зібраний разом з Claude."
+  },
+  "en": {
+    "title": "This site",
+    "description": "A personal lab with a nixie-tube meter, world lines, a mascot and lots of animations. No frameworks, pure HTML/CSS/JS, built together with Claude."
+  },
+  "es": {
+    "title": "Esta web",
+    "description": "Un laboratorio personal con un contador de tubos nixie, líneas de mundo, una mascota y un montón de animaciones. Sin frameworks, HTML/CSS/JS puro, hecha junto con Claude."
+  }
+}
