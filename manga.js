@@ -13,8 +13,21 @@ const MANGA = {
     "title": "Брама Штейна",
     "items": [
       {
+        "id": "3958",
+        "title": "Брама Штейна",
+        "original": "Steins;Gate",
+        "kind": "Манга",
+        "folder": "Брама Штейна",
+        "chapter": null,
+        "poster": "manga/3958.jpg",
+        "link": "https://mangalib.me/ru/manga/3958--steinsgate",
+        "source": "MangaLib",
+        "en": "Steins Gate",
+        "uaSource": "hikka"
+      },
+      {
         "id": "38149",
-        "title": "Штайнова;Брама: Арклайт точки на нескінченності",
+        "title": "Брама Штейна: Арклайт точки на нескінченності",
         "original": "Steins;Gate: Mugen Enten no Arc Light",
         "kind": "Манга",
         "folder": "Брама Штейна",
@@ -27,7 +40,7 @@ const MANGA = {
       },
       {
         "id": "6138",
-        "title": "Штайнова;Брама 0",
+        "title": "Брама Штейна 0",
         "original": "Steins;Gate 0",
         "kind": "Манга",
         "folder": "Брама Штейна",
@@ -40,7 +53,7 @@ const MANGA = {
       },
       {
         "id": "3967",
-        "title": "Штайнова;Брама: Найсильніша в історії легка лихоманка",
+        "title": "Брама Штейна: Найсильніша в історії легка лихоманка",
         "original": "Steins;Gate - Shijou Saikyou no Slight Fever",
         "kind": "Манга",
         "folder": "Брама Штейна",
@@ -53,7 +66,7 @@ const MANGA = {
       },
       {
         "id": "3966",
-        "title": "Штайнова;Брама: Браунівський рух любові та ненависті",
+        "title": "Брама Штейна: Браунівський рух любові та ненависті",
         "original": "Steins;Gate - Onshuu no Brownian Motion",
         "kind": "Манга",
         "folder": "Брама Штейна",
@@ -66,7 +79,7 @@ const MANGA = {
       },
       {
         "id": "3969",
-        "title": "Штайнова;Брама: Обійми майбутньої коханої",
+        "title": "Брама Штейна: Обійми майбутньої коханої",
         "original": "Steins;Gate - Hiyoku Renri no Future Honey",
         "kind": "Манга",
         "folder": "Брама Штейна",
@@ -79,7 +92,7 @@ const MANGA = {
       },
       {
         "id": "3968",
-        "title": "Штайнова;Брама: Епіграф замкнутої кривої",
+        "title": "Брама Штейна: Епіграф замкнутої кривої",
         "original": "Steins;Gate - Heiji Kyokusen no Epigraph",
         "kind": "Манга",
         "folder": "Брама Штейна",
@@ -92,7 +105,7 @@ const MANGA = {
       },
       {
         "id": "3970",
-        "title": "Штайнова;Брама: Вавилон загублених сердець",
+        "title": "Брама Штейна: Вавилон загублених сердець",
         "original": "Steins;Gate - Aishin Meizu no Babel",
         "kind": "Манга",
         "folder": "Брама Штейна",
@@ -101,19 +114,6 @@ const MANGA = {
         "link": "https://mangalib.me/ru/manga/3970--steinsgate-aishin-meizu-no-babel",
         "source": "MangaLib",
         "en": "Steins;Gate - Tower of Babe",
-        "uaSource": "hikka"
-      },
-      {
-        "id": "3958",
-        "title": "Штайнова;Брама",
-        "original": "Steins;Gate",
-        "kind": "Манга",
-        "folder": "Брама Штейна",
-        "chapter": null,
-        "poster": "manga/3958.jpg",
-        "link": "https://mangalib.me/ru/manga/3958--steinsgate",
-        "source": "MangaLib",
-        "en": "Steins Gate",
         "uaSource": "hikka"
       }
     ]
