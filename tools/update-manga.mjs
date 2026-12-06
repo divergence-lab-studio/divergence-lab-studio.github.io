@@ -64,6 +64,41 @@ for (const [fid, label] of Object.entries(FOLDERS)) {
 }
 for (const x of cfg.extra || []) seen.set(String(x.id), { folder: "Улюблене", source: "Zenko", ...x, id: String(x.id) });
 
+// ---------- Ukrainian titles: manual ones first, then the Hikka catalogue ----------
+const norm = (s) => (s || "").toLowerCase().normalize("NFKD").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+const bigrams = (s) => { const t = norm(s).replace(/ /g, ""), out = new Map(); for (let i = 0; i < t.length - 1; i++) { const g = t.slice(i, i + 2); out.set(g, (out.get(g) || 0) + 1); } return out; };
+const similar = (a, b) => { // Dice coefficient, 0..1
+  const A = bigrams(a), B = bigrams(b); let both = 0, n = 0;
+  A.forEach((c, g) => { both += Math.min(c, B.get(g) || 0); n += c; }); B.forEach((c) => (n += c));
+  return n ? (2 * both) / n : 0;
+};
+async function hikkaUa(names) {
+  for (const q of names.filter(Boolean)) {
+    try {
+      const res = await fetch("https://api.hikka.io/manga?page=1&size=5", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ query: q.slice(0, 100) }) });
+      if (!res.ok) continue;
+      const list = (await res.json()).list || [];
+      let best = null, bestScore = 0;
+      for (const h of list) {
+        const s = Math.max(...names.filter(Boolean).flatMap((n) => [h.title_original, h.title_en].filter(Boolean).map((t) => similar(n, t))));
+        if (s > bestScore) { best = h; bestScore = s; }
+      }
+      if (best && best.title_ua && bestScore >= 0.72) return best.title_ua;
+    } catch (_) {}
+    await sleep(300);
+  }
+  return null;
+}
+for (const m of seen.values()) {
+  const manual = (cfg.titles || {})[m.id];
+  const ua = manual || (m.source === "MangaLib" ? await hikkaUa([m.original || m.title, m.title]) : null);
+  if (ua) {
+    m.en = m.title;
+    m.title = ua;
+    m.uaSource = manual ? "manual" : "hikka";
+  }
+}
+
 const rank = { "Улюблене": 0, "Прочитано": 1, "Читаю": 2 };
 const hidden = new Set(cfg.hidden || []);
 const pos = new Map((cfg.order || []).map((id, i) => [id, i]));

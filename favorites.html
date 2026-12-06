@@ -193,7 +193,7 @@
       const mangaList = M ? M.manga.filter((a) => !a.hidden) : [];
       mangaList.forEach((a, i) => $("#grid-manga").append(card(a, i, {
         badge: mk("span", "fav-badge", a.kind || "Манга"),
-        lines: [a.original, [a.folder, a.chapter && `розділ ${a.chapter}`].filter(Boolean).join(" · ")],
+        lines: [a.en || a.original, [a.folder, a.chapter && `розділ ${a.chapter}`].filter(Boolean).join(" · ")],
       })));
       if (M) tourLink($("#filter-manga"), "manga");
 
