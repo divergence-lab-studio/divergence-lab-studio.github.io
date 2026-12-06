@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=JetBrains+Mono:wght@400;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=202612061934">
+  <link rel="stylesheet" href="style.css?v=202612061946">
   <style>
     body { padding: 24px clamp(16px, 5vw, 60px) 60px; }
     .fav-wrap { max-width: 1300px; margin: 0 auto; }
@@ -82,6 +82,8 @@
     .fav-badge { position: absolute; top: 8px; right: 8px; z-index: 1; font-family: var(--mono); font-size: .68rem; padding: 3px 7px; border-radius: 3px; background: rgba(10,7,5,.85); color: var(--amber-hot); border: 1px solid var(--line); }
     .ach { height: 4px; border-radius: 4px; background: var(--line); overflow: hidden; margin-top: 4px; }
     .ach i { display: block; height: 100%; background: var(--teal); box-shadow: 0 0 8px var(--teal); }
+    .fav-bar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .fav-bar .lang-switch button { border: 0; border-radius: 0; padding: 6px 10px; font-size: .72rem; }
   </style>
 </head>
 <body>
@@ -90,13 +92,13 @@
 
   <div class="fav-wrap">
     <div class="fav-bar">
-      <a href="index.html"><span class="mascot" data-mascot-small></span>← До лабораторії</a>
-      <a id="profile" target="_blank" rel="noopener"></a>
+      <a href="index.html"><span class="mascot" data-mascot-small></span><span data-i18n="back">← До лабораторії</span></a>
+      <div class="fav-bar-right"><div data-lang-switch></div><a id="profile" target="_blank" rel="noopener"></a></div>
     </div>
 
     <header class="fav-head">
-      <p class="mono kicker">// АРХІВ СПОСТЕРЕЖЕНЬ</p>
-      <h1>Улюблене</h1>
+      <p class="mono kicker" data-i18n="fav.kicker">// АРХІВ СПОСТЕРЕЖЕНЬ</p>
+      <h1 data-i18n="fav.title">Улюблене</h1>
       <p class="fav-intro" id="intro"></p>
     </header>
 
@@ -107,21 +109,21 @@
       <section class="pedestal" id="pedestal" hidden aria-label="П'єдестал">
         <div class="ped-posters" id="pedPosters"></div>
         <div>
-          <p class="ped-kicker">// ПОЗА КОНКУРЕНЦІЄЮ</p>
+          <p class="ped-kicker" data-i18n="fav.pedKicker">// ПОЗА КОНКУРЕНЦІЄЮ</p>
           <h2 class="ped-title" id="pedTitle"></h2>
           <p class="ped-names" id="pedNames"></p>
           <p class="ped-note" id="pedNote"></p>
           <div class="nixie ped-meter" id="pedMeter"></div>
         </div>
       </section>
-      <div class="fav-filter" id="filter" role="group" aria-label="Фільтр за оцінкою"></div>
+      <div class="fav-filter" id="filter" role="group" data-i18n-aria="fav.filter" aria-label="Фільтр за оцінкою"></div>
       <div class="fav-grid" id="grid-anime"></div>
     </div>
     <div class="fav-panel" id="panel-manga" hidden>
-      <section class="pedestal sg-block" id="sgManga" hidden aria-label="Брама Штейна">
+      <section class="pedestal sg-block" id="sgManga" hidden data-i18n-aria="sg.name" aria-label="Брама Штейна">
         <div class="sg-head">
           <div>
-            <p class="ped-kicker">// ОКРЕМА СВІТОВА ЛІНІЯ</p>
+            <p class="ped-kicker" data-i18n="fav.sgKicker">// ОКРЕМА СВІТОВА ЛІНІЯ</p>
             <h2 class="ped-title" id="sgTitle"></h2>
             <p class="ped-names" id="sgCount"></p>
           </div>
@@ -134,20 +136,30 @@
     <p class="fav-foot" id="foot"></p>
   </div>
 
-  <script src="favorites.js?v=202612061934"></script>
-  <script src="games.js?v=202612061934"></script>
-  <script src="manga.js?v=202612061934"></script>
-  <script src="mascot.js?v=202612061934"></script>
+  <script src="favorites.js?v=202612061946"></script>
+  <script src="games.js?v=202612061946"></script>
+  <script src="manga.js?v=202612061946"></script>
+  <script src="i18n.js?v=202612061946"></script>
+  <script src="mascot.js?v=202612061946"></script>
   <script>
     (() => {
       const $ = (s) => document.querySelector(s);
       const mk = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
-      const plural = (n, one, few, many) => { const m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? one : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? few : many; };
+      const { t: T, lang: LANG, plural, date } = I18N;
+      const UK = LANG === "uk";
       const safe = (u) => /^https:\/\//.test(u || "");
       let owner = false; try { owner = localStorage.getItem("lab-owner") === "1"; } catch (_) {}
       const A = typeof FAVORITES !== "undefined" ? FAVORITES : null;
       const M = typeof MANGA !== "undefined" ? MANGA : null;
       const G = typeof GAMES !== "undefined" ? GAMES : null;
+      document.title = `${T("fav.title")} — Divergence Lab`;
+      { const md = document.querySelector('meta[name="description"]'); if (md) md.content = T("fav.desc"); }
+      // Titles: Ukrainian on the Ukrainian page, English / original elsewhere
+      const animeName = (a) => (UK ? a.title : a.original || a.title);
+      const mangaName = (a) => (UK ? a.title : a.en || a.original || a.title);
+      const kind = (k) => T("kind")[k] || k || T("kind")["Манга"] || "Манга";
+      const folder = (f) => T("folder")[f] || f;
+      const meter = (box) => [..."1.048596"].forEach((ch) => { const t = mk("span", "tube" + (ch === "." ? " dot" : "")); t.append(mk("span", null, ch)); box.append(t); });
 
       const tube = (v) => {
         const box = mk("span", "nixie fav-score");
@@ -155,24 +167,24 @@
         return box;
       };
       // One card for every kind of item
-      function card(a, i, { badge, lines, parts, ach }) {
+      function card(a, i, { name, badge, lines, parts, ach }) {
         const c = mk("a", "fav-card");
         if (safe(a.link)) { c.href = a.link; c.target = "_blank"; c.rel = "noopener"; }
         const p = mk("div", "fav-poster");
-        const img = mk("img"); img.src = a.poster; img.alt = a.title; img.loading = "lazy"; img.decoding = "async";
+        const img = mk("img"); img.src = a.poster; img.alt = name; img.loading = "lazy"; img.decoding = "async";
         if (a.fallback) img.onerror = () => { img.onerror = null; img.src = a.fallback; };
         p.append(img, badge, mk("span", "fav-pin", "№" + String(i + 1).padStart(2, "0")));
         if (parts) p.append(mk("span", "fav-parts", parts));
         const b = mk("div", "fav-body");
-        b.append(mk("h3", null, a.title));
-        lines.filter(Boolean).forEach((l, k, arr) => b.append(mk("p", k === arr.length - 1 ? "yr" : null, l)));
+        b.append(mk("h3", null, name));
+        lines.filter(Boolean).filter((l) => l !== name).forEach((l, k, arr) => b.append(mk("p", k === arr.length - 1 ? "yr" : null, l)));
         if (ach) { const bar = mk("div", "ach"), fill = mk("i"); fill.style.width = Math.round((ach.done / ach.total) * 100) + "%"; bar.append(fill); b.append(bar); }
         c.append(p, b);
         return c;
       }
       const tourLink = (box, list) => {
         if (!owner) return;
-        const t = mk("a", "fav-tour", "Турнір: розставити порядок →"); t.href = "rank.html?list=" + list; box.append(t);
+        const t = mk("a", "fav-tour", T("fav.tour")); t.href = "rank.html?list=" + list; box.append(t);
       };
 
       // ---------- Anime ----------
@@ -180,21 +192,23 @@
       if (A) {
         const ped = A.pedestal ? A.pedestal.items : A.anime.filter((a) => a.pinned);
         if (ped.length) {
+          const cfg = A.config || {};
           $("#pedestal").hidden = false;
-          $("#pedTitle").textContent = (A.pedestal && A.pedestal.title) || "Брама Штейна";
-          $("#pedNames").textContent = ped.map((a) => a.title).join(" · ");
-          $("#pedNote").textContent = (A.pedestal && A.pedestal.note) || "";
+          $("#pedTitle").textContent = UK ? (A.pedestal && A.pedestal.title) || T("sg.name") : T("sg.name");
+          $("#pedNames").textContent = ped.map(animeName).join(" · ");
+          $("#pedNote").textContent = (UK ? A.pedestal && A.pedestal.note : cfg["pedestalNote_" + LANG]) || "";
           ped.forEach((a) => {
             const l = mk("a"); if (safe(a.link)) { l.href = a.link; l.target = "_blank"; l.rel = "noopener"; }
-            const img = mk("img"); img.src = a.poster; img.alt = a.title; l.append(img); $("#pedPosters").append(l);
+            const img = mk("img"); img.src = a.poster; img.alt = animeName(a); l.append(img); $("#pedPosters").append(l);
           });
-          [..."1.048596"].forEach((ch) => { const t = mk("span", "tube" + (ch === "." ? " dot" : "")); t.append(mk("span", null, ch)); $("#pedMeter").append(t); });
+          meter($("#pedMeter"));
         }
         const cards = animeList.map((a, i) => {
           const c = card(a, i, {
+            name: animeName(a),
             badge: tube(a.score),
-            lines: [a.original !== a.title && a.original, a.years],
-            parts: a.parts > 1 && `${a.parts} ${plural(a.parts, "частина", "частини", "частин")}`,
+            lines: [UK && a.original !== a.title && a.original, a.years],
+            parts: a.parts > 1 && `${a.parts} ${plural(a.parts, T("fav.parts"))}`,
           });
           c.dataset.score = a.score; $("#grid-anime").append(c); return c;
         });
@@ -202,7 +216,7 @@
           cards.forEach((c) => (c.hidden = f !== "all" && c.dataset.score !== f));
           $("#filter").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.f === f)));
         };
-        [["all", "Усе"], ["10", "10 / 10"], ["9", "9 / 10"]].forEach(([f, l]) => { const b = mk("button", null, l); b.type = "button"; b.dataset.f = f; b.onclick = () => apply(f); $("#filter").append(b); });
+        [["all", T("fav.all")], ["10", "10 / 10"], ["9", "9 / 10"]].forEach(([f, l]) => { const b = mk("button", null, l); b.type = "button"; b.dataset.f = f; b.onclick = () => apply(f); $("#filter").append(b); });
         tourLink($("#filter"), "anime");
         apply("all");
       }
@@ -211,11 +225,11 @@
       const sgList = M && M.pedestal ? M.pedestal.items : [];
       if (sgList.length) {
         $("#sgManga").hidden = false;
-        $("#sgTitle").textContent = M.pedestal.title;
-        $("#sgCount").textContent = `${sgList.length} ${plural(sgList.length, "тайтл", "тайтли", "тайтлів")} цієї світової лінії`;
-        [..."1.048596"].forEach((ch) => { const t = mk("span", "tube" + (ch === "." ? " dot" : "")); t.append(mk("span", null, ch)); $("#sgMeter").append(t); });
+        $("#sgTitle").textContent = UK ? M.pedestal.title : T("sg.name");
+        $("#sgCount").textContent = T("fav.sgCount", { n: sgList.length, titles: plural(sgList.length, T("fav.titles")) });
+        meter($("#sgMeter"));
         sgList.forEach((a, i) => {
-          const c = card(a, i, { badge: mk("span", "fav-badge", a.kind || "Манга"), lines: [a.en || a.original, a.chapter && `розділ ${a.chapter}`] });
+          const c = card(a, i, { name: mangaName(a), badge: mk("span", "fav-badge", kind(a.kind)), lines: [UK ? a.en || a.original : a.original, a.chapter && T("fav.chapter", { n: a.chapter })] });
           c.querySelector(".fav-pin").remove();
           $("#grid-sg").append(c);
         });
@@ -223,8 +237,9 @@
       // ---------- Manga ----------
       const mangaList = M ? M.manga.filter((a) => !a.hidden) : [];
       mangaList.forEach((a, i) => $("#grid-manga").append(card(a, i, {
-        badge: mk("span", "fav-badge", a.kind || "Манга"),
-        lines: [a.en || a.original, [a.folder, a.chapter && `розділ ${a.chapter}`].filter(Boolean).join(" · ")],
+        name: mangaName(a),
+        badge: mk("span", "fav-badge", kind(a.kind)),
+        lines: [UK ? a.en || a.original : a.original, [folder(a.folder), a.chapter && T("fav.chapter", { n: a.chapter })].filter(Boolean).join(" · ")],
       })));
       if (M) tourLink($("#filter-manga"), "manga");
 
@@ -232,38 +247,36 @@
       // Until favourites are picked in the tournament, show the most played ones
       const gameList = !G ? [] : (G.config && (G.config.order || []).length) ? G.games.filter((a) => !a.hidden) : G.games.filter((a) => !a.hidden).slice(0, 24);
       gameList.forEach((a, i) => $("#grid-games").append(card(a, i, {
-        badge: mk("span", "fav-badge", `${Math.round(a.hours)} год`),
-        lines: [a.ach ? `досягнення ${a.ach.done}/${a.ach.total}` : "", a.lastPlayed && `востаннє: ${a.lastPlayed.split("-").reverse().join(".")}`],
+        name: a.title,
+        badge: mk("span", "fav-badge", T("fav.hours", { n: Math.round(a.hours) })),
+        lines: [a.ach ? T("fav.ach", { a: a.ach.done, b: a.ach.total }) : "", a.lastPlayed && T("fav.last", { date: date(a.lastPlayed) })],
         ach: a.ach,
       })));
       if (G) tourLink($("#filter-games"), "games");
 
       // ---------- Tabs ----------
       const TABS = {
-        anime: A && { label: "Аніме", n: animeList.length + (A.pedestal ? A.pedestal.items.length : 0), profile: A.profile, profileLabel: "Профіль на Hikka ↗",
-          intro: "Аніме, яке я подивився й оцінив на 9 або 10, у моєму особистому порядку. Сезони однієї історії зібрані в одну картку. Список сам оновлюється з Hikka.",
-          stats: [[A.stats.total, "тайтлів у списку"], [A.stats.completed, "переглянуто"], [A.stats.watching, "дивлюсь зараз"], [A.stats.planned, "у планах"]], updated: A.updated },
-        manga: M && mangaList.length && { label: "Манга", n: mangaList.length + sgList.length, profile: M.profile, profileLabel: "Профіль на MangaLib ↗",
-          intro: "Манга, манхва й маньхуа, які я прочитав або читаю зараз. Список сам оновлюється з MangaLib і Zenko.",
-          stats: [[M.stats.read, "прочитано"], [M.stats.reading, "читаю зараз"], [M.stats.favorite, "в улюбленому"], [M.stats.planned, "у планах"]], updated: M.updated },
-        games: G && gameList.length && { label: "Ігри", n: gameList.length, profile: G.profile, profileLabel: "Профіль у Steam ↗",
-          intro: "Ігри зі Steam, у які я награв найбільше й до яких повертаюся. Години й досягнення оновлюються самі.",
-          stats: [[G.stats.owned, "ігор у бібліотеці"], [G.stats.played, "запущено"], [G.stats.hours, "годин загалом"], [gameList.length, "в улюбленому"]], updated: G.updated },
+        anime: A && { n: animeList.length + (A.pedestal ? A.pedestal.items.length : 0), profile: A.profile, profileLabel: T("fav.profile.hikka"),
+          stats: [[A.stats.total, "st.total"], [A.stats.completed, "st.completed"], [A.stats.watching, "st.watching"], [A.stats.planned, "st.planned"]], updated: A.updated },
+        manga: M && mangaList.length && { n: mangaList.length + sgList.length, profile: M.profile, profileLabel: T("fav.profile.mangalib"),
+          stats: [[M.stats.read, "st.read"], [M.stats.reading, "st.reading"], [M.stats.favorite, "st.favorite"], [M.stats.planned, "st.planned"]], updated: M.updated },
+        games: G && gameList.length && { n: gameList.length, profile: G.profile, profileLabel: T("fav.profile.steam"),
+          stats: [[G.stats.owned, "st.owned"], [G.stats.played, "st.played"], [G.stats.hours, "st.hours"], [gameList.length, "st.favorite"]], updated: G.updated },
       };
       const keys = Object.keys(TABS).filter((k) => TABS[k]);
       function select(k) {
-        const T = TABS[k];
+        const X = TABS[k];
         keys.forEach((x) => { $("#panel-" + x).hidden = x !== k; $("#tab-" + x).setAttribute("aria-selected", String(x === k)); });
-        $("#intro").textContent = T.intro;
-        $("#profile").textContent = T.profileLabel; $("#profile").href = T.profile;
+        $("#intro").textContent = T("fav.intro." + k);
+        $("#profile").textContent = X.profileLabel; $("#profile").href = X.profile;
         $("#stats").innerHTML = "";
-        T.stats.forEach(([n, l]) => { const d = mk("div"); d.append(mk("b", null, n), mk("span", null, l)); $("#stats").append(d); });
-        $("#foot").textContent = `Оновлено: ${T.updated}`;
+        X.stats.forEach(([n, l]) => { const d = mk("div"); d.append(mk("b", null, n), mk("span", null, T(l))); $("#stats").append(d); });
+        $("#foot").textContent = T("fav.updated", { date: date(X.updated) });
         history.replaceState(null, "", "#" + k);
       }
       keys.forEach((k) => {
         const b = mk("button"); b.type = "button"; b.id = "tab-" + k; b.setAttribute("role", "tab");
-        b.append(TABS[k].label, mk("small", null, TABS[k].n)); b.onclick = () => select(k); $("#tabs").append(b);
+        b.append(T("tab." + k), mk("small", null, TABS[k].n)); b.onclick = () => select(k); $("#tabs").append(b);
       });
       select(keys.includes(location.hash.slice(1)) ? location.hash.slice(1) : keys[0]);
 

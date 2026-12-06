@@ -95,17 +95,19 @@
   });
   const still = () => reduced || calm;
 
+  const T = I18N.t;
   document.title = `${C.name} — ${C.person}, ${C.roles[0]}`;
+  { const md = document.querySelector('meta[name="description"]'); if (md) md.content = T("meta.desc"); }
   $(".logo-text").textContent = C.name;
-  $(".hero-hi").textContent = `// ЛАБОРАТОРІЯ ВІДКРИТА · ПРИВІТ, Я ${C.person.toUpperCase()}`;
+  $(".hero-hi").textContent = T("hero.hi", { name: C.person.toUpperCase() });
   split($(".hero-name"), C.name, 0.15, 0.05);
   $(".hero-tagline").textContent = C.tagline;
   if (C.openToWork) { const ob = $(".open-badge"); ob.hidden = false; ob.textContent = C.openToWork; }
 
-  split($("#now .section-title"), "Зараз");
+  split($("#now .section-title"), T("now.title"));
   const nowList = $(".now-list");
   (C.now?.items || []).forEach((t) => { const li = el("li"); li.textContent = t; nowList.appendChild(li); });
-  $(".now-updated").textContent = C.now?.updated ? `ОНОВЛЕНО: ${C.now.updated.toUpperCase()}` : "";
+  $(".now-updated").textContent = C.now?.updated ? T("now.updated", { date: C.now.updated.toUpperCase() }) : "";
   $$("[data-mascot]").forEach((c) => window.Mascot && Mascot.mount(c));
 
   split($("#about .section-title"), C.about.title);
@@ -119,7 +121,7 @@
   const skillsHtml = C.skills.map((s) => `<span>${esc(s)}</span>`).join("");
   $(".marquee-track").innerHTML = skillsHtml + skillsHtml;
 
-  split($("#projects .section-title"), "Експерименти");
+  split($("#projects .section-title"), T("projects.title"));
   const grid = $(".projects-grid");
   C.projects.forEach((p, i) => {
     const hasLink = p.link && p.link !== "#";
@@ -127,19 +129,19 @@
     if (hasLink) { a.href = p.link; a.target = "_blank"; a.rel = "noopener"; }
     a.style.transitionDelay = `${(i % 3) * 0.1}s`;
     const st = (p.status || "").toLowerCase();
-    const stCls = st.includes("розроб") ? "dev" : st.includes("приват") ? "priv" : st.includes("захищ") ? "done" : "";
+    const stCls = /розроб|develop|desarrollo/.test(st) ? "dev" : /приват|private|privad/.test(st) ? "priv" : /захищ|defended|defendid/.test(st) ? "done" : "";
     a.innerHTML = `
-      <div class="card-head"><span>ЕКСП. №${String(i + 1).padStart(3, "0")}</span><span class="status ${stCls}">${esc(p.status || "")}</span></div>
+      <div class="card-head"><span>${T("card.exp")} №${String(i + 1).padStart(3, "0")}</span><span class="status ${stCls}">${esc(p.status || "")}</span></div>
       <h3>${esc(p.title)}</h3>
       <p>${esc(p.description)}</p>
       <div class="card-foot">
         <div class="tags">${(p.tags || []).map((t) => `<span>${esc(t)}</span>`).join("")}</div>
-        ${hasLink ? '<span class="card-arrow">ВІДКРИТИ →</span>' : ""}
+        ${hasLink ? `<span class="card-arrow">${T("card.open")}</span>` : ""}
       </div>`;
     grid.appendChild(a);
   });
 
-  split($("#path .section-title"), "Світові лінії");
+  split($("#path .section-title"), T("path.title"));
   const tl = $(".timeline");
   tl.appendChild(el("div", "timeline-fill"));
   C.timeline.forEach((t) => {
@@ -163,7 +165,7 @@
     a.textContent = l.label;
     links.appendChild(a);
   });
-  const setFooter = (v) => { $(".footer-text").textContent = `© ${new Date().getFullYear()} ${C.name} // СВІТОВА ЛІНІЯ ${v}`; };
+  const setFooter = (v) => { $(".footer-text").textContent = `© ${new Date().getFullYear()} ${C.name} // ${T("footer.line")} ${v}`; };
   setFooter(startWL);
 
   // ---------- Preloader ----------
@@ -198,7 +200,7 @@
     if (typed.replace(/[^a-z]/g, "").endsWith("elpsykongroo")) {
       typed = "";
       const m = $(".mascot-logo");
-      if (window.Mascot && m) Mascot.say(m, sg ? "Ми вже на лінії Брами Штейна." : "Ель Псай Конгру. Зв'язок із минулим встановлено.");
+      if (window.Mascot && m) Mascot.say(m, sg ? T("egg.already") : T("egg.hello"));
       if (!sg) leap(true);
     }
   });
@@ -639,7 +641,7 @@
     setTimeout(() => {
       sgShowing = false;
       const m = $(".mascot-logo");
-      if (window.Mascot && m) Mascot.say(m, "Це вибір Брами Штейна.");
+      if (window.Mascot && m) Mascot.say(m, I18N.t("egg.choice"));
       scheduleR();
     }, 1300);
   }

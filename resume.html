@@ -21,6 +21,11 @@
     .bar { max-width: 860px; margin: 0 auto 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
     .bar a, .bar button { font-family: var(--mono); font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--amber-hot); text-decoration: none; background: none; border: 1px solid var(--line); border-radius: 4px; padding: 8px 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
     .bar a:hover, .bar button:hover { border-color: var(--amber); }
+    .bar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .lang-switch { display: inline-flex; border: 1px solid var(--line); border-radius: 100px; overflow: hidden; }
+    .bar .lang-switch button { border: 0; border-radius: 0; padding: 6px 10px; font-size: .72rem; color: var(--muted); }
+    .bar .lang-switch button:hover { color: var(--fg); }
+    .bar .lang-switch button[aria-pressed="true"] { background: var(--amber); color: #140a02; }
     .mini-mascot { width: 22px; height: 23px; display: inline-block; line-height: 0; } .mini-mascot svg { width: 100%; height: 100%; }
     .sheet { max-width: 860px; margin: 0 auto; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: clamp(22px, 5vw, 52px); }
     header { border-bottom: 2px solid var(--amber); padding-bottom: 18px; margin-bottom: 26px; }
@@ -57,8 +62,11 @@
 </head>
 <body>
   <div class="bar">
-    <a href="index.html"><span class="mini-mascot" data-mascot-small></span>← До лабораторії</a>
-    <a href="resume.pdf" download="Yehor-Teitelman-Resume.pdf" id="pdf">Завантажити PDF</a>
+    <a href="index.html"><span class="mini-mascot" data-mascot-small></span><span data-i18n="back">← До лабораторії</span></a>
+    <div class="bar-right">
+      <div data-lang-switch></div>
+      <a href="resume.pdf" download="Yehor-Teitelman-Resume.pdf" id="pdf" data-i18n="cv.pdf">Завантажити PDF</a>
+    </div>
   </div>
   <article class="sheet">
     <header>
@@ -67,20 +75,25 @@
       <p class="meta" id="loc"></p>
       <p class="links" id="links"></p>
     </header>
-    <section><h2>Профіль</h2><p id="profile"></p></section>
-    <section><h2>Досвід роботи</h2><div id="exp"></div></section>
-    <section><h2>Освіта</h2><div id="edu"></div></section>
-    <section><h2>Навички</h2><div class="chips" id="skills"></div></section>
-    <section><h2>Мови</h2><div class="chips" id="langs"></div></section>
+    <section><h2 data-i18n="cv.profile">Профіль</h2><p id="profile"></p></section>
+    <section><h2 data-i18n="cv.exp">Досвід роботи</h2><div id="exp"></div></section>
+    <section><h2 data-i18n="cv.edu">Освіта</h2><div id="edu"></div></section>
+    <section><h2 data-i18n="cv.skills">Навички</h2><div class="chips" id="skills"></div></section>
+    <section><h2 data-i18n="cv.langs">Мови</h2><div class="chips" id="langs"></div></section>
   </article>
 
-  <script src="content.js?v=202612061934"></script>
-  <script src="mascot.js?v=202612061934"></script>
+  <script src="content-en.js?v=202612061946"></script>
+  <script src="content-es.js?v=202612061946"></script>
+  <script src="content.js?v=202612061946"></script>
+  <script src="i18n.js?v=202612061946"></script>
+  <script src="mascot.js?v=202612061946"></script>
   <script>
     (() => {
       const R = CONTENT.resume, $ = (s) => document.querySelector(s);
       const mk = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
       document.title = `${R.fullName} — ${R.role}`;
+      // PDF in the page language: resume.pdf (uk), resume-en.pdf, resume-es.pdf
+      if (I18N.lang !== "uk") { $("#pdf").href = `resume-${I18N.lang}.pdf`; $("#pdf").download = `Yehor-Teitelman-Resume-${I18N.lang.toUpperCase()}.pdf`; }
       $("#name").textContent = R.fullName;
       $("#role").textContent = R.role;
       $("#loc").textContent = R.location;

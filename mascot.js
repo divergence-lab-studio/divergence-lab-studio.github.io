@@ -69,11 +69,9 @@
     link.href = "data:image/svg+xml," + encodeURIComponent(svg("fav").replace(/<!--.*?-->/g, ""));
   } catch (_) {}
 
-  const LINES = [
-    "Лаборант на зв'язку!", "Не тицяй, я калібрую лампу.", "Світова лінія стабільна. Поки що.",
-    "Бекенд — там, де живуть справжні герої.", "SELECT * FROM coffee;", "Ще один коміт — і спати.",
-    "Я не сплю, я в режимі очікування.", "Хм. Підозріла дивергенція.", "Мої вуха — це антени. Напевно.",
-  ];
+  // Phrases and name come from i18n.js (window.I18N) in the visitor's language
+  const tr = (k, fb) => (window.I18N ? I18N.t(k) : fb);
+  const LINES = tr("mascot.lines", ["Лаборант на зв'язку!"]);
   const calm = () => document.body.classList.contains("calm") || matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   window.Mascot = {
@@ -88,7 +86,7 @@
       host.classList.add("talks");
       host.setAttribute("role", "button");
       host.tabIndex = 0;
-      host.title = "Лаборант";
+      host.title = tr("mascot.name", "Лаборант");
       const poke = (e) => {
         e.preventDefault(); e.stopPropagation();
         digit.textContent = String(Math.floor(Math.random() * 10));
