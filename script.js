@@ -111,7 +111,8 @@
   const daysAgo = (d) => (d ? (Date.now() - new Date(d + "T12:00:00").getTime()) / 864e5 : 1e9);
   const nowItems = [...(C.now?.items || [])];
   const lt = AUTO_DATA.latest;
-  if (lt && daysAgo(lt.pushed) <= 30 && !nowItems.some((t) => t.includes(lt.name))) nowItems.push(T("now.auto", { name: lt.name }));
+  const ltName = lt && (((lt.text || {})[I18N.lang] || (lt.text || {}).en || {}).title || lt.name);
+  if (lt && daysAgo(lt.pushed) <= 30 && !nowItems.some((t) => t.includes(ltName))) nowItems.push(T("now.auto", { name: ltName }));
   nowItems.forEach((t) => { const li = el("li"); li.textContent = t; nowList.appendChild(li); });
   $(".now-updated").textContent = C.now?.updated ? T("now.updated", { date: C.now.updated.toUpperCase() }) : "";
   $$("[data-mascot]").forEach((c) => window.Mascot && Mascot.mount(c));
