@@ -1,4 +1,4 @@
-name: Update favorites from Hikka
+name: Update favorites (Hikka, Steam, MangaLib)
 
 on:
   schedule:
@@ -7,9 +7,16 @@ on:
   push:
     paths:
       - favorites-order.json
+      - games-order.json
+      - manga-order.json
+      - tools/**
 
 permissions:
   contents: write
+
+concurrency:
+  group: favorites
+  cancel-in-progress: false
 
 jobs:
   update:
@@ -19,10 +26,20 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node tools/update-favorites.mjs
+      - name: Anime from Hikka
+        run: node tools/update-favorites.mjs
+        continue-on-error: true
+      - name: Games from Steam
+        run: node tools/update-games.mjs
+        env:
+          STEAM_API_KEY: ${{ secrets.STEAM_API_KEY }}
+        continue-on-error: true
+      - name: Manga from MangaLib
+        run: node tools/update-manga.mjs
+        continue-on-error: true
       - name: Commit if something changed
         run: |
           git config user.name "Divergence Lab bot"
           git config user.email "divergence-lab-studio@users.noreply.github.com"
-          git add favorites.js fav
-          git diff --cached --quiet || (git commit -m "Update favorites from Hikka" && git push)
+          git add favorites.js games.js manga.js fav manga
+          git diff --cached --quiet || (git commit -m "Update favorites" && git pull --rebase && git push)

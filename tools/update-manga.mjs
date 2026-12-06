@@ -1,0 +1,92 @@
+// Pulls public MangaLib bookmarks and writes manga.js.
+// Titles from Zenko (its lists are private) can be added by hand
+// in manga-order.json → "extra".
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const USER_ID = 247436;
+// MangaLib folders that count as "liked enough to rank"
+const FOLDERS = { 5: "Улюблене", 4: "Прочитано", 1: "Читаю" };
+const TYPES = { "Манга": "Манга", "Манхва": "Манхва", "Маньхуа": "Маньхуа", "Комикс западный": "Комікс", "OEL-манга": "OEL-манга", "Руманга": "Руманга" };
+
+const cfgPath = path.join(ROOT, "manga-order.json");
+const cfg = fs.existsSync(cfgPath) ? JSON.parse(fs.readFileSync(cfgPath, "utf8")) : { order: [], hidden: [], extra: [] };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function lib(p) {
+  for (let i = 0; i < 4; i++) {
+    const res = await fetch("https://api.lib.social/api/" + p, { headers: { "Site-Id": "1", Accept: "application/json", "User-Agent": "Mozilla/5.0" } });
+    if (res.ok) return res.json();
+    await sleep(2000 * (i + 1));
+  }
+  throw new Error("MangaLib API failed: " + p);
+}
+
+const folders = (await lib(`bookmarks/folder/${USER_ID}`)).data;
+const count = (id) => (folders.find((f) => f.id === id) || {}).count || 0;
+
+const imgDir = path.join(ROOT, "manga");
+fs.mkdirSync(imgDir, { recursive: true });
+async function cover(m) {
+  const url = m.cover && (m.cover.md || m.cover.default || m.cover.thumbnail);
+  const file = String(m.id) + ".jpg";
+  const out = path.join(imgDir, file);
+  if (!fs.existsSync(out) && url) {
+    const res = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0", Referer: "https://mangalib.me/" } });
+    if (res.ok) fs.writeFileSync(out, Buffer.from(await res.arrayBuffer()));
+  }
+  return "manga/" + file;
+}
+
+const seen = new Map();
+for (const [fid, label] of Object.entries(FOLDERS)) {
+  for (let page = 1; ; page++) {
+    const r = await lib(`bookmarks?user_id=${USER_ID}&status=${fid}&page=${page}`);
+    for (const b of r.data) {
+      const m = b.media;
+      if (!m || seen.has(String(m.id))) continue; // the first (best) folder wins
+      seen.set(String(m.id), {
+        id: String(m.id),
+        title: m.eng_name || m.name,
+        original: m.name && m.name !== m.eng_name ? m.name : "",
+        kind: TYPES[m.type && m.type.label] || (m.type && m.type.label) || "",
+        folder: label,
+        chapter: b.meta && b.meta.item_number ? b.meta.item_number : null,
+        poster: await cover(m),
+        link: `https://mangalib.me/ru/manga/${m.slug_url}`,
+        source: "MangaLib",
+      });
+    }
+    if (r.data.length < 25) break;
+    await sleep(400);
+  }
+}
+for (const x of cfg.extra || []) seen.set(String(x.id), { folder: "Улюблене", source: "Zenko", ...x, id: String(x.id) });
+
+const rank = { "Улюблене": 0, "Прочитано": 1, "Читаю": 2 };
+const hidden = new Set(cfg.hidden || []);
+const pos = new Map((cfg.order || []).map((id, i) => [id, i]));
+const list = [...seen.values()].filter((m) => !hidden.has(m.id))
+  .sort((a, b) => (pos.has(a.id) ? pos.get(a.id) : 1e6) - (pos.has(b.id) ? pos.get(b.id) : 1e6)
+    || (rank[a.folder] ?? 3) - (rank[b.folder] ?? 3) || a.title.localeCompare(b.title));
+
+const date = new Intl.DateTimeFormat("uk-UA", { day: "numeric", month: "long", year: "numeric" }).format(new Date()).replace(" р.", "");
+const data = {
+  profile: `https://mangalib.me/ru/user/${USER_ID}`,
+  updated: date,
+  stats: { reading: count(1), read: count(4), favorite: count(5), planned: count(2) },
+  manga: list,
+  hidden: [...hidden],
+};
+const out = path.join(ROOT, "manga.js");
+try {
+  const old = fs.readFileSync(out, "utf8");
+  const prev = JSON.parse(old.slice(old.indexOf("{"), old.lastIndexOf("}") + 1));
+  if (JSON.stringify({ ...prev, updated: "" }) === JSON.stringify({ ...data, updated: "" })) data.updated = prev.updated;
+} catch (_) {}
+fs.writeFileSync(out, `// Згенеровано автоматично з MangaLib (tools/update-manga.mjs) — руками не міняй.
+// Порядок, приховані тайтли і ручні тайтли з Zenko — у manga-order.json.
+const MANGA = ${JSON.stringify(data, null, 2)};
+`);
+console.log(`manga: ${list.length} titles`);
