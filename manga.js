@@ -26,19 +26,6 @@ const MANGA = {
         "uaSource": "hikka"
       },
       {
-        "id": "38149",
-        "title": "Брама Штейна: Арклайт точки на нескінченності",
-        "original": "Steins;Gate: Mugen Enten no Arc Light",
-        "kind": "Манга",
-        "folder": "Брама Штейна",
-        "chapter": null,
-        "poster": "manga/38149.jpg",
-        "link": "https://mangalib.me/ru/manga/38149--steinsgate-mugen-enten-no-arc-light",
-        "source": "MangaLib",
-        "en": "Steins;Gate - Arc Light of the Point at Infinity",
-        "uaSource": "hikka"
-      },
-      {
         "id": "6138",
         "title": "Брама Штейна 0",
         "original": "Steins;Gate 0",
@@ -49,6 +36,19 @@ const MANGA = {
         "link": "https://mangalib.me/ru/manga/6138--steinsgate-0",
         "source": "MangaLib",
         "en": "Steins;Gate 0",
+        "uaSource": "hikka"
+      },
+      {
+        "id": "38149",
+        "title": "Брама Штейна: Арклайт точки на нескінченності",
+        "original": "Steins;Gate: Mugen Enten no Arc Light",
+        "kind": "Манга",
+        "folder": "Брама Штейна",
+        "chapter": null,
+        "poster": "manga/38149.jpg",
+        "link": "https://mangalib.me/ru/manga/38149--steinsgate-mugen-enten-no-arc-light",
+        "source": "MangaLib",
+        "en": "Steins;Gate - Arc Light of the Point at Infinity",
         "uaSource": "hikka"
       },
       {
