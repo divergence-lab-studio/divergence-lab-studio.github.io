@@ -11,6 +11,17 @@ const MANGA = {
   },
   "manga": [
     {
+      "id": "z113",
+      "title": "Про моє переродження в слиз",
+      "en": "That Time I Got Reincarnated as a Slime",
+      "original": "転生したらスライムだった件",
+      "folder": "Улюблене",
+      "chapter": null,
+      "link": "https://zenko.online/titles/113",
+      "source": "Zenko",
+      "poster": "manga/z113.webp"
+    },
+    {
       "id": "31604",
       "title": "Проводжальниця Фрірен",
       "original": "Sousou no Frieren",
@@ -48,6 +59,17 @@ const MANGA = {
       "source": "MangaLib",
       "en": "Helltaker Pancake recipe",
       "uaSource": "manual"
+    },
+    {
+      "id": "z3369",
+      "title": "Брама Штейна ",
+      "en": "",
+      "original": "Steins;Gate",
+      "folder": "Прочитано",
+      "chapter": null,
+      "link": "https://zenko.online/titles/3369",
+      "source": "Zenko",
+      "poster": "manga/z3369.webp"
     },
     {
       "id": "382",
@@ -113,6 +135,17 @@ const MANGA = {
       "source": "MangaLib",
       "en": "Last game",
       "uaSource": "hikka"
+    },
+    {
+      "id": "z2033",
+      "title": "Після Різдва",
+      "en": "After Christmas",
+      "original": "アフター・クリスマス",
+      "folder": "Прочитано",
+      "chapter": null,
+      "link": "https://zenko.online/titles/2033",
+      "source": "Zenko",
+      "poster": "manga/z2033.webp"
     },
     {
       "id": "50573",
@@ -206,6 +239,17 @@ const MANGA = {
       "uaSource": "manual"
     },
     {
+      "id": "z3982",
+      "title": "Я продав своє життя за 10 000 єн на рік",
+      "en": "I Sold My Life for 10 000 Yen per Year",
+      "original": "Mikkakan no Koufuku",
+      "folder": "Прочитано",
+      "chapter": null,
+      "link": "https://zenko.online/titles/3982",
+      "source": "Zenko",
+      "poster": "manga/z3982.webp"
+    },
+    {
       "id": "10953",
       "title": "Я стала лиходійкою, тому приборкаю фінального боса",
       "original": "Akuyaku Reijo nano de Last Boss wo Kattemimashita",
@@ -217,6 +261,17 @@ const MANGA = {
       "source": "MangaLib",
       "en": "I'm a Villainous Daughter, so I'm Going to Keep the Last Boss",
       "uaSource": "hikka"
+    },
+    {
+      "id": "z498",
+      "title": "Всезнаючий читач",
+      "en": "Omniscient Reader’s Viewpoint",
+      "original": "전지적 독자 시점",
+      "folder": "Читаю",
+      "chapter": null,
+      "link": "https://zenko.online/titles/498",
+      "source": "Zenko",
+      "poster": "manga/z498.webp"
     },
     {
       "id": "6183",
@@ -271,6 +326,17 @@ const MANGA = {
       "uaSource": "manual"
     },
     {
+      "id": "z4557",
+      "title": "Людолюбка",
+      "en": "Hitoner",
+      "original": "ヒトナー",
+      "folder": "Читаю",
+      "chapter": null,
+      "link": "https://zenko.online/titles/4557",
+      "source": "Zenko",
+      "poster": "manga/z4557.webp"
+    },
+    {
       "id": "35012",
       "title": "Майногра, провісниця апокаліпсису: завоювання світу починається з цивілізації руїни",
       "original": "Isekai Mokushiroku Mainogūra: Hametsu no Bunmei de Hajimeru Sekai Seifuku",
@@ -282,6 +348,17 @@ const MANGA = {
       "source": "MangaLib",
       "en": "Apocalypse Bringer Mynoghra: World Conquest Starts with the Civilization of Ruin",
       "uaSource": "manual"
+    },
+    {
+      "id": "z438",
+      "title": "Мисливець-самогубець SSS-рівня ",
+      "en": "SSS-Class Suicide Hunter",
+      "original": "Sss급 자살헌터",
+      "folder": "Читаю",
+      "chapter": null,
+      "link": "https://zenko.online/titles/438",
+      "source": "Zenko",
+      "poster": "manga/z438.webp"
     },
     {
       "id": "55134",
@@ -440,6 +517,17 @@ const MANGA = {
       "uaSource": "hikka"
     },
     {
+      "id": "z556",
+      "title": "У Комі Проблеми Зі Спілкуванням",
+      "en": "Komi Can't Communicate",
+      "original": "Komi-San Wa Komyushou Desu",
+      "folder": "Читаю",
+      "chapter": null,
+      "link": "https://zenko.online/titles/556",
+      "source": "Zenko",
+      "poster": "manga/z556.webp"
+    },
+    {
       "id": "65295",
       "title": "Убивця героїв",
       "original": "hieolo killeo",
@@ -464,6 +552,17 @@ const MANGA = {
       "source": "MangaLib",
       "en": "Romeria Senki-The Countess, even after defeating the Demon King, will organize an army because it seems to be a human race-",
       "uaSource": "manual"
+    },
+    {
+      "id": "z410",
+      "title": "Я король-чаклун",
+      "en": "I Am the Sorcerer King",
+      "original": "나는 마도왕이다",
+      "folder": "Читаю",
+      "chapter": null,
+      "link": "https://zenko.online/titles/410",
+      "source": "Zenko",
+      "poster": "manga/z410.webp"
     },
     {
       "id": "5430",
