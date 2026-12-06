@@ -1,4 +1,4 @@
-name: Update favorites (Hikka, Steam, MangaLib)
+name: Update favorites (Hikka, Steam, MangaLib, Zenko)
 
 on:
   schedule:
@@ -34,6 +34,12 @@ jobs:
         env:
           STEAM_API_KEY: ${{ secrets.STEAM_API_KEY }}
         continue-on-error: true
+      - name: Manga from Zenko
+        run: node tools/update-zenko.mjs
+        env:
+          ZENKO_EMAIL: ${{ secrets.ZENKO_EMAIL }}
+          ZENKO_PASSWORD: ${{ secrets.ZENKO_PASSWORD }}
+        continue-on-error: true
       - name: Manga from MangaLib
         run: node tools/update-manga.mjs
         continue-on-error: true
@@ -41,5 +47,5 @@ jobs:
         run: |
           git config user.name "Divergence Lab bot"
           git config user.email "divergence-lab-studio@users.noreply.github.com"
-          git add favorites.js games.js manga.js fav manga
+          git add favorites.js games.js manga.js fav manga $(ls zenko.json 2>/dev/null)
           git diff --cached --quiet || (git commit -m "Update favorites" && git pull --rebase && git push)

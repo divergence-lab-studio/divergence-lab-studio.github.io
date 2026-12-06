@@ -89,11 +89,22 @@ async function hikkaUa(names) {
   }
   return null;
 }
+// ---------- Zenko (tools/update-zenko.mjs) — skip titles already read on MangaLib ----------
+const zPath = path.join(ROOT, "zenko.json");
+const zenko = fs.existsSync(zPath) ? JSON.parse(fs.readFileSync(zPath, "utf8")) : [];
+const libItems = [...seen.values()];
+let zAdded = 0;
+for (const z of zenko) {
+  const dup = libItems.some((m) => [z.en, z.original].filter(Boolean).some((a) => [m.title, m.original].filter(Boolean).some((b) => similar(a, b) >= 0.8)));
+  if (!dup && !seen.has(z.id)) { seen.set(z.id, z); zAdded++; }
+}
+if (zenko.length) console.log(`zenko: ${zenko.length} titles, ${zAdded} not on MangaLib`);
+
 for (const m of seen.values()) {
   const manual = (cfg.titles || {})[m.id];
   const ua = manual || (m.source === "MangaLib" ? await hikkaUa([m.original || m.title, m.title]) : null);
   if (ua) {
-    m.en = m.title;
+    m.en = m.en || m.title;
     m.title = ua;
     m.uaSource = manual ? "manual" : "hikka";
   }
