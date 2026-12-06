@@ -29,7 +29,8 @@ const all = owned.games || [];
 const played = all.filter((g) => g.playtime_forever > 0);
 const totalHours = Math.round(all.reduce((n, g) => n + g.playtime_forever, 0) / 60);
 
-const candidates = all.filter((g) => g.playtime_forever >= MIN_HOURS * 60);
+const software = new Set(cfg.software || []);
+const candidates = all.filter((g) => g.playtime_forever >= MIN_HOURS * 60 && !software.has(String(g.appid)));
 const games = [];
 for (const g of candidates) {
   const a = await steam(`ISteamUserStats/GetPlayerAchievements/v1/?appid=${g.appid}&steamid=${steamid}`);
@@ -49,7 +50,7 @@ for (const g of candidates) {
 
 const hidden = new Set(cfg.hidden || []);
 const pos = new Map((cfg.order || []).map((id, i) => [id, i]));
-const visible = games.filter((g) => !hidden.has(g.id))
+const visible = games.map((g) => (hidden.has(g.id) ? { ...g, hidden: true } : g))
   .sort((a, b) => (pos.has(a.id) ? pos.get(a.id) : 1e6) - (pos.has(b.id) ? pos.get(b.id) : 1e6) || b.hours - a.hours);
 
 const date = new Intl.DateTimeFormat("uk-UA", { day: "numeric", month: "long", year: "numeric" }).format(new Date()).replace(" р.", "");
@@ -58,7 +59,7 @@ const data = {
   updated: date,
   stats: { owned: all.length, played: played.length, hours: totalHours },
   games: visible,
-  hidden: [...hidden],
+  config: cfg,
 };
 const out = path.join(ROOT, "games.js");
 try { // keep the date if nothing else changed

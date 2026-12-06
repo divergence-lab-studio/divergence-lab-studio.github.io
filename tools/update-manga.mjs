@@ -67,7 +67,7 @@ for (const x of cfg.extra || []) seen.set(String(x.id), { folder: "Улюбле�
 const rank = { "Улюблене": 0, "Прочитано": 1, "Читаю": 2 };
 const hidden = new Set(cfg.hidden || []);
 const pos = new Map((cfg.order || []).map((id, i) => [id, i]));
-const list = [...seen.values()].filter((m) => !hidden.has(m.id))
+const list = [...seen.values()].map((m) => (hidden.has(m.id) ? { ...m, hidden: true } : m))
   .sort((a, b) => (pos.has(a.id) ? pos.get(a.id) : 1e6) - (pos.has(b.id) ? pos.get(b.id) : 1e6)
     || (rank[a.folder] ?? 3) - (rank[b.folder] ?? 3) || a.title.localeCompare(b.title));
 
@@ -77,7 +77,7 @@ const data = {
   updated: date,
   stats: { reading: count(1), read: count(4), favorite: count(5), planned: count(2) },
   manga: list,
-  hidden: [...hidden],
+  config: cfg,
 };
 const out = path.join(ROOT, "manga.js");
 try {

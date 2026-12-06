@@ -8,180 +8,295 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=JetBrains+Mono:wght@400;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=202612061721">
+  <link rel="stylesheet" href="style.css?v=202612061756">
   <style>
     body { padding: 24px clamp(16px, 5vw, 60px) 60px; }
-    .wrap { max-width: 1000px; margin: 0 auto; }
-    .bar { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 40px; }
-    .bar a, .tool { font-family: var(--mono); font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--amber-hot); border: 1px solid var(--line); border-radius: 4px; padding: 8px 12px; transition: border-color .3s; }
+    .wrap { max-width: 1100px; margin: 0 auto; }
+    .bar { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 34px; }
+    .bar a, .tool { font-family: var(--mono); font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--amber-hot); border: 1px solid var(--line); border-radius: 4px; padding: 8px 12px; transition: border-color .3s; background: none; cursor: pointer; }
     .bar a:hover, .tool:hover { border-color: var(--amber); }
+    .tool.main { background: var(--amber); color: #140a02; border-color: var(--amber); }
+    .tool[hidden] { display: none; }
     h1 { font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: clamp(2.4rem, 8vw, 5rem); line-height: .95; margin-bottom: 12px; }
-    .lead { color: var(--muted); max-width: 640px; margin-bottom: 26px; }
+    .lead { color: var(--muted); max-width: 680px; margin-bottom: 22px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 26px; }
+    .tabs button { font-family: var(--mono); font-size: .8rem; padding: 9px 16px; border: 1px solid var(--line); border-radius: 100px; color: var(--muted); }
+    .tabs button[aria-pressed="true"] { background: var(--amber); color: #140a02; border-color: var(--amber); }
+    .stage { display: none; }
+    .stage.on { display: block; }
     .progress-line { height: 4px; background: var(--line); border-radius: 4px; overflow: hidden; margin: 8px 0 6px; }
     .progress-line i { display: block; height: 100%; width: 0; background: var(--amber); box-shadow: var(--glow); transition: width .3s; }
     .meta { font-family: var(--mono); font-size: .75rem; color: var(--muted); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-    .duel { display: grid; grid-template-columns: minmax(0, 290px) auto minmax(0, 290px); justify-content: center; gap: clamp(12px, 3vw, 30px); align-items: center; margin: 30px 0 20px; }
+    .duel { display: grid; grid-template-columns: minmax(0, 270px) auto minmax(0, 270px); justify-content: center; gap: clamp(10px, 3vw, 28px); align-items: center; margin: 26px 0 18px; }
+    .mid { display: flex; flex-direction: column; align-items: center; gap: 14px; }
     .vs { font-family: var(--display); font-size: clamp(1.4rem, 4vw, 2.4rem); color: var(--amber); text-shadow: var(--glow); }
+    .eq { width: 58px; height: 58px; border-radius: 50%; border: 1px solid var(--line); font-family: var(--display); font-size: 1.8rem; color: var(--amber-hot); transition: border-color .2s, box-shadow .2s; }
+    .eq:hover { border-color: var(--amber); box-shadow: 0 0 20px rgba(255,138,31,.3); }
+    .eq-label { font-family: var(--mono); font-size: .62rem; color: var(--muted); text-align: center; max-width: 80px; }
     .pick { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--card); text-align: left; transition: border-color .2s, transform .2s, box-shadow .2s; }
     .pick:hover, .pick:focus-visible { border-color: var(--amber); transform: translateY(-4px); box-shadow: 0 0 30px rgba(255,138,31,.25); outline: none; }
-    .pick img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; display: block; }
-    .pick b { display: block; padding: 12px 14px 4px; font-size: clamp(.9rem, 2vw, 1.05rem); line-height: 1.25; }
+    .pick img, .cell img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; display: block; background: #120d09; }
+    .pick b { display: block; padding: 12px 14px 4px; font-size: clamp(.85rem, 2vw, 1.02rem); line-height: 1.25; }
     .pick span { display: block; padding: 0 14px 14px; font-family: var(--mono); font-size: .7rem; color: var(--muted); }
-    .tools { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
-    .tool { background: none; cursor: pointer; }
+    .tools { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
     .hint { text-align: center; font-family: var(--mono); font-size: .72rem; color: var(--muted); margin-top: 14px; }
-    .result { display: none; }
-    .done .duel, .done .duel-tools, .done .hint { display: none; }
-    .done .result { display: block; }
-    .res-list { list-style: none; display: grid; gap: 8px; margin: 20px 0 26px; padding: 0; counter-reset: r; }
+    .sel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; margin: 18px 0 24px; }
+    .cell { position: relative; border: 2px solid var(--line); border-radius: 8px; overflow: hidden; text-align: left; background: var(--card); transition: border-color .15s, opacity .15s; opacity: .55; }
+    .cell.on { border-color: var(--amber); opacity: 1; box-shadow: 0 0 18px rgba(255,138,31,.25); }
+    .cell b { display: block; padding: 8px 9px 2px; font-size: .78rem; line-height: 1.2; }
+    .cell span { display: block; padding: 0 9px 9px; font-family: var(--mono); font-size: .62rem; color: var(--muted); }
+    .cell::after { content: "✓"; position: absolute; top: 6px; right: 6px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: .8rem; background: rgba(10,7,5,.8); color: var(--muted); border: 1px solid var(--line); }
+    .cell.on::after { background: var(--amber); color: #140a02; border-color: var(--amber); }
+    .sticky { position: sticky; bottom: 12px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; padding: 10px; background: rgba(10,7,5,.85); backdrop-filter: blur(8px); border: 1px solid var(--line); border-radius: 10px; }
+    .res-list { list-style: none; display: grid; gap: 8px; margin: 20px 0 26px; padding: 0; }
     .res-list li { display: grid; grid-template-columns: 44px 40px 1fr auto; gap: 12px; align-items: center; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); }
     .res-list .n { font-family: var(--mono); color: var(--amber-hot); font-size: .85rem; }
     .res-list img { width: 40px; height: 56px; object-fit: cover; border-radius: 3px; }
     .res-list .t { font-size: .92rem; line-height: 1.25; }
     .res-list .mv { display: flex; gap: 4px; }
     .res-list .mv button { width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 4px; color: var(--amber-hot); }
-    .res-list .mv button:hover { border-color: var(--amber); }
     .res-list .mv button:disabled { opacity: .25; cursor: default; }
     .steps { color: var(--muted); margin: 18px 0; padding-left: 20px; display: grid; gap: 6px; }
     .steps b { color: var(--fg); }
+    .owner { margin-top: 50px; text-align: center; font-family: var(--mono); font-size: .72rem; color: var(--muted); }
+    .owner label { cursor: pointer; }
     .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #1a120b; color: #f4ece2; border: 1px solid #ff8a1f; border-radius: 8px; padding: 10px 16px; font-family: var(--mono); font-size: .8rem; opacity: 0; transition: opacity .3s; pointer-events: none; z-index: 50; }
     .toast.on { opacity: 1; }
+    @media (max-width: 520px) { .duel { grid-template-columns: 1fr auto 1fr; } .eq { width: 46px; height: 46px; font-size: 1.4rem; } }
   </style>
 </head>
 <body>
   <div class="vignette" aria-hidden="true"></div>
-  <div class="wrap" id="app">
+  <div class="wrap">
     <div class="bar">
       <a href="favorites.html">← До улюбленого</a>
       <a href="index.html">Лабораторія</a>
     </div>
     <p class="mono kicker">// ТУРНІР СВІТОВИХ ЛІНІЙ</p>
     <h1>Що краще?</h1>
-    <p class="lead">Обирай одне з двох — сайт сам вибудує повний рейтинг, ставлячи якомога менше питань. Прогрес зберігається в цьому браузері, тож можна зупинитися й продовжити пізніше.</p>
+    <p class="lead">Сайт сам вибудовує рейтинг, ставлячи якомога менше питань. Не можеш вибрати — тисни «=», тоді вирішить оцінка, години чи папка. Прогрес зберігається в цьому браузері.</p>
+    <div class="tabs" id="tabs"></div>
 
-    <div class="progress-line"><i id="bar"></i></div>
-    <div class="meta"><span id="count"></span><span id="left"></span></div>
+    <!-- 1. Selection -->
+    <section class="stage" id="select">
+      <p class="lead" id="selLead"></p>
+      <div class="sel-grid" id="selGrid"></div>
+      <div class="sticky">
+        <button class="tool" id="selAll" type="button">Обрати все</button>
+        <button class="tool" id="selNone" type="button">Зняти все</button>
+        <button class="tool main" id="selGo" type="button"></button>
+      </div>
+    </section>
 
-    <div class="duel" id="duel">
-      <button class="pick" id="A" type="button"></button>
-      <span class="vs">VS</span>
-      <button class="pick" id="B" type="button"></button>
-    </div>
-    <div class="tools duel-tools">
-      <button class="tool" id="undo" type="button">↶ Назад</button>
-      <button class="tool" id="manual" type="button">Пропустити й розставити вручну</button>
-      <button class="tool" id="reset" type="button">Почати спочатку</button>
-    </div>
-    <p class="hint">Клавіші: ← ліве · → праве · Backspace — назад</p>
+    <!-- 2. Duels -->
+    <section class="stage" id="duelStage">
+      <div class="progress-line"><i id="bar"></i></div>
+      <div class="meta"><span id="count"></span><span id="left"></span></div>
+      <div class="duel">
+        <button class="pick" id="A" type="button"></button>
+        <div class="mid">
+          <span class="vs">VS</span>
+          <button class="eq" id="eq" type="button" title="Однаково">=</button>
+          <span class="eq-label">однаково</span>
+        </div>
+        <button class="pick" id="B" type="button"></button>
+      </div>
+      <div class="tools">
+        <button class="tool" id="undo" type="button">↶ Назад</button>
+        <button class="tool" id="reselect" type="button">Змінити відбір</button>
+        <button class="tool" id="manual" type="button">Розставити вручну</button>
+        <button class="tool" id="reset" type="button">Почати спочатку</button>
+      </div>
+      <p class="hint">Клавіші: ← ліве · → праве · ↓ або = однаково · Backspace — назад</p>
+    </section>
 
-    <div class="result">
-      <h2 class="section-title" style="font-size:clamp(2rem,6vw,3.4rem);margin:40px 0 10px">Рейтинг готовий</h2>
+    <!-- 3. Result -->
+    <section class="stage" id="result">
+      <h2 class="section-title" style="font-size:clamp(2rem,6vw,3.4rem);margin:20px 0 10px">Рейтинг готовий</h2>
       <p class="lead">Можна ще підправити порядок стрілками. Коли все гаразд — збережи його на сайт:</p>
       <ol class="steps">
         <li>Натисни <b>«Скопіювати»</b>.</li>
-        <li>Натисни <b>«Відкрити на GitHub»</b>, виділи весь текст файлу й встав скопійоване замість нього.</li>
-        <li>Внизу натисни <b>«Commit changes»</b>. За хвилину-дві новий порядок з'явиться на сайті сам.</li>
+        <li>Натисни <b>«Відкрити на GitHub»</b>, виділи весь текст файлу (Ctrl+A) і встав скопійоване замість нього.</li>
+        <li>Внизу натисни <b>«Commit changes»</b>. За кілька хвилин новий порядок з'явиться на сайті сам.</li>
       </ol>
       <div class="tools">
-        <button class="tool" id="copy" type="button">Скопіювати</button>
-        <a class="tool" id="gh" target="_blank" rel="noopener" href="https://github.com/divergence-lab-studio/divergence-lab-studio.github.io/edit/main/favorites-order.json">Відкрити на GitHub ↗</a>
+        <button class="tool main" id="copy" type="button">Скопіювати</button>
+        <a class="tool" id="gh" target="_blank" rel="noopener">Відкрити на GitHub ↗</a>
         <button class="tool" id="dl" type="button">Завантажити файл</button>
-        <button class="tool" id="again" type="button">Пройти турнір заново</button>
+        <button class="tool" id="reselect2" type="button">Змінити відбір</button>
+        <button class="tool" id="again" type="button">Пройти заново</button>
       </div>
       <ol class="res-list" id="res"></ol>
-    </div>
+    </section>
+
+    <p class="owner"><label><input type="checkbox" id="owner"> Це мій пристрій — показувати кнопку турніру на сторінці «Улюблене»</label></p>
   </div>
   <div class="toast" id="toast"></div>
 
-  <script src="favorites.js?v=202612061721"></script>
+  <script src="favorites.js?v=202612061756"></script>
+  <script src="games.js?v=202612061756"></script>
+  <script src="manga.js?v=202612061756"></script>
   <script>
     (() => {
-      const F = FAVORITES, $ = (s) => document.querySelector(s);
+      const $ = (s) => document.querySelector(s);
       const mk = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
-      const idOf = (a) => a.id || a.link.split("/").pop();
-      const list = (F.pedestal ? F.anime : F.anime.filter((a) => !a.pinned));
-      const byId = new Map(list.map((a) => [idOf(a), a]));
-      const ids = list.map(idOf);
-      const KEY = "rank-v1";
+      const FOLDER = { "Улюблене": 0, "Прочитано": 1, "Читаю": 2 };
+      const LISTS = {
+        anime: typeof FAVORITES !== "undefined" && {
+          label: "Аніме", data: FAVORITES, items: FAVORITES.anime, file: "favorites-order.json", select: false,
+          weight: (a) => a.score, sub: (a) => `${a.years} · ${a.score}/10`,
+        },
+        manga: typeof MANGA !== "undefined" && {
+          label: "Манга", data: MANGA, items: MANGA.manga, file: "manga-order.json", select: true,
+          weight: (a) => 3 - (FOLDER[a.folder] ?? 3), sub: (a) => [a.kind, a.folder].filter(Boolean).join(" · "),
+          lead: "Спершу відміть, що взагалі має потрапити на сайт. Невідмічене буде приховане. У турнір підуть лише відмічені.",
+        },
+        games: typeof GAMES !== "undefined" && {
+          label: "Ігри", data: GAMES, items: GAMES.games, file: "games-order.json", select: true,
+          weight: (a) => a.hours, sub: (a) => `${a.hours} год` + (a.ach ? ` · ${a.ach.done}/${a.ach.total} 🏆` : ""),
+          lead: "Тут усі ігри, де награно понад 3 години. Відміть улюблені — лише вони будуть на сайті й підуть у турнір.",
+        },
+      };
+      const keys = Object.keys(LISTS).filter((k) => LISTS[k]);
+      let L, st, byId, ids, current;
 
-      // Saved state: answers to pairs, their order (for undo), optional manual order
-      let st = { memo: {}, history: [], manual: null };
-      try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.memo) st = s; } catch (_) {}
-      const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (_) {} };
-      // Titles added or removed since the last visit
-      if (st.manual) st.manual = st.manual.filter((id) => byId.has(id)).concat(ids.filter((id) => !st.manual.includes(id)));
+      keys.forEach((k) => {
+        const b = mk("button", null, LISTS[k].label); b.type = "button"; b.dataset.k = k;
+        b.onclick = () => open(k); $("#tabs").append(b);
+      });
 
-      // Merge sort that asks for the answers it doesn't know yet.
-      // It's re-run from scratch after every answer; known answers come from memo.
       const pairKey = (a, b) => (a < b ? a + "|" + b : b + "|" + a);
+      const save = () => { try { localStorage.setItem("rank2-" + L.key, JSON.stringify(st)); } catch (_) {} };
+      const fresh = () => ({ selected: null, memo: {}, history: [], manual: null });
+
+      function open(k) {
+        L = { ...LISTS[k], key: k };
+        [...$("#tabs").children].forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.k === k)));
+        byId = new Map(L.items.map((a) => [a.id, a]));
+        const visibleNow = L.items.filter((a) => !a.hidden).map((a) => a.id);
+        st = fresh();
+        try {
+          let s = JSON.parse(localStorage.getItem("rank2-" + k));
+          if (!s && k === "anime") { s = JSON.parse(localStorage.getItem("rank-v1")); if (s) s.manual = null; } // progress from the first version
+          if (s && s.memo) st = { ...fresh(), ...s };
+        } catch (_) {}
+        if (!L.select) st.selected = visibleNow;
+        if (st.selected) st.selected = st.selected.filter((id) => byId.has(id));
+        // Start the selection from what is on the site now (if something was chosen before)
+        if (L.select && !st.selected && ((L.data.config || {}).order || []).length) st.selected = visibleNow;
+        ids = (st.selected || []).slice();
+        if (st.manual) st.manual = st.manual.filter((id) => ids.includes(id)).concat(ids.filter((id) => !st.manual.includes(id)));
+        $("#gh").href = "https://github.com/divergence-lab-studio/divergence-lab-studio.github.io/edit/main/" + L.file;
+        $("#reselect").hidden = $("#reselect2").hidden = !L.select;
+        history.replaceState(null, "", "?list=" + k);
+        route();
+      }
+      function show(id) { ["select", "duelStage", "result"].forEach((s) => $("#" + s).classList.toggle("on", s === id)); }
+      function route() {
+        if (L.select && (!st.selected || st.selecting)) return renderSelect();
+        renderDuel();
+      }
+
+      // ---------- Selection ----------
+      function renderSelect() {
+        show("select");
+        $("#selLead").textContent = L.lead || "";
+        const chosen = new Set(st.selected || []);
+        const grid = $("#selGrid"); grid.innerHTML = "";
+        const upd = () => { $("#selGo").textContent = `Далі: турнір (${chosen.size}) →`; $("#selGo").disabled = chosen.size < 1; };
+        L.items.forEach((a) => {
+          const c = mk("button", "cell" + (chosen.has(a.id) ? " on" : "")); c.type = "button";
+          const img = mk("img"); img.src = a.poster; img.alt = ""; img.loading = "lazy";
+          if (a.fallback) img.onerror = () => { img.onerror = null; img.src = a.fallback; };
+          c.append(img, mk("b", null, a.title), mk("span", null, L.sub(a)));
+          c.onclick = () => { chosen.has(a.id) ? chosen.delete(a.id) : chosen.add(a.id); c.classList.toggle("on"); upd(); };
+          grid.append(c);
+        });
+        $("#selAll").onclick = () => { L.items.forEach((a) => chosen.add(a.id)); grid.querySelectorAll(".cell").forEach((c) => c.classList.add("on")); upd(); };
+        $("#selNone").onclick = () => { chosen.clear(); grid.querySelectorAll(".cell").forEach((c) => c.classList.remove("on")); upd(); };
+        $("#selGo").onclick = () => {
+          const before = (st.selected || []).join();
+          st.selected = L.items.filter((a) => chosen.has(a.id)).map((a) => a.id);
+          st.selecting = false;
+          if (before !== st.selected.join()) st.manual = null; // answers (memo) stay — they're still true
+          ids = st.selected.slice();
+          save(); route(); scrollTo(0, 0);
+        };
+        upd();
+      }
+
+      // ---------- Merge sort that asks for unknown answers ----------
+      // Re-run from scratch after every answer; known answers come from memo.
       function trySort() {
+        const idx = new Map(ids.map((id, i) => [id, i]));
         const cmp = (a, b) => {
           const w = st.memo[pairKey(a, b)];
           if (w === undefined) throw { need: [a, b] };
+          if (w === "=") return (L.weight(byId.get(b)) - L.weight(byId.get(a))) || (idx.get(a) - idx.get(b));
           return w === a ? -1 : 1;
         };
         const sort = (arr) => {
           if (arr.length < 2) return arr;
-          const m = arr.length >> 1, L = sort(arr.slice(0, m)), R = sort(arr.slice(m)), out = [];
+          const m = arr.length >> 1, A = sort(arr.slice(0, m)), B = sort(arr.slice(m)), out = [];
           let i = 0, j = 0;
-          while (i < L.length && j < R.length) out.push(cmp(L[i], R[j]) <= 0 ? L[i++] : R[j++]);
-          return out.concat(L.slice(i), R.slice(j));
+          while (i < A.length && j < B.length) out.push(cmp(A[i], B[j]) <= 0 ? A[i++] : B[j++]);
+          return out.concat(A.slice(i), B.slice(j));
         };
         try { return { order: sort(ids) }; } catch (e) { if (e.need) return { need: e.need }; throw e; }
       }
-      const estimate = Math.max(1, Math.round(ids.length * Math.log2(ids.length) - ids.length + 1));
-
       const fill = (btn, id) => {
-        const a = byId.get(id);
-        btn.innerHTML = "";
+        const a = byId.get(id); btn.innerHTML = "";
         const img = mk("img"); img.src = a.poster; img.alt = "";
-        btn.append(img, mk("b", null, a.title), mk("span", null, `${a.years} · ${a.score}/10`));
+        if (a.fallback) img.onerror = () => { img.onerror = null; img.src = a.fallback; };
+        btn.append(img, mk("b", null, a.title), mk("span", null, L.sub(a)));
         btn.dataset.id = id;
       };
-      let current = null;
-      function render() {
-        const done = st.history.length;
-        $("#count").textContent = `Порівнянь: ${done}`;
-        $("#left").textContent = `приблизно ще ${Math.max(0, estimate - done)}`;
-        $("#bar").style.width = Math.min(100, (done / estimate) * 100) + "%";
+      function renderDuel() {
+        const n = ids.length, est = Math.max(1, Math.round(n * Math.log2(Math.max(2, n)) - n + 1));
+        const set = new Set(ids);
+        const asked = Object.keys(st.memo).filter((k) => { const [a, b] = k.split("|"); return set.has(a) && set.has(b); }).length;
         const r = st.manual ? { order: st.manual } : trySort();
         if (r.need) {
-          document.body.classList.remove("done");
+          show("duelStage");
+          $("#count").textContent = `Порівнянь: ${asked}`;
+          $("#left").textContent = `приблизно ще ${Math.max(1, est - asked)}`;
+          $("#bar").style.width = Math.min(98, (asked / est) * 100) + "%";
           current = Math.random() < 0.5 ? r.need : [r.need[1], r.need[0]];
           fill($("#A"), current[0]); fill($("#B"), current[1]);
         } else {
-          document.body.classList.add("done");
-          $("#bar").style.width = "100%";
-          $("#left").textContent = "готово";
           if (!st.manual) { st.manual = r.order; save(); }
-          renderResult();
+          show("result"); renderResult();
         }
       }
-      function choose(winner) {
+      function answer(v) {
         if (!current) return;
-        const [a, b] = current;
-        st.memo[pairKey(a, b)] = winner;
-        st.history.push(pairKey(a, b));
-        save(); render();
+        const k = pairKey(current[0], current[1]);
+        st.memo[k] = v; st.history.push(k); save(); renderDuel();
       }
-      $("#A").onclick = () => choose($("#A").dataset.id);
-      $("#B").onclick = () => choose($("#B").dataset.id);
-      $("#undo").onclick = () => { const k = st.history.pop(); if (k) { delete st.memo[k]; save(); render(); } };
-      $("#reset").onclick = () => { if (confirm("Стерти всі відповіді й почати спочатку?")) { st = { memo: {}, history: [], manual: null }; save(); render(); } };
-      $("#manual").onclick = () => { st.manual = trySort().order || ids.slice(); save(); render(); };
-      $("#again").onclick = () => { if (confirm("Пройти турнір заново? Поточний рейтинг зітреться.")) { st = { memo: {}, history: [], manual: null }; save(); render(); } };
+      $("#A").onclick = () => answer($("#A").dataset.id);
+      $("#B").onclick = () => answer($("#B").dataset.id);
+      $("#eq").onclick = () => answer("=");
+      $("#undo").onclick = () => { const k = st.history.pop(); if (k) { delete st.memo[k]; save(); renderDuel(); } };
+      $("#reset").onclick = () => { if (confirm("Стерти всі відповіді й відбір у цьому списку?")) { st = fresh(); if (!L.select) st.selected = ids.slice(); save(); route(); } };
+      $("#manual").onclick = () => { st.manual = trySort().order || ids.slice(); save(); renderDuel(); };
+      const reselect = () => { st.selecting = true; save(); route(); };
+      $("#reselect").onclick = reselect; $("#reselect2").onclick = reselect;
+      $("#again").onclick = () => { if (confirm("Пройти турнір заново? Відповіді зітруться, відбір залишиться.")) { st.memo = {}; st.history = []; st.manual = null; save(); renderDuel(); } };
       addEventListener("keydown", (e) => {
-        if (document.body.classList.contains("done")) return;
-        if (e.key === "ArrowLeft") choose($("#A").dataset.id);
-        else if (e.key === "ArrowRight") choose($("#B").dataset.id);
+        if (!$("#duelStage").classList.contains("on")) return;
+        if (e.key === "ArrowLeft") answer($("#A").dataset.id);
+        else if (e.key === "ArrowRight") answer($("#B").dataset.id);
+        else if (e.key === "ArrowDown" || e.key === "=") answer("=");
         else if (e.key === "Backspace") $("#undo").click();
       });
 
+      // ---------- Result ----------
       function renderResult() {
         const ul = $("#res"); ul.innerHTML = "";
         st.manual.forEach((id, i) => {
           const a = byId.get(id); if (!a) return;
           const li = mk("li"), img = mk("img"); img.src = a.poster; img.alt = "";
+          if (a.fallback) img.onerror = () => { img.onerror = null; img.src = a.fallback; };
           const mv = mk("div", "mv"), up = mk("button", null, "↑"), dn = mk("button", null, "↓");
           up.type = dn.type = "button"; up.disabled = i === 0; dn.disabled = i === st.manual.length - 1;
           up.setAttribute("aria-label", "Вище"); dn.setAttribute("aria-label", "Нижче");
@@ -192,14 +307,17 @@
           ul.append(li);
         });
       }
-
-      const config = () => JSON.stringify({
-        pedestalTitle: (F.pedestal && F.pedestal.title) || "Брама Штейна",
-        pedestalNote: (F.pedestal && F.pedestal.note) || "",
-        pedestal: (F.pedestal ? F.pedestal.items : F.anime.filter((a) => a.pinned)).map(idOf),
-        order: st.manual,
-        hidden: F.hidden || [],
-      }, null, 2) + "\n";
+      const config = () => {
+        const cfg = { ...(L.data.config || {}) };
+        cfg.order = st.manual.slice();
+        if (L.select) {
+          const chosen = new Set(st.manual);
+          const pool = new Set(L.items.map((a) => a.id));
+          // keep hidden ids that aren't in today's pool (e.g. a game not loaded right now)
+          cfg.hidden = [...new Set([...(cfg.hidden || []).filter((id) => !pool.has(id)), ...L.items.filter((a) => !chosen.has(a.id)).map((a) => a.id)])];
+        }
+        return JSON.stringify(cfg, null, 2) + "\n";
+      };
       const toast = (t) => { const e = $("#toast"); e.textContent = t; e.classList.add("on"); setTimeout(() => e.classList.remove("on"), 2200); };
       $("#copy").onclick = async () => {
         try { await navigator.clipboard.writeText(config()); toast("Скопійовано"); }
@@ -207,9 +325,17 @@
       };
       $("#dl").onclick = () => {
         const a = mk("a"); a.href = URL.createObjectURL(new Blob([config()], { type: "application/json" }));
-        a.download = "favorites-order.json"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+        a.download = L.file; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
       };
-      render();
+
+      // Owner flag: only shows the tournament button on the favorites page.
+      // Saving still needs the owner's GitHub account, so guests can't change the site.
+      const ow = $("#owner");
+      try { ow.checked = localStorage.getItem("lab-owner") === "1"; } catch (_) {}
+      ow.onchange = () => { try { localStorage.setItem("lab-owner", ow.checked ? "1" : "0"); } catch (_) {} };
+
+      const want = new URLSearchParams(location.search).get("list");
+      open(keys.includes(want) ? want : keys[0]);
     })();
   </script>
 </body>

@@ -87,9 +87,9 @@ for (const list of groups.values()) {
 
 // --- apply order: pedestal first, then the tournament order, then the rest by score ---
 const hidden = new Set(cfg.hidden || []);
-const visible = items.filter((i) => !hidden.has(i.id));
+const visible = items.map((i) => (hidden.has(i.id) ? { ...i, hidden: true } : i));
 const pos = new Map((cfg.order || []).map((id, i) => [id, i]));
-const pedestal = (cfg.pedestal || []).map((id) => visible.find((i) => i.id === id)).filter(Boolean);
+const pedestal = (cfg.pedestal || []).map((id) => visible.find((i) => i.id === id && !i.hidden)).filter(Boolean);
 const rest = visible
   .filter((i) => !pedestal.includes(i))
   .sort((a, b) => (pos.has(a.id) ? pos.get(a.id) : 1e6) - (pos.has(b.id) ? pos.get(b.id) : 1e6)
@@ -102,7 +102,7 @@ const data = {
   stats: { total: statuses.reduce((n, s) => n + stats[s], 0), completed: stats.completed, watching: stats.watching, planned: stats.planned },
   pedestal: { title: cfg.pedestalTitle || "", note: cfg.pedestalNote || "", items: pedestal },
   anime: rest,
-  hidden: [...hidden],
+  config: cfg,
 };
 // Keep the old date when nothing but the date would change (no daily empty commits)
 try {
