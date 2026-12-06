@@ -31,6 +31,22 @@ const totalHours = Math.round(all.reduce((n, g) => n + g.playtime_forever, 0) / 
 
 const software = new Set(cfg.software || []);
 const candidates = all.filter((g) => g.playtime_forever >= MIN_HOURS * 60 && !software.has(String(g.appid)));
+// Real image paths (newer games keep them under a hashed folder, the plain URL is 404)
+const CDN = "https://shared.akamai.steamstatic.com/store_item_assets/";
+const art = new Map();
+for (let i = 0; i < candidates.length; i += 50) {
+  const input = { ids: candidates.slice(i, i + 50).map((g) => ({ appid: g.appid })), context: { language: "english", country_code: "US" }, data_request: { include_assets: true } };
+  try {
+    const res = await fetch("https://api.steampowered.com/IStoreBrowseService/GetItems/v1/?input_json=" + encodeURIComponent(JSON.stringify(input)));
+    const items = res.ok ? (await res.json()).response.store_items || [] : [];
+    for (const it of items) {
+      const as = it.assets; if (!as || !as.asset_url_format) continue;
+      const url = (file) => file && CDN + as.asset_url_format.replace("${FILENAME}", file);
+      art.set(it.appid, { poster: url(as.library_capsule), fallback: url(as.header) || url(as.main_capsule) });
+    }
+  } catch (_) {}
+  await sleep(300);
+}
 const games = [];
 for (const g of candidates) {
   const a = await steam(`ISteamUserStats/GetPlayerAchievements/v1/?appid=${g.appid}&steamid=${steamid}`);
@@ -41,8 +57,8 @@ for (const g of candidates) {
     hours: Math.round(g.playtime_forever / 6) / 10,
     lastPlayed: g.rtime_last_played ? new Date(g.rtime_last_played * 1000).toISOString().slice(0, 10) : "",
     ach: list && list.length ? { done: list.filter((x) => x.achieved).length, total: list.length } : null,
-    poster: `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${g.appid}/library_600x900.jpg`,
-    fallback: `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${g.appid}/header.jpg`,
+    poster: (art.get(g.appid) || {}).poster || (art.get(g.appid) || {}).fallback || `${CDN}steam/apps/${g.appid}/library_600x900.jpg`,
+    fallback: (art.get(g.appid) || {}).fallback || `${CDN}steam/apps/${g.appid}/header.jpg`,
     link: `https://store.steampowered.com/app/${g.appid}/`,
   });
   await sleep(250);
