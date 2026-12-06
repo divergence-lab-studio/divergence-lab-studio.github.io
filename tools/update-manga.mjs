@@ -132,7 +132,10 @@ const pos = new Map((cfg.order || []).map((id, i) => [id, i]));
 const all = [...seen.values()].map((m) => (hidden.has(m.id) ? { ...m, hidden: true } : m))
   .sort((a, b) => (pos.has(a.id) ? pos.get(a.id) : 1e6) - (pos.has(b.id) ? pos.get(b.id) : 1e6)
     || (rank[a.folder] ?? 3) - (rank[b.folder] ?? 3) || (a.folder === SG ? 0 : a.title.localeCompare(b.title)));
-const pedestal = all.filter((m) => m.folder === SG && !m.hidden);
+// The site calls the series "Брама Штейна" everywhere (Hikka: "Штайнова;Брама"); main story and 0 first
+for (const m of all) m.title = m.title.replace(/Штайнова;s*Брама/g, SG);
+const sgRank = (m) => (/^steins;?s*gate$/i.test((m.original || m.en || "").trim()) ? 0 : /0$/.test((m.original || m.en || "").trim()) ? 1 : 2);
+const pedestal = all.filter((m) => m.folder === SG && !m.hidden).sort((x, y) => sgRank(x) - sgRank(y));
 const list = all.filter((m) => m.folder !== SG);
 
 const date = new Intl.DateTimeFormat("uk-UA", { day: "numeric", month: "long", year: "numeric" }).format(new Date()).replace(" р.", "");
