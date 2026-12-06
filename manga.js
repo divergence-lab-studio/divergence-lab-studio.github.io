@@ -12,36 +12,29 @@ const MANGA = {
   "manga": [
     {
       "id": "31604",
-      "title": "Frieren at the Funeral",
+      "title": "Проводжальниця Фрірен",
       "original": "Sousou no Frieren",
       "kind": "Манга",
       "folder": "Улюблене",
       "chapter": 147,
       "poster": "manga/31604.jpg",
       "link": "https://mangalib.me/ru/manga/31604--sousou-no-frieren",
-      "source": "MangaLib"
+      "source": "MangaLib",
+      "en": "Frieren at the Funeral",
+      "uaSource": "hikka"
     },
     {
       "id": "3640",
-      "title": "Moon-led Journey Across Another World",
+      "title": "Фантазія місячного світла",
       "original": "Tsuki ga Michibiku Isekai Douchuu",
       "kind": "Манга",
       "folder": "Улюблене",
       "chapter": 110,
       "poster": "manga/3640.jpg",
       "link": "https://mangalib.me/ru/manga/3640--tsuki-ga-michibiku-isekai-douchuu",
-      "source": "MangaLib"
-    },
-    {
-      "id": "2029",
-      "title": "All You Need Is Kill",
-      "original": "",
-      "kind": "Манга",
-      "folder": "Прочитано",
-      "chapter": null,
-      "poster": "manga/2029.jpg",
-      "link": "https://mangalib.me/ru/manga/2029--all-you-need-is-kill",
-      "source": "MangaLib"
+      "source": "MangaLib",
+      "en": "Moon-led Journey Across Another World",
+      "uaSource": "hikka"
     },
     {
       "id": "7010",
@@ -63,50 +56,6 @@ const MANGA = {
       "chapter": null,
       "poster": "manga/33948.jpg",
       "link": "https://mangalib.me/ru/manga/33948--helltaker-pancake-recipe",
-      "source": "MangaLib"
-    },
-    {
-      "id": "10953",
-      "title": "I'm a Villainous Daughter, so I'm Going to Keep the Last Boss",
-      "original": "Akuyaku Reijo nano de Last Boss wo Kattemimashita",
-      "kind": "Манга",
-      "folder": "Прочитано",
-      "chapter": 17,
-      "poster": "manga/10953.jpg",
-      "link": "https://mangalib.me/ru/manga/10953--akuyaku-reijo-nano-de-last-boss-wo-kattemimashita",
-      "source": "MangaLib"
-    },
-    {
-      "id": "131974",
-      "title": "Just Listen to the Song",
-      "original": "",
-      "kind": "Манга",
-      "folder": "Прочитано",
-      "chapter": 1,
-      "poster": "manga/131974.jpg",
-      "link": "https://mangalib.me/ru/manga/131974--listen-to-futu",
-      "source": "MangaLib"
-    },
-    {
-      "id": "1582",
-      "title": "Last game",
-      "original": "",
-      "kind": "Манга",
-      "folder": "Прочитано",
-      "chapter": 62,
-      "poster": "manga/1582.jpg",
-      "link": "https://mangalib.me/ru/manga/1582--last-game",
-      "source": "MangaLib"
-    },
-    {
-      "id": "7580",
-      "title": "Solo Leveling",
-      "original": "Na Honjaman Lebel-eob",
-      "kind": "Манхва",
-      "folder": "Прочитано",
-      "chapter": 202,
-      "poster": "manga/7580.jpg",
-      "link": "https://mangalib.me/ru/manga/7580--i-alone-level-up",
       "source": "MangaLib"
     },
     {
@@ -154,17 +103,6 @@ const MANGA = {
       "source": "MangaLib"
     },
     {
-      "id": "1304",
-      "title": "The Legendary Moonlight Sculptor",
-      "original": "Dalbic Jogaksa",
-      "kind": "Манхва",
-      "folder": "Прочитано",
-      "chapter": null,
-      "poster": "manga/1304.jpg",
-      "link": "https://mangalib.me/ru/manga/1304--legendary-moonlight-sculptor",
-      "source": "MangaLib"
-    },
-    {
       "id": "50573",
       "title": "The Max Level Returner",
       "original": "na honja manleb gwihwanja",
@@ -187,6 +125,84 @@ const MANGA = {
       "source": "MangaLib"
     },
     {
+      "id": "1304",
+      "title": "Легендарний місячний скульптор",
+      "original": "Dalbic Jogaksa",
+      "kind": "Манхва",
+      "folder": "Прочитано",
+      "chapter": null,
+      "poster": "manga/1304.jpg",
+      "link": "https://mangalib.me/ru/manga/1304--legendary-moonlight-sculptor",
+      "source": "MangaLib",
+      "en": "The Legendary Moonlight Sculptor",
+      "uaSource": "hikka"
+    },
+    {
+      "id": "1582",
+      "title": "Остання гра",
+      "original": "",
+      "kind": "Манга",
+      "folder": "Прочитано",
+      "chapter": 62,
+      "poster": "manga/1582.jpg",
+      "link": "https://mangalib.me/ru/manga/1582--last-game",
+      "source": "MangaLib",
+      "en": "Last game",
+      "uaSource": "hikka"
+    },
+    {
+      "id": "131974",
+      "title": "Просто послухай пісню",
+      "original": "",
+      "kind": "Манга",
+      "folder": "Прочитано",
+      "chapter": 1,
+      "poster": "manga/131974.jpg",
+      "link": "https://mangalib.me/ru/manga/131974--listen-to-futu",
+      "source": "MangaLib",
+      "en": "Just Listen to the Song",
+      "uaSource": "hikka"
+    },
+    {
+      "id": "7580",
+      "title": "Тільки я візьму новий рівень",
+      "original": "Na Honjaman Lebel-eob",
+      "kind": "Манхва",
+      "folder": "Прочитано",
+      "chapter": 202,
+      "poster": "manga/7580.jpg",
+      "link": "https://mangalib.me/ru/manga/7580--i-alone-level-up",
+      "source": "MangaLib",
+      "en": "Solo Leveling",
+      "uaSource": "hikka"
+    },
+    {
+      "id": "2029",
+      "title": "Усе, що тобі потрібно, — це вбивати",
+      "original": "",
+      "kind": "Манга",
+      "folder": "Прочитано",
+      "chapter": null,
+      "poster": "manga/2029.jpg",
+      "link": "https://mangalib.me/ru/manga/2029--all-you-need-is-kill",
+      "source": "MangaLib",
+      "en": "All You Need Is Kill",
+      "uaSource": "hikka"
+    },
+    {
+      "id": "10953",
+      "title": "Я стала лиходійкою, тому приборкаю фінального боса",
+      "original": "Akuyaku Reijo nano de Last Boss wo Kattemimashita",
+      "kind": "Манга",
+      "folder": "Прочитано",
+      "chapter": 17,
+      "poster": "manga/10953.jpg",
+      "link": "https://mangalib.me/ru/manga/10953--akuyaku-reijo-nano-de-last-boss-wo-kattemimashita",
+      "source": "MangaLib",
+      "en": "I'm a Villainous Daughter, so I'm Going to Keep the Last Boss",
+      "uaSource": "hikka"
+    },
+    {
       "id": "272331",
       "title": "A Romantic Comedy Where the Heroine Dies in the End",
       "original": "Hiroin ga saigo ni shinu rabu kome",
@@ -206,17 +222,6 @@ const MANGA = {
       "chapter": 59,
       "poster": "manga/35012.jpg",
       "link": "https://mangalib.me/ru/manga/35012--isekai-mokushiroku-mynoghra-hametsu-no-bunmei-de-hajimeru-sekai-seifuku",
-      "source": "MangaLib"
-    },
-    {
-      "id": "65295",
-      "title": "Hero killer",
-      "original": "hieolo killeo",
-      "kind": "Манхва",
-      "folder": "Читаю",
-      "chapter": 235,
-      "poster": "manga/65295.jpg",
-      "link": "https://mangalib.me/ru/manga/65295--hieolo-killeo",
       "source": "MangaLib"
     },
     {
@@ -253,17 +258,6 @@ const MANGA = {
       "source": "MangaLib"
     },
     {
-      "id": "159408",
-      "title": "Mujina in to The Deep",
-      "original": "Mujina Ni No Fukai",
-      "kind": "Манга",
-      "folder": "Читаю",
-      "chapter": null,
-      "poster": "manga/159408.jpg",
-      "link": "https://mangalib.me/ru/manga/159408--mujina-ni-no-fukai",
-      "source": "MangaLib"
-    },
-    {
       "id": "48864",
       "title": "Noble Reincarnation ~ Blessed With the Strongest Power From Birth",
       "original": "Kizoku Tensei: Megumareta Umare kara Saikyou no Chikara wo Eru",
@@ -272,17 +266,6 @@ const MANGA = {
       "chapter": 57,
       "poster": "manga/48864.jpg",
       "link": "https://mangalib.me/ru/manga/48864--kizoku-tensei-megumareta-umare-kara-saikyou-no-chikara-wo-eru",
-      "source": "MangaLib"
-    },
-    {
-      "id": "34466",
-      "title": "Omniscient Reader",
-      "original": "Jeonjijeog dogja sijeom",
-      "kind": "Манхва",
-      "folder": "Читаю",
-      "chapter": 99,
-      "poster": "manga/34466.jpg",
-      "link": "https://mangalib.me/ru/manga/34466--jeonjijeog-dogja-sijeom_",
       "source": "MangaLib"
     },
     {
@@ -319,28 +302,6 @@ const MANGA = {
       "source": "MangaLib"
     },
     {
-      "id": "254",
-      "title": "Solanin",
-      "original": "",
-      "kind": "Манга",
-      "folder": "Читаю",
-      "chapter": null,
-      "poster": "manga/254.jpg",
-      "link": "https://mangalib.me/ru/manga/254--solanin",
-      "source": "MangaLib"
-    },
-    {
-      "id": "168691",
-      "title": "Solo Leveling: Ragnarok",
-      "original": "na honjamaen lebel-eob : lageunalokeu",
-      "kind": "Манхва",
-      "folder": "Читаю",
-      "chapter": 68,
-      "poster": "manga/168691.jpg",
-      "link": "https://mangalib.me/ru/manga/168691--na-honjamaen-lebel-eob-lageunalokeu",
-      "source": "MangaLib"
-    },
-    {
       "id": "55134",
       "title": "Sss level suicide hunter",
       "original": "Sssgeub jasalheonteo",
@@ -349,50 +310,6 @@ const MANGA = {
       "chapter": 153,
       "poster": "manga/55134.jpg",
       "link": "https://mangalib.me/ru/manga/55134--sssgeubjasalheonteo",
-      "source": "MangaLib"
-    },
-    {
-      "id": "8642",
-      "title": "The Eminence in Shadow",
-      "original": "Kage no Jitsuryokusha ni Naritakute",
-      "kind": "Манга",
-      "folder": "Читаю",
-      "chapter": 94,
-      "poster": "manga/8642.jpg",
-      "link": "https://mangalib.me/ru/manga/8642--kage-no-jitsuryokusha-ni-naritakute",
-      "source": "MangaLib"
-    },
-    {
-      "id": "188163",
-      "title": "The Feline Neighbor and the Unversed-in-Love",
-      "original": "Tonari No Neko To Koi Shirazu",
-      "kind": "Манга",
-      "folder": "Читаю",
-      "chapter": null,
-      "poster": "manga/188163.jpg",
-      "link": "https://mangalib.me/ru/manga/188163--tonari-no-neko-to-koi-shirazu",
-      "source": "MangaLib"
-    },
-    {
-      "id": "19847",
-      "title": "The Genius Prince's Guide to Raising a Nation Out of Debt",
-      "original": "Tensai Ouji no Akaji Kokka Saisei Jutsu - Souda",
-      "kind": "Манга",
-      "folder": "Читаю",
-      "chapter": 127,
-      "poster": "manga/19847.jpg",
-      "link": "https://mangalib.me/ru/manga/19847--tensai-ouji-no-akaji-kokka-saisei-jutsu-souda",
-      "source": "MangaLib"
-    },
-    {
-      "id": "7175",
-      "title": "The other world doesn't stand a chance against the power of instant death",
-      "original": "Sokushi Cheat ga Saikyou Sugite, Isekai no Yatsura ga Marude Aite ni Naranai n desu ga",
-      "kind": "Манга",
-      "folder": "Читаю",
-      "chapter": 11,
-      "poster": "manga/7175.jpg",
-      "link": "https://mangalib.me/ru/manga/7175--the-other-world-doesnt-stand-a-chance-against-the-power-of-instant-death",
       "source": "MangaLib"
     },
     {
@@ -408,14 +325,133 @@ const MANGA = {
     },
     {
       "id": "297",
-      "title": "Welcome to the NHK!",
+      "title": "Ласкаво просимо до NHK!",
       "original": "NHK ni Youkoso!",
       "kind": "Манга",
       "folder": "Читаю",
       "chapter": null,
       "poster": "manga/297.jpg",
       "link": "https://mangalib.me/ru/manga/297--nhk-ni-youkoso",
-      "source": "MangaLib"
+      "source": "MangaLib",
+      "en": "Welcome to the NHK!",
+      "uaSource": "hikka"
+    },
+    {
+      "id": "7175",
+      "title": "Моя здібність миттєвої смерті настільки сильна, що ніхто в іншому світі не має шансу проти мене! —AΩ—",
+      "original": "Sokushi Cheat ga Saikyou Sugite, Isekai no Yatsura ga Marude Aite ni Naranai n desu ga",
+      "kind": "Манга",
+      "folder": "Читаю",
+      "chapter": 11,
+      "poster": "manga/7175.jpg",
+      "link": "https://mangalib.me/ru/manga/7175--the-other-world-doesnt-stand-a-chance-against-the-power-of-instant-death",
+      "source": "MangaLib",
+      "en": "The other world doesn't stand a chance against the power of instant death",
+      "uaSource": "hikka"
+    },
+    {
+      "id": "159408",
+      "title": "Муджіна на глибині",
+      "original": "Mujina Ni No Fukai",
+      "kind": "Манга",
+      "folder": "Читаю",
+      "chapter": null,
+      "poster": "manga/159408.jpg",
+      "link": "https://mangalib.me/ru/manga/159408--mujina-ni-no-fukai",
+      "source": "MangaLib",
+      "en": "Mujina in to The Deep",
+      "uaSource": "hikka"
+    },
+    {
+      "id": "188163",
+      "title": "Невіглас у коханні та Кішка-сусідка",
+      "original": "Tonari No Neko To Koi Shirazu",
+      "kind": "Манга",
+      "folder": "Читаю",
+      "chapter": null,
+      "poster": "manga/188163.jpg",
+      "link": "https://mangalib.me/ru/manga/188163--tonari-no-neko-to-koi-shirazu",
+      "source": "MangaLib",
+      "en": "The Feline Neighbor and the Unversed-in-Love",
+      "uaSource": "hikka"
+    },
+    {
+      "id": "34466",
+      "title": "Погляд усеобізнаного читача",
+      "original": "Jeonjijeog dogja sijeom",
+      "kind": "Манхва",
+      "folder": "Читаю",
+      "chapter": 99,
+      "poster": "manga/34466.jpg",
+      "link": "https://mangalib.me/ru/manga/34466--jeonjijeog-dogja-sijeom_",
+      "source": "MangaLib",
+      "en": "Omniscient Reader",
+      "uaSource": "hikka"
+    },
+    {
+      "id": "19847",
+      "title": "Посібник принца-генія для виводу країни з боргів",
+      "original": "Tensai Ouji no Akaji Kokka Saisei Jutsu - Souda",
+      "kind": "Манга",
+      "folder": "Читаю",
+      "chapter": 127,
+      "poster": "manga/19847.jpg",
+      "link": "https://mangalib.me/ru/manga/19847--tensai-ouji-no-akaji-kokka-saisei-jutsu-souda",
+      "source": "MangaLib",
+      "en": "The Genius Prince's Guide to Raising a Nation Out of Debt",
+      "uaSource": "hikka"
+    },
+    {
+      "id": "254",
+      "title": "Соланін",
+      "original": "",
+      "kind": "Манга",
+      "folder": "Читаю",
+      "chapter": null,
+      "poster": "manga/254.jpg",
+      "link": "https://mangalib.me/ru/manga/254--solanin",
+      "source": "MangaLib",
+      "en": "Solanin",
+      "uaSource": "hikka"
+    },
+    {
+      "id": "8642",
+      "title": "Сходження в тіні",
+      "original": "Kage no Jitsuryokusha ni Naritakute",
+      "kind": "Манга",
+      "folder": "Читаю",
+      "chapter": 94,
+      "poster": "manga/8642.jpg",
+      "link": "https://mangalib.me/ru/manga/8642--kage-no-jitsuryokusha-ni-naritakute",
+      "source": "MangaLib",
+      "en": "The Eminence in Shadow",
+      "uaSource": "hikka"
+    },
+    {
+      "id": "168691",
+      "title": "Тільки я візьму новий рівень: Рагнарок",
+      "original": "na honjamaen lebel-eob : lageunalokeu",
+      "kind": "Манхва",
+      "folder": "Читаю",
+      "chapter": 68,
+      "poster": "manga/168691.jpg",
+      "link": "https://mangalib.me/ru/manga/168691--na-honjamaen-lebel-eob-lageunalokeu",
+      "source": "MangaLib",
+      "en": "Solo Leveling: Ragnarok",
+      "uaSource": "hikka"
+    },
+    {
+      "id": "65295",
+      "title": "Убивця героїв",
+      "original": "hieolo killeo",
+      "kind": "Манхва",
+      "folder": "Читаю",
+      "chapter": 235,
+      "poster": "manga/65295.jpg",
+      "link": "https://mangalib.me/ru/manga/65295--hieolo-killeo",
+      "source": "MangaLib",
+      "en": "Hero killer",
+      "uaSource": "hikka"
     }
   ],
   "config": {
