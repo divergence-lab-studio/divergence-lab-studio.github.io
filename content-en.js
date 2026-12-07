@@ -24,9 +24,9 @@ CONTENT_TR.en = {
   },
 
   now: {
-    updated: "November 2026",
+    updated: "December 2026",
     items: [
-      "Working as a backend developer in warehouse logistics.",
+      "Looking for my next backend role: open to remote offers.",
       "Settling in Spain and brushing up my Spanish.",
       "Developing SyncWave: an API and real-time sync are next.",
       "Filling up this lab.",
@@ -65,7 +65,7 @@ CONTENT_TR.en = {
     { title: "Lab launch", text: "My own website — finally a place of my own on the internet." },
     { title: "Moving to Spain", text: "A new country, a new language, the same love for backend." },
     { title: "BSc in Software Engineering", text: "Dnipro University of Technology. Defended a thesis on collecting telemetry and optimising the routes of farm machinery." },
-    { title: "Backend Developer · AFINA Group", text: "Developing the backend for warehouse terminals. My new workflows and print forms now run in 30–40% of warehouse operations. Took part in the backend for rolling out the eExcise system in Ukraine." },
+    { title: "Software Developer · AFINA Group", text: "Developed the backend for warehouse terminals. My new workflows and print forms run in 30–40% of warehouse operations. Integrated Ukraine's national eExcise system into the company's WMS and built the related processing for warehouse handheld terminals." },
     { title: "Junior Specialist", text: "Rocket and Space College of Oles Honchar Dnipro National University. Diploma — a warehouse accounting program in C++." },
     { year: "school", title: "Point of divergence", text: "A computer science lesson, Pascal ABC and a small two-dimensional array. That's where it all started." },
   ],
@@ -81,11 +81,11 @@ CONTENT_TR.en = {
     profile: "Backend developer with over a year of commercial experience in warehouse logistics. In projects I work with C# and .NET (ASP.NET Core, EF Core), PostgreSQL / PostGIS and Docker: REST APIs, data processing, query optimisation, Clean Architecture.",
     experience: [
       {
-        when: "Jul 2025 — present",
+        when: "Jul 2025 — Oct 2026",
         points: [
-          "Maintaining and developing a legacy backend for warehouse handheld terminals, fixing production defects.",
-          "New workflows and print forms that are now used in ~30–40% of warehouse operations.",
-          "Co-developed the backend for the large-scale rollout of the eExcise system in Ukraine.",
+          "Maintained and developed a legacy backend for warehouse handheld terminals and fixed production defects.",
+          "Built new workflows and print forms used in ~30–40% of warehouse operations.",
+          "Integrated Ukraine's national eExcise system into the company's WMS and built the related processing for warehouse handheld terminals.",
         ],
       },
     ],

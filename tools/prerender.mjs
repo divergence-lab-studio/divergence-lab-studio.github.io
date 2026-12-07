@@ -151,7 +151,7 @@ const person = {
   sameAs: links.filter((l) => l.label !== "Telegram").map((l) => l.url),
   knowsAbout: R.skills,
   knowsLanguage: ["uk", "en", "es"],
-  worksFor: R.experience.filter((e) => /present/i.test(e.when)).map((e) => ({ "@type": "Organization", name: e.org })),
+  worksFor: (() => { const w = R.experience.filter((e) => /present/i.test(e.when)).map((e) => ({ "@type": "Organization", name: e.org })); return w.length ? w : undefined; })(),
   alumniOf: R.education.filter((e) => e.org).map((e) => ({ "@type": "EducationalOrganization", name: e.org })),
 };
 const thesisLd = {

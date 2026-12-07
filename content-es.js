@@ -24,9 +24,9 @@ CONTENT_TR.es = {
   },
 
   now: {
-    updated: "noviembre de 2026",
+    updated: "diciembre de 2026",
     items: [
-      "Trabajo como desarrollador backend en logística de almacenes.",
+      "Busco mi próximo puesto de backend: abierto a ofertas en remoto.",
       "Me estoy adaptando a España y mejorando mi español.",
       "Desarrollo SyncWave: lo siguiente es la API y la sincronización en tiempo real.",
       "Voy llenando este laboratorio.",
@@ -65,7 +65,7 @@ CONTENT_TR.es = {
     { title: "Apertura del laboratorio", text: "Mi propia web: por fin un sitio propio en internet." },
     { title: "Mudanza a España", text: "Un país nuevo, un idioma nuevo y el mismo amor por el backend." },
     { title: "Grado en Ingeniería de Software", text: "Universidad Tecnológica de Dnipró. Defendí un trabajo sobre la recogida de telemetría y la optimización de rutas de maquinaria agrícola." },
-    { title: "Backend Developer · AFINA Group", text: "Desarrollo el backend de los terminales de almacén. Mis nuevos flujos de trabajo y formularios de impresión ya se usan en el 30–40 % de las operaciones del almacén. Participé en el backend para la implantación del sistema eExcise en Ucrania." },
+    { title: "Software Developer · AFINA Group", text: "Desarrollé el backend de los terminales de almacén. Mis nuevos flujos de trabajo y formularios de impresión se usan en el 30–40 % de las operaciones del almacén. Integré el sistema nacional eExcise de Ucrania en el WMS de la empresa y creé el procesamiento correspondiente para los terminales portátiles del almacén." },
     { title: "Técnico en Ingeniería de Software", text: "Colegio de Tecnología Aeroespacial de la Universidad Nacional Oles Hónchar de Dnipró. Proyecto final: un programa de gestión de almacén en C++." },
     { year: "colegio", title: "Punto de divergencia", text: "Una clase de informática, Pascal ABC y un pequeño array bidimensional. Ahí empezó todo." },
   ],
@@ -81,11 +81,11 @@ CONTENT_TR.es = {
     profile: "Desarrollador backend con más de un año de experiencia profesional en logística de almacenes. En mis proyectos trabajo con C# y .NET (ASP.NET Core, EF Core), PostgreSQL / PostGIS y Docker: API REST, procesamiento de datos, optimización de consultas y Clean Architecture.",
     experience: [
       {
-        when: "jul. 2025 — actualidad",
+        when: "jul. 2025 — oct. 2026",
         points: [
-          "Mantenimiento y desarrollo de un backend legacy para terminales portátiles de almacén y corrección de incidencias en producción.",
-          "Nuevos flujos de trabajo y formularios de impresión que ya se usan en ~30–40 % de las operaciones del almacén.",
-          "Desarrollo conjunto del backend para la implantación a gran escala del sistema eExcise en Ucrania.",
+          "Mantuve y desarrollé un backend legacy para terminales portátiles de almacén y corregí incidencias en producción.",
+          "Creé nuevos flujos de trabajo y formularios de impresión que se usan en ~30–40 % de las operaciones del almacén.",
+          "Integré el sistema nacional eExcise de Ucrania en el WMS de la empresa y creé el procesamiento correspondiente para los terminales portátiles del almacén.",
         ],
       },
     ],

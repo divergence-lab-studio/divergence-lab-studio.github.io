@@ -15,7 +15,7 @@ Backend developer with over a year of commercial experience in warehouse logisti
 - GitHub: https://github.com/divergence-lab-studio
 
 ## Experience
-- Backend Developer, AFINA Group (Jul 2025 — present): Maintaining and developing a legacy backend for warehouse handheld terminals, fixing production defects. New workflows and print forms that are now used in ~30–40% of warehouse operations. Co-developed the backend for the large-scale rollout of the eExcise system in Ukraine.
+- Software Developer, AFINA Group (Jul 2025 — Oct 2026): Maintained and developed a legacy backend for warehouse handheld terminals and fixed production defects. Built new workflows and print forms used in ~30–40% of warehouse operations. Integrated Ukraine's national eExcise system into the company's WMS and built the related processing for warehouse handheld terminals.
 
 ## Education
 - Bachelor's, Software Engineering (121), Dnipro University of Technology (Sep 2023 — Jul 2026): Thesis: a server-side service for collecting telemetry and optimising the movement paths of agricultural machinery. REST API for real-time GPS telemetry, movement simulation within a field polygon, spatial queries. Stack: C# / .NET, PostgreSQL / MySQL, PostGIS, Grafana (Geomap), Docker Compose, Git.
