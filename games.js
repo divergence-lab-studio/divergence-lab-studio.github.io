@@ -2,7 +2,7 @@
 // Порядок і приховані ігри — у games-order.json.
 const GAMES = {
   "profile": "https://steamcommunity.com/id/KypucTuHKa/",
-  "updated": "6 грудня 2026",
+  "updated": "7 грудня 2026",
   "stats": {
     "owned": 136,
     "played": 114,
@@ -317,8 +317,8 @@ const GAMES = {
         "done": 29,
         "total": 114
       },
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227300/library_600x900.jpg?t=1796222631",
-      "fallback": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227300/9a81dc3126c56637297b654f9dcac057cfd79b77/header.jpg?t=1796222631",
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227300/library_600x900.jpg?t=1796640432",
+      "fallback": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227300/9a81dc3126c56637297b654f9dcac057cfd79b77/header.jpg?t=1796640432",
       "link": "https://store.steampowered.com/app/227300/"
     },
     {
@@ -382,8 +382,8 @@ const GAMES = {
         "done": 0,
         "total": 226
       },
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/281990/9fb67f416cc0043ce46d7cd3a45bbfc16232bf91/library_600x900.jpg?t=1795768358",
-      "fallback": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/281990/10564cf8d4fa657d16cf03f36a7eed0986af8434/header_alt_assets_15.jpg?t=1795768358",
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/281990/9fb67f416cc0043ce46d7cd3a45bbfc16232bf91/library_600x900.jpg?t=1796641421",
+      "fallback": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/281990/header.jpg?t=1796641421",
       "link": "https://store.steampowered.com/app/281990/"
     },
     {
@@ -721,8 +721,8 @@ const GAMES = {
         "done": 0,
         "total": 27
       },
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1304930/b511ed32e00d90a15e6d1bf7861fe88f0cdde5db/library_capsule.jpg?t=1795724326",
-      "fallback": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1304930/e3b17cf268afa51334b63124a2fe0aef3f1d136b/header_alt_assets_4.jpg?t=1795724326",
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1304930/40859d624b001c4dacf0ea76551e1ee599cf5a43/library_capsule.jpg?t=1796657607",
+      "fallback": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1304930/e3b17cf268afa51334b63124a2fe0aef3f1d136b/header_alt_assets_4.jpg?t=1796657607",
       "link": "https://store.steampowered.com/app/1304930/"
     },
     {
@@ -897,8 +897,8 @@ const GAMES = {
         "done": 1,
         "total": 29
       },
-      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4000/library_600x900.jpg?t=1796336837",
-      "fallback": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4000/header.jpg?t=1796336837",
+      "poster": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4000/library_600x900.jpg?t=1796661749",
+      "fallback": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4000/header.jpg?t=1796661749",
       "link": "https://store.steampowered.com/app/4000/",
       "hidden": true
     }
