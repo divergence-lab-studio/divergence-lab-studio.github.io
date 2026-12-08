@@ -2,7 +2,7 @@
 // Порядок, приховані тайтли і ручні тайтли з Zenko — у manga-order.json.
 const MANGA = {
   "profile": "https://mangalib.me/ru/user/247436",
-  "updated": "7 грудня 2026",
+  "updated": "8 грудня 2026",
   "stats": {
     "reading": 21,
     "read": 14,
@@ -236,7 +236,7 @@ const MANGA = {
       "original": "Tsuki ga Michibiku Isekai Douchuu",
       "kind": "Манга",
       "folder": "Улюблене",
-      "chapter": 111,
+      "chapter": 119,
       "poster": "manga/3640.jpg",
       "link": "https://mangalib.me/ru/manga/3640--tsuki-ga-michibiku-isekai-douchuu",
       "source": "MangaLib",
