@@ -6,11 +6,11 @@
 
 const FAVORITES = {
   "profile": "https://hikka.io/u/KypicTuHKA",
-  "updated": "8 грудня 2026",
+  "updated": "11 грудня 2026",
   "stats": {
-    "total": 729,
-    "completed": 443,
-    "watching": 100,
+    "total": 733,
+    "completed": 444,
+    "watching": 103,
     "planned": 177
   },
   "pedestal": {
