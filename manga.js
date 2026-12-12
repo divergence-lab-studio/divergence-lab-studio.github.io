@@ -2,7 +2,7 @@
 // Порядок, приховані тайтли і ручні тайтли з Zenko — у manga-order.json.
 const MANGA = {
   "profile": "https://mangalib.me/ru/user/247436",
-  "updated": "11 грудня 2026",
+  "updated": "12 грудня 2026",
   "stats": {
     "reading": 21,
     "read": 14,
@@ -453,7 +453,7 @@ const MANGA = {
       "original": "Sokushi Cheat ga Saikyou Sugite, Isekai no Yatsura ga Marude Aite ni Naranai n desu ga",
       "kind": "Манга",
       "folder": "Читаю",
-      "chapter": 13,
+      "chapter": 15,
       "poster": "manga/7175.jpg",
       "link": "https://mangalib.me/ru/manga/7175--the-other-world-doesnt-stand-a-chance-against-the-power-of-instant-death",
       "source": "MangaLib",
