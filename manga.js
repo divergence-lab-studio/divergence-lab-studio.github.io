@@ -2,9 +2,9 @@
 // Порядок, приховані тайтли і ручні тайтли з Zenko — у manga-order.json.
 const MANGA = {
   "profile": "https://mangalib.me/ru/user/247436",
-  "updated": "12 грудня 2026",
+  "updated": "13 грудня 2026",
   "stats": {
-    "reading": 21,
+    "reading": 22,
     "read": 14,
     "favorite": 2,
     "planned": 11
@@ -453,7 +453,7 @@ const MANGA = {
       "original": "Sokushi Cheat ga Saikyou Sugite, Isekai no Yatsura ga Marude Aite ni Naranai n desu ga",
       "kind": "Манга",
       "folder": "Читаю",
-      "chapter": 15,
+      "chapter": 32,
       "poster": "manga/7175.jpg",
       "link": "https://mangalib.me/ru/manga/7175--the-other-world-doesnt-stand-a-chance-against-the-power-of-instant-death",
       "source": "MangaLib",
@@ -670,6 +670,19 @@ const MANGA = {
       "en": "Play Play As You Please",
       "uaSource": "manual",
       "hidden": true
+    },
+    {
+      "id": "37420",
+      "title": "Найвідоміший \"Оратор\" керує найбільшим кланом у світі",
+      "original": "Saikyou no Shien-shoku \"Wajutsushi\" Dearu Ore wa Sekai Saikyou Kuran wo Shitagaeru",
+      "kind": "Манга",
+      "folder": "Читаю",
+      "chapter": null,
+      "poster": "manga/37420.jpg",
+      "link": "https://mangalib.me/ru/manga/37420--saikyou-no-shien-shoku-wajutsushi-dearu-ore-wa-sekai-saikyou-kuran-wo-shitagaeru",
+      "source": "MangaLib",
+      "en": "The Most Notorious \"Talker\" Runs the World's Greatest Clan",
+      "uaSource": "hikka"
     }
   ],
   "config": {
