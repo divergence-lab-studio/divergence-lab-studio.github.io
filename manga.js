@@ -2,9 +2,9 @@
 // Порядок, приховані тайтли і ручні тайтли з Zenko — у manga-order.json.
 const MANGA = {
   "profile": "https://mangalib.me/ru/user/247436",
-  "updated": "13 грудня 2026",
+  "updated": "14 грудня 2026",
   "stats": {
-    "reading": 22,
+    "reading": 24,
     "read": 14,
     "favorite": 2,
     "planned": 11
@@ -453,7 +453,7 @@ const MANGA = {
       "original": "Sokushi Cheat ga Saikyou Sugite, Isekai no Yatsura ga Marude Aite ni Naranai n desu ga",
       "kind": "Манга",
       "folder": "Читаю",
-      "chapter": 32,
+      "chapter": 57,
       "poster": "manga/7175.jpg",
       "link": "https://mangalib.me/ru/manga/7175--the-other-world-doesnt-stand-a-chance-against-the-power-of-instant-death",
       "source": "MangaLib",
@@ -656,6 +656,28 @@ const MANGA = {
       "en": "All You Need Is Kill",
       "uaSource": "hikka",
       "hidden": true
+    },
+    {
+      "id": "273356",
+      "title": "I, an Ordinary Guy with No Redeeming Qualities, Risked My Life to Save Beautiful Twin Sisters, Only to Make the Secretly Yandere Duo Fall Madly in Love with Me",
+      "original": "Nani no Torie mo Nai Heibon na Ore ga Bijin Futago Shimai o Inochigake de Tasuketa Kekka, Jitsu wa Yandere datta ni Futari o Gachi Horesaseteshimatta Ken",
+      "kind": "Манга",
+      "folder": "Читаю",
+      "chapter": null,
+      "poster": "manga/273356.jpg",
+      "link": "https://mangalib.me/ru/manga/273356--nani-no-torie-mo-nai-heibon-na-ore-ga-bijin-futago-shimai-o-inochigake-de-tasuketa-kekka-jitsu-wa-yandere-datta-ni-futari-o-gachi-horesaseteshimatta-ken",
+      "source": "MangaLib"
+    },
+    {
+      "id": "14195",
+      "title": "My Hentai Maid is Assaulting Me",
+      "original": "Uchi no Hentai Maid ni Osowareteru",
+      "kind": "Манга",
+      "folder": "Читаю",
+      "chapter": 6,
+      "poster": "manga/14195.jpg",
+      "link": "https://mangalib.me/ru/manga/14195--uchi-no-hentai-maid-ni-osowareteru",
+      "source": "MangaLib"
     },
     {
       "id": "258957",
