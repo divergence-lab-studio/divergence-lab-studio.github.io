@@ -6,12 +6,12 @@
 
 const FAVORITES = {
   "profile": "https://hikka.io/u/KypicTuHKA",
-  "updated": "11 грудня 2026",
+  "updated": "16 грудня 2026",
   "stats": {
-    "total": 733,
+    "total": 734,
     "completed": 444,
     "watching": 103,
-    "planned": 177
+    "planned": 178
   },
   "pedestal": {
     "title": "Брама Штейна",

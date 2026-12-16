@@ -6,7 +6,7 @@ const MANGA = {
   "stats": {
     "reading": 23,
     "read": 14,
-    "favorite": 2,
+    "favorite": 3,
     "planned": 10
   },
   "pedestal": {
@@ -602,6 +602,19 @@ const MANGA = {
       "uaSource": "manual"
     },
     {
+      "id": "37420",
+      "title": "Найвідоміший \"Оратор\" керує найбільшим кланом у світі",
+      "original": "Saikyou no Shien-shoku \"Wajutsushi\" Dearu Ore wa Sekai Saikyou Kuran wo Shitagaeru",
+      "kind": "Манга",
+      "folder": "Улюблене",
+      "chapter": 15,
+      "poster": "manga/37420.jpg",
+      "link": "https://mangalib.me/ru/manga/37420--saikyou-no-shien-shoku-wajutsushi-dearu-ore-wa-sekai-saikyou-kuran-wo-shitagaeru",
+      "source": "MangaLib",
+      "en": "The Most Notorious \"Talker\" Runs the World's Greatest Clan",
+      "uaSource": "hikka"
+    },
+    {
       "id": "33948",
       "title": "Helltaker: рецепт млинців",
       "original": "",
@@ -658,6 +671,17 @@ const MANGA = {
       "hidden": true
     },
     {
+      "id": "78773",
+      "title": "I was killed by comrades deep in the dungeon, but I gained comrades of level 9999 to avenge my previous comrades and the world",
+      "original": "Shinjiteita Nakama Tachi Ni Dungeon Okuchi De Korosare Kaketa ga Gift Mugen Gacha De Level 9999 No Nakama Tachi Wo Te Ni Irete Moto Party Member To Sekai Ni Fukushu & Zamaa! Shimasu!",
+      "kind": "Манга",
+      "folder": "Читаю",
+      "chapter": null,
+      "poster": "manga/78773.jpg",
+      "link": "https://mangalib.me/ru/manga/78773--shinjiteita-nakama-tachi-ni-dan-john-okuchi-de-korosarekaketaga-gift",
+      "source": "MangaLib"
+    },
+    {
       "id": "273356",
       "title": "I, an Ordinary Guy with No Redeeming Qualities, Risked My Life to Save Beautiful Twin Sisters, Only to Make the Secretly Yandere Duo Fall Madly in Love with Me",
       "original": "Nani no Torie mo Nai Heibon na Ore ga Bijin Futago Shimai o Inochigake de Tasuketa Kekka, Jitsu wa Yandere datta ni Futari o Gachi Horesaseteshimatta Ken",
@@ -681,19 +705,6 @@ const MANGA = {
       "en": "Play Play As You Please",
       "uaSource": "manual",
       "hidden": true
-    },
-    {
-      "id": "37420",
-      "title": "Найвідоміший \"Оратор\" керує найбільшим кланом у світі",
-      "original": "Saikyou no Shien-shoku \"Wajutsushi\" Dearu Ore wa Sekai Saikyou Kuran wo Shitagaeru",
-      "kind": "Манга",
-      "folder": "Читаю",
-      "chapter": null,
-      "poster": "manga/37420.jpg",
-      "link": "https://mangalib.me/ru/manga/37420--saikyou-no-shien-shoku-wajutsushi-dearu-ore-wa-sekai-saikyou-kuran-wo-shitagaeru",
-      "source": "MangaLib",
-      "en": "The Most Notorious \"Talker\" Runs the World's Greatest Clan",
-      "uaSource": "hikka"
     }
   ],
   "config": {
