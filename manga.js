@@ -2,12 +2,12 @@
 // Порядок, приховані тайтли і ручні тайтли з Zenko — у manga-order.json.
 const MANGA = {
   "profile": "https://mangalib.me/ru/user/247436",
-  "updated": "14 грудня 2026",
+  "updated": "16 грудня 2026",
   "stats": {
-    "reading": 24,
+    "reading": 23,
     "read": 14,
     "favorite": 2,
-    "planned": 11
+    "planned": 10
   },
   "pedestal": {
     "title": "Брама Штейна",
@@ -453,7 +453,7 @@ const MANGA = {
       "original": "Sokushi Cheat ga Saikyou Sugite, Isekai no Yatsura ga Marude Aite ni Naranai n desu ga",
       "kind": "Манга",
       "folder": "Читаю",
-      "chapter": 57,
+      "chapter": 66,
       "poster": "manga/7175.jpg",
       "link": "https://mangalib.me/ru/manga/7175--the-other-world-doesnt-stand-a-chance-against-the-power-of-instant-death",
       "source": "MangaLib",
@@ -531,7 +531,7 @@ const MANGA = {
       "original": "",
       "kind": "Маньхуа",
       "folder": "Читаю",
-      "chapter": 142,
+      "chapter": 143,
       "poster": "manga/226780.jpg",
       "link": "https://mangalib.me/ru/manga/226780--online-game-god-level-assassin-i-am-the-shadow",
       "source": "MangaLib",
@@ -666,17 +666,6 @@ const MANGA = {
       "chapter": null,
       "poster": "manga/273356.jpg",
       "link": "https://mangalib.me/ru/manga/273356--nani-no-torie-mo-nai-heibon-na-ore-ga-bijin-futago-shimai-o-inochigake-de-tasuketa-kekka-jitsu-wa-yandere-datta-ni-futari-o-gachi-horesaseteshimatta-ken",
-      "source": "MangaLib"
-    },
-    {
-      "id": "14195",
-      "title": "My Hentai Maid is Assaulting Me",
-      "original": "Uchi no Hentai Maid ni Osowareteru",
-      "kind": "Манга",
-      "folder": "Читаю",
-      "chapter": 6,
-      "poster": "manga/14195.jpg",
-      "link": "https://mangalib.me/ru/manga/14195--uchi-no-hentai-maid-ni-osowareteru",
       "source": "MangaLib"
     },
     {
