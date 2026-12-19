@@ -2,7 +2,7 @@
 // Порядок, приховані тайтли і ручні тайтли з Zenko — у manga-order.json.
 const MANGA = {
   "profile": "https://mangalib.me/ru/user/247436",
-  "updated": "18 грудня 2026",
+  "updated": "19 грудня 2026",
   "stats": {
     "reading": 23,
     "read": 14,
@@ -607,7 +607,7 @@ const MANGA = {
       "original": "Saikyou no Shien-shoku \"Wajutsushi\" Dearu Ore wa Sekai Saikyou Kuran wo Shitagaeru",
       "kind": "Манга",
       "folder": "Улюблене",
-      "chapter": 60,
+      "chapter": 110,
       "poster": "manga/37420.jpg",
       "link": "https://mangalib.me/ru/manga/37420--saikyou-no-shien-shoku-wajutsushi-dearu-ore-wa-sekai-saikyou-kuran-wo-shitagaeru",
       "source": "MangaLib",
