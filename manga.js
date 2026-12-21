@@ -2,9 +2,9 @@
 // Порядок, приховані тайтли і ручні тайтли з Zenko — у manga-order.json.
 const MANGA = {
   "profile": "https://mangalib.me/ru/user/247436",
-  "updated": "19 грудня 2026",
+  "updated": "21 грудня 2026",
   "stats": {
-    "reading": 23,
+    "reading": 25,
     "read": 14,
     "favorite": 3,
     "planned": 10
@@ -607,7 +607,7 @@ const MANGA = {
       "original": "Saikyou no Shien-shoku \"Wajutsushi\" Dearu Ore wa Sekai Saikyou Kuran wo Shitagaeru",
       "kind": "Манга",
       "folder": "Улюблене",
-      "chapter": 110,
+      "chapter": 113,
       "poster": "manga/37420.jpg",
       "link": "https://mangalib.me/ru/manga/37420--saikyou-no-shien-shoku-wajutsushi-dearu-ore-wa-sekai-saikyou-kuran-wo-shitagaeru",
       "source": "MangaLib",
@@ -693,6 +693,19 @@ const MANGA = {
       "source": "MangaLib"
     },
     {
+      "id": "46836",
+      "title": "S-ранги, яких я виховав",
+      "original": "Nae Ga Kiun S Geub Deul",
+      "kind": "Манхва",
+      "folder": "Читаю",
+      "chapter": 31,
+      "poster": "manga/46836.jpg",
+      "link": "https://mangalib.me/ru/manga/46836--naega-kiun-sgeubdeul",
+      "source": "MangaLib",
+      "en": "My S-Class Hunters",
+      "uaSource": "hikka"
+    },
+    {
       "id": "258957",
       "title": "Грайся, як заманеться",
       "original": "Yuuyuu Jiteki",
@@ -705,6 +718,19 @@ const MANGA = {
       "en": "Play Play As You Please",
       "uaSource": "manual",
       "hidden": true
+    },
+    {
+      "id": "30685",
+      "title": "Темна історія реїнкарнованої лиходійки",
+      "original": "Tensei Akujo no Kuro Rekishi",
+      "kind": "Манга",
+      "folder": "Читаю",
+      "chapter": null,
+      "poster": "manga/30685.jpg",
+      "link": "https://mangalib.me/ru/manga/30685--zhuan-sheng-e-nu-no-hei-li-shi",
+      "source": "MangaLib",
+      "en": "The Reincarnated Villainess' Dark History",
+      "uaSource": "hikka"
     }
   ],
   "config": {
