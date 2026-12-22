@@ -2,7 +2,7 @@
 // Порядок, приховані тайтли і ручні тайтли з Zenko — у manga-order.json.
 const MANGA = {
   "profile": "https://mangalib.me/ru/user/247436",
-  "updated": "21 грудня 2026",
+  "updated": "22 грудня 2026",
   "stats": {
     "reading": 25,
     "read": 14,
@@ -531,7 +531,7 @@ const MANGA = {
       "original": "",
       "kind": "Маньхуа",
       "folder": "Читаю",
-      "chapter": 143,
+      "chapter": 145,
       "poster": "manga/226780.jpg",
       "link": "https://mangalib.me/ru/manga/226780--online-game-god-level-assassin-i-am-the-shadow",
       "source": "MangaLib",
@@ -698,7 +698,7 @@ const MANGA = {
       "original": "Nae Ga Kiun S Geub Deul",
       "kind": "Манхва",
       "folder": "Читаю",
-      "chapter": 31,
+      "chapter": 35,
       "poster": "manga/46836.jpg",
       "link": "https://mangalib.me/ru/manga/46836--naega-kiun-sgeubdeul",
       "source": "MangaLib",
