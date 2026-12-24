@@ -2,7 +2,7 @@
 // Порядок, приховані тайтли і ручні тайтли з Zenko — у manga-order.json.
 const MANGA = {
   "profile": "https://mangalib.me/ru/user/247436",
-  "updated": "22 грудня 2026",
+  "updated": "24 грудня 2026",
   "stats": {
     "reading": 25,
     "read": 14,
@@ -312,7 +312,7 @@ const MANGA = {
       "original": "Kage no Jitsuryokusha ni Naritakute",
       "kind": "Манга",
       "folder": "Читаю",
-      "chapter": 94,
+      "chapter": 95,
       "poster": "manga/8642.jpg",
       "link": "https://mangalib.me/ru/manga/8642--kage-no-jitsuryokusha-ni-naritakute",
       "source": "MangaLib",
@@ -698,7 +698,7 @@ const MANGA = {
       "original": "Nae Ga Kiun S Geub Deul",
       "kind": "Манхва",
       "folder": "Читаю",
-      "chapter": 35,
+      "chapter": 40,
       "poster": "manga/46836.jpg",
       "link": "https://mangalib.me/ru/manga/46836--naega-kiun-sgeubdeul",
       "source": "MangaLib",
