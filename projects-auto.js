@@ -9,23 +9,14 @@ const AUTO = {
       "tags": [
         "JavaScript"
       ],
-      "pushed": "2026-12-25",
+      "pushed": "2026-12-26",
       "created": "2026-11-30",
       "archived": false,
       "featured": false,
       "text": {
-        "uk": {
-          "title": "Цей сайт",
-          "description": "Особиста лабораторія з ламповим лічильником, світовими лініями, маскотом і купою анімацій. Без фреймворків, чистий HTML/CSS/JS, зібраний разом з Claude."
-        },
-        "en": {
-          "title": "This site",
-          "description": "A personal lab with a nixie-tube meter, world lines, a mascot and lots of animations. No frameworks, pure HTML/CSS/JS, built together with Claude."
-        },
-        "es": {
-          "title": "Esta web",
-          "description": "Un laboratorio personal con un contador de tubos nixie, líneas de mundo, una mascota y un montón de animaciones. Sin frameworks, HTML/CSS/JS puro, hecha junto con Claude."
-        }
+        "uk": null,
+        "en": null,
+        "es": null
       }
     },
     {
@@ -45,18 +36,9 @@ const AUTO = {
       "archived": false,
       "featured": false,
       "text": {
-        "uk": {
-          "title": "Clawd Pet",
-          "description": "Піксельний цундере-улюбленець, що живе поруч із чатом Claude Code: гуляє, спить, червоніє від кліків і коментує задачі. Зроблено в парі з AI: від мене ідея, характер і тестування."
-        },
-        "en": {
-          "title": "Clawd Pet",
-          "description": "A pixel tsundere pet that lives next to the Claude Code chat: it walks, sleeps, blushes when clicked and comments on tasks. Made together with AI: the idea, character and testing are mine."
-        },
-        "es": {
-          "title": "Clawd Pet",
-          "description": "Una mascota tsundere pixelada que vive junto al chat de Claude Code: pasea, duerme, se sonroja con los clics y comenta las tareas. Hecha junto con IA: la idea, el carácter y las pruebas son míos."
-        }
+        "uk": null,
+        "en": null,
+        "es": null
       }
     },
     {
@@ -91,18 +73,9 @@ const AUTO = {
     "link": "https://github.com/divergence-lab-studio/clawd-pet",
     "pushed": "2026-12-06",
     "text": {
-      "uk": {
-        "title": "Clawd Pet",
-        "description": "Піксельний цундере-улюбленець, що живе поруч із чатом Claude Code: гуляє, спить, червоніє від кліків і коментує задачі. Зроблено в парі з AI: від мене ідея, характер і тестування."
-      },
-      "en": {
-        "title": "Clawd Pet",
-        "description": "A pixel tsundere pet that lives next to the Claude Code chat: it walks, sleeps, blushes when clicked and comments on tasks. Made together with AI: the idea, character and testing are mine."
-      },
-      "es": {
-        "title": "Clawd Pet",
-        "description": "Una mascota tsundere pixelada que vive junto al chat de Claude Code: pasea, duerme, se sonroja con los clics y comenta las tareas. Hecha junto con IA: la idea, el carácter y las pruebas son míos."
-      }
+      "uk": null,
+      "en": null,
+      "es": null
     }
   }
 };
