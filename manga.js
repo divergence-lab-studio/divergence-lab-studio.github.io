@@ -2,7 +2,7 @@
 // Порядок, приховані тайтли і ручні тайтли з Zenko — у manga-order.json.
 const MANGA = {
   "profile": "https://mangalib.me/ru/user/247436",
-  "updated": "28 грудня 2026",
+  "updated": "2 січня 2027",
   "stats": {
     "reading": 25,
     "read": 14,
@@ -698,7 +698,7 @@ const MANGA = {
       "original": "Nae Ga Kiun S Geub Deul",
       "kind": "Манхва",
       "folder": "Читаю",
-      "chapter": 86,
+      "chapter": 95,
       "poster": "manga/46836.jpg",
       "link": "https://mangalib.me/ru/manga/46836--naega-kiun-sgeubdeul",
       "source": "MangaLib",
